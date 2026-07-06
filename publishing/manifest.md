@@ -68,7 +68,36 @@ source:       tips/resources.md
 
 ---
 
+### `slow-german/index.html`
+
+```
+title:        Slow German Podcasts
+type:         reference
+status:       published
+output:       docs/slow-german/index.html
+action_label: Öffnen
+description:  Verzeichnis der Slow German Podcast-Episoden mit Audio, Transkripten und Grammatikmarkierungen.
+source:       notes/slow_german/
+```
+
+---
+
+### `slow-german/319.html`
+
+```
+title:        SG 319: Der Eurovision Song Contest ESC
+type:         podcast-episode
+status:       published
+output:       docs/slow-german/319.html
+action_label: Anhören & Lesen
+description:  Episode 319 des Slow German Podcasts über den ESC mit Audio-Player, Spotify-Link und Grammatik-Markierungen im Transkript.
+source:       notes/slow_german/319.md
+```
+
+---
+
 ## Status Reference
+
 
 | Status | Meaning |
 | :--- | :--- |

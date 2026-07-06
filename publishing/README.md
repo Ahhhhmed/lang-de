@@ -36,3 +36,17 @@ Bring `docs/` into line with the manifest:
 | [`manifest.md`](manifest.md) | Source-of-truth for all published docs — tracks source files, output paths, and status |
 | [`html_templates.md`](html_templates.md) | HTML/CSS style guide and copy-paste templates for all page types |
 | [`highlighting_strategy.md`](highlighting_strategy.md) | German grammar highlighting colour spec used inside doc pages |
+
+---
+
+## 🎙️ Slow German Podcasts Publishing
+
+Slow German podcast content is structured as a dedicated sub-section:
+
+- **Section Page (`docs/slow-german/index.html`)**: Acts as the portal to all podcast episodes. Accessible directly from the main index (`docs/index.html`).
+- **Episode Pages (`docs/slow-german/<episode_number>.html`)**: Individual pages containing the episode audio player, metadata, a link to the Spotify episode, and the full transcript with toggleable grammar highlighting (per `highlighting_strategy.md`).
+- **Hierarchy & Navigation**:
+  - Main Index (`docs/index.html`) → links to `docs/slow-german/index.html` (relative `slow-german/index.html`).
+  - Section Page (`docs/slow-german/index.html`) → links to episodes (e.g. `319.html`) and has a back link to `../` (`docs/index.html`).
+  - Episode Pages (`docs/slow-german/<episode_number>.html`) → have back links to `index.html` (the podcast section list).
+
