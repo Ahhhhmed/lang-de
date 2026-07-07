@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SG 180: Kurorte und auf Kur gehen – Deutsch Lernen</title>
+    <meta name="description" content="Episode 180 des Slow German Podcasts über Kurorte und Kuren mit Audio-Player, Spotify-Link und Grammatik-Markierungen im Transkript.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* === DESIGN TOKENS === */
+        :root {
+            --bg-primary:    #f6f7f9;
+            --bg-secondary:  #ffffff;
+            --bg-tertiary:   #eef2f6;
+            --text-primary:   #111827;
+            --text-secondary: #536072;
+            --text-muted:     #7b8794;
+            --border-color:  #d9e0e8;
+            --accent:        #2563eb;
+            --accent-hover:  #1d4ed8;
+            --accent-soft:   #dbeafe;
+            --good:    #15803d;
+            --warning: #b45309;
+            --shadow: 0 12px 32px rgb(17 24 39 / 0.08);
+
+            /* Grammar Highlighting */
+            --hl-masc:#1a73e8; --hl-fem:#d93025; --hl-neut:#188038; --hl-plur:#a142f4;
+            --hl-verb:#4b0082; --hl-insep-color:#5f6368; --hl-insep-border:#9aa0a6;
+            --hl-dat-border:#8ab4f8; --hl-akk-border:#81c995;
+            --hl-conj-bg:#ffe082; --hl-conj-color:#111827; --hl-subord-border:#fbc02d;
+        }
+        html[data-theme="dark"] {
+            --bg-primary:    #0d1117;
+            --bg-secondary:  #151b23;
+            --bg-tertiary:   #1f2937;
+            --text-primary:   #f3f4f6;
+            --text-secondary: #a7b0bd;
+            --text-muted:     #7d8794;
+            --border-color:  #2f3a48;
+            --accent:        #60a5fa;
+            --accent-hover:  #93c5fd;
+            --accent-soft:   #172554;
+            --good:    #4ade80;
+            --warning: #fbbf24;
+            --shadow: 0 18px 44px rgb(0 0 0 / 0.35);
+
+            /* Grammar Highlighting */
+            --hl-masc:#60a5fa; --hl-fem:#f87171; --hl-neut:#4ade80; --hl-plur:#c084fc;
+            --hl-verb:#a78bfa; --hl-insep-color:#9ca3af; --hl-insep-border:#6b7280;
+            --hl-dat-border:#93c5fd; --hl-akk-border:#86efac;
+            --hl-conj-bg:#4a3500; --hl-conj-color:#fde68a; --hl-subord-border:#fcd34d;
+        }
+
+        /* === BASE === */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.2s, color 0.2s;
+        }
+        a { color: inherit; }
+        h1, h2, h3, h4, .font-display { font-family: 'Outfit', sans-serif; }
+        h1 { font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.1; }
+        h2 { font-size: 1.35rem; }
+
+        .page {
+            width: min(980px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 28px 0 48px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 28px;
+        }
+        .nav-link {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .nav-link:hover { text-decoration: underline; }
+
+        .btn-theme {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            outline: none;
+            box-shadow: var(--shadow);
+        }
+        .btn-theme:hover { border-color: var(--accent); }
+
+        .section {
+            padding: 26px 0;
+            border-top: 1px solid var(--border-color);
+        }
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 14px;
+        }
+        .section-note { color: var(--text-muted); font-size: 0.86rem; }
+
+        /* === PLAYER CONTAINER === */
+        .podcast-player-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+        .podcast-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-spotify {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #1DB954;
+            color: #ffffff !important;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        .btn-spotify:hover { background-color: #1ed760; }
+        .btn-pdf {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: border-color 0.2s;
+        }
+        .btn-pdf:hover { border-color: var(--accent); }
+
+        /* === TRANSCRIPT GRID === */
+        .story-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        .story-badge {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .story-shell {
+            display: grid;
+            grid-template-columns: 230px minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+            border-top: 1px solid var(--border-color);
+            padding-top: 26px;
+        }
+        .story-controls {
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 16px;
+            position: sticky;
+            top: 20px;
+            box-shadow: var(--shadow);
+        }
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 650;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+            flex: 0 0 auto;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: var(--border-color);
+            transition: 0.2s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            width: 18px;
+            height: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #fff;
+            transition: 0.2s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--accent); }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        .story-body {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px 28px;
+            box-shadow: var(--shadow);
+        }
+        .story-body p { margin-bottom: 1.1em; }
+        .story-body p:last-child { margin-bottom: 0; }
+
+        /* LEGEND */
+        .legend {
+            display: grid;
+            gap: 9px;
+            margin-top: 18px;
+            color: var(--text-secondary);
+            font-size: 0.83rem;
+        }
+        .legend-group-title {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-top: 14px;
+            margin-bottom: 4px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 3px;
+        }
+        .legend-group-title:first-of-type { margin-top: 8px; }
+        .legend-item { display: flex; align-items: center; gap: 8px; }
+        .legend-swatch {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+        .legend-swatch.masc      { background: var(--hl-masc); }
+        .legend-swatch.fem       { background: var(--hl-fem); }
+        .legend-swatch.neut      { background: var(--hl-neut); }
+        .legend-swatch.plur      { background: var(--hl-plur); }
+        .legend-swatch.verb {
+            background: transparent; color: var(--hl-verb);
+            border-bottom: 2px dotted var(--hl-verb); border-radius: 0;
+        }
+        .legend-swatch.pref-sep {
+            background: transparent; border-bottom: 1px dashed var(--hl-verb); border-radius: 0;
+        }
+        .legend-swatch.pref-insep {
+            background: transparent; color: var(--hl-insep-color);
+            border-bottom: 1px dotted var(--hl-insep-border); border-radius: 0;
+        }
+        .legend-swatch.dativ {
+            background: transparent; border-bottom: 2.5px solid var(--hl-dat-border);
+            border-radius: 0; height: 12px;
+        }
+        .legend-swatch.akkusativ {
+            background: transparent; border-bottom: 2.5px solid var(--hl-akk-border);
+            border-radius: 0; height: 12px;
+        }
+        .legend-swatch.conj {
+            background: var(--hl-conj-bg); color: var(--hl-conj-color);
+            border-radius: 3px; font-size: 0.6rem; padding: 0 2px;
+        }
+        .legend-swatch.sub-verb {
+            background: transparent; border-bottom: 2px double var(--hl-subord-border);
+            border-radius: 0; height: 12px;
+        }
+        .legend-swatch.ending {
+            background: transparent; font-style: italic; font-weight: bold;
+            opacity: 0.75; color: var(--text-primary);
+        }
+        .legend-swatch.suffix {
+            background: transparent; font-style: italic; opacity: 0.6; color: var(--text-primary);
+        }
+        .legend-swatch.mutation {
+            background: transparent; color: var(--hl-fem); font-weight: bold;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 22px;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+
+        .icon-sun { display: none; }
+        html[data-theme="light"] .icon-moon { display: none; }
+        html[data-theme="light"] .icon-sun  { display: block; }
+
+        /* === VOCABULARY & GRAMMAR === */
+        .vocab-group {
+            margin-bottom: 24px;
+        }
+        .vocab-group h3 {
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .vocab-table th, .vocab-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .vocab-table th {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .vocab-table td {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        .vocab-table tr:last-child td {
+            border-bottom: none;
+        }
+        .vocab-table td:first-child {
+            font-weight: 600;
+        }
+
+        .grammar-concept {
+            margin-bottom: 24px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+        .grammar-concept h3 {
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        .grammar-explanation {
+            margin-bottom: 16px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .grammar-examples {
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .grammar-example {
+            padding-left: 12px;
+            border-left: 3px solid var(--accent-soft);
+        }
+        .de-sentence {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+        .en-translation {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Highlighting support for vocab and grammar */
+        .is-highlighted .hl-masc {
+            color: var(--hl-masc);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-fem {
+            color: var(--hl-fem);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-neut {
+            color: var(--hl-neut);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-plur {
+            color: var(--hl-plur);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-verb {
+            color: var(--hl-verb);
+            font-weight: bold;
+            border-bottom: 2px dotted var(--hl-verb);
+        }
+        .is-highlighted .hl-conj {
+            background: var(--hl-conj-bg);
+            color: var(--hl-conj-color);
+            border-radius: 3px;
+            padding: 0 4px;
+            font-weight: bold;
+        }
+        .is-highlighted .hl-sub-verb {
+            border-bottom: 2px double var(--hl-subord-border);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-dat {
+            border-bottom: 2.5px solid var(--hl-dat-border);
+            padding-bottom: 1px;
+        }
+        .is-highlighted .hl-akk {
+            border-bottom: 2.5px solid var(--hl-akk-border);
+            padding-bottom: 1px;
+        }
+        .is-highlighted .hl-pref-sep {
+            border-bottom: 1px dashed var(--hl-verb);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-pref-insep {
+            color: var(--hl-insep-color);
+            border-bottom: 1px dotted var(--hl-insep-border);
+            font-weight: bold;
+        }
+
+        @media (max-width: 760px) {
+            .story-shell { grid-template-columns: 1fr; }
+            .story-controls { position: static; }
+        }
+        @media (max-width: 560px) {
+            .page { width: min(100% - 24px, 980px); padding-top: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="topbar">
+            <a href="index.html" class="nav-link">← Zurück zur Episodenübersicht</a>
+            <button class="btn-theme" onclick="toggleTheme()" aria-label="Theme umschalten">
+                <svg class="icon-moon" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.38 5.38 0 0 1-4.4 2.26 5.4 5.4 0 0 1-4.14-9.5c.3-.08.58-.14.88-.16-.42-.16-.86-.24-1.24-.24z"/></svg>
+                <svg class="icon-sun"  width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0v-2a1 1 0 0 1 1-1zM5.64 5.64a1 1 0 0 1 1.41 0l1.42 1.42a1 1 0 0 1-1.42 1.42L5.64 7.05a1 1 0 0 1 0-1.41zm11.31 11.31a1 1 0 0 1 1.42 0l1.41 1.41a1 1 0 0 1-1.41 1.42l-1.41-1.42a1 1 0 0 1 0-1.41zM2 12a1 1 0 0 1 1-1h2a1 1 0 0 1 0 2H3a1 1 0 0 1-1-1zm16 0a1 1 0 0 1 1-1h2a1 1 0 0 1 0 2h-2a1 1 0 0 1-1-1zM7.05 18.36a1 1 0 0 1 0 1.42l-1.42 1.41a1 1 0 0 1-1.41-1.41l1.42-1.42a1 1 0 0 1 1.41 0zm11.31-11.3a1 1 0 0 1 0-1.42l1.42-1.41a1 1 0 0 1 1.41 1.41l-1.42 1.42a1 1 0 0 1-1.41 0z"/></svg>
+            </button>
+        </header>
+
+        <main>
+            <section class="section" aria-labelledby="ep-heading">
+                <div class="section-header">
+                    <h1 id="ep-heading">SG 180: Kurorte und auf Kur gehen</h1>
+                </div>
+
+                <!-- 1. Player Box -->
+                <div class="podcast-player-box">
+                    <audio controls style="width: 100%;">
+                        <source src="https://slowgerman.cdn.svmaudio.com/slowgerman/sg180.mp3" type="audio/mpeg">
+                        Ihr Browser unterstützt das Audio-Element nicht.
+                    </audio>
+                    <div class="podcast-links">
+                        <a href="https://open.spotify.com/show/1LjZv4vFFBWfFPH8bHczGb" target="_blank" class="btn-spotify">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px;"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.893-.982-.336.075-.668-.135-.744-.47-.077-.337.135-.668.47-.743 3.856-.88 7.15-.502 9.822 1.135.296.18.387.563.205.853zm1.224-2.723c-.226.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.076-1.182-.413.125-.85-.107-.975-.522-.125-.413.107-.85.522-.975 3.666-1.11 8.236-.574 11.343 1.34.367.225.487.707.26 1.074zm.106-2.833C14.384 8.71 8.563 8.52 5.176 9.548c-.52.158-1.07-.143-1.227-.662-.158-.52.143-1.07.662-1.228 3.885-1.18 10.316-.96 14.394 1.46.47.28.62.893.34 1.364-.28.47-.893.62-1.364.34z"/></svg>
+                            Auf Spotify anhören
+                        </a>
+                        <a href="https://slowgerman.com/folgen/sg180kurz.pdf" target="_blank" class="btn-pdf">Original-PDF herunterladen</a>
+                    </div>
+                </div>
+
+                <!-- 2. Meta Badges -->
+                <div class="story-meta">
+                    <span class="story-badge">SG 180</span>
+                    <span class="story-badge">A2/B1 Niveau</span>
+                </div>
+
+                <!-- 3. Shell containing Legend Sidebar + Text Body -->
+                <div class="story-shell">
+                    <aside class="story-controls">
+                        <div class="toggle-container">
+                            <span>Grammatik markieren</span>
+                            <label class="switch">
+                                <input type="checkbox" id="highlightToggle" onchange="toggleHighlight()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="legend" aria-label="Markierungslegende">
+                            <div class="legend-group-title">Nomen & Plural</div>
+                            <div class="legend-item"><span class="legend-swatch masc"></span><span>Maskulin (der)</span></div>
+                            <div class="legend-item"><span class="legend-swatch fem"></span><span>Feminin (die)</span></div>
+                            <div class="legend-item"><span class="legend-swatch neut"></span><span>Neutral (das)</span></div>
+                            <div class="legend-item"><span class="legend-swatch plur"></span><span>Plural</span></div>
+                            
+                            <div class="legend-group-title">Verben & Präfixe</div>
+                            <div class="legend-item"><span class="legend-swatch verb">V</span><span>Verb / Partizip</span></div>
+                            <div class="legend-item"><span class="legend-swatch pref-sep">um</span><span>Trennbares Präfix</span></div>
+                            <div class="legend-item"><span class="legend-swatch pref-insep">be</span><span>Untrennbares Präfix</span></div>
+                            
+                            <div class="legend-group-title">Kasus (Phrasen)</div>
+                            <div class="legend-item"><span class="legend-swatch dativ"></span><span>Dativ-Phrase</span></div>
+                            <div class="legend-item"><span class="legend-swatch akkusativ"></span><span>Akkusativ-Phrase</span></div>
+                            
+                            <div class="legend-group-title">Nebensätze</div>
+                            <div class="legend-item"><span class="legend-swatch conj">weil</span><span>Konjunktion</span></div>
+                            <div class="legend-item"><span class="legend-swatch sub-verb">ist</span><span>Nebensatz-Verb</span></div>
+                            
+                            <div class="legend-group-title">Endungen & Details</div>
+                            <div class="legend-item"><span class="legend-swatch ending">-er</span><span>Deklinationsendung</span></div>
+                            <div class="legend-item"><span class="legend-swatch suffix">-ung</span><span>Nomen-Suffix</span></div>
+                            <div class="legend-item"><span class="legend-swatch mutation">ä</span><span>Vokalwechsel (Umlaut)</span></div>
+                        </div>
+                    </aside>
+
+                    <article class="story-card">
+                        <div class="story-body" id="storyText">
+                            <!-- Plain text will be rendered here initially by JS -->
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 4. Vocabulary Section -->
+                <section class="section" aria-labelledby="vocab-heading">
+                    <div class="section-header">
+                        <h2 id="vocab-heading">Wortschatz (Vocabulary)</h2>
+                        <span class="section-note">Nach Wortart gruppiert</span>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Nomen (Nouns)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="hl-fem">die Gesundheit</span></td>
+                                    <td>health</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Vorsorge</span></td>
+                                    <td>prevention / precaution</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Rehabilitation</span>, -en (die Reha)</td>
+                                    <td>medical rehabilitation</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-masc">der Kurort</span>, -e</td>
+                                    <td>health resort</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Quelle</span>, -n</td>
+                                    <td>spring / source</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-neut">das Thermalwasser</span></td>
+                                    <td>thermal water</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Luft</span></td>
+                                    <td>air</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-masc">der Luftkurort</span>, -e</td>
+                                    <td>climatic health resort / spa</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Behandlung</span>, -en</td>
+                                    <td>treatment</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Fürsorge</span></td>
+                                    <td>care / welfare</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Krankenkasse</span>, -n</td>
+                                    <td>health insurance company</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-masc">der Aufenthalt</span>, -e</td>
+                                    <td>stay / residence</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Verben (Verbs)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="hl-verb">krank werden</span> (wird krank, wurde krank, ist krank geworden)</td>
+                                    <td>to fall ill / to become sick</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">erhalten</span> (erhält, erhielt, hat erhalten)</td>
+                                    <td>to preserve / to maintain / to receive</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">stärken</span> (stärkt, stärkte, hat gestärkt)</td>
+                                    <td>to strengthen</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">Geld verdienen</span> (verdient Geld, verdiente Geld, hat Geld verdient)</td>
+                                    <td>to earn money</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">umgehen mit</span> (geht um, ging um, ist umgegangen)</td>
+                                    <td>to deal with / to handle</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Adjektive & Adverben (Adjectives & Adverbs)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>stinkig</td>
+                                    <td>smelly</td>
+                                </tr>
+                                <tr>
+                                    <td>nachweisbar</td>
+                                    <td>verifiable / provable</td>
+                                </tr>
+                                <tr>
+                                    <td>körperlich</td>
+                                    <td>physical</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 5. Grammar Section -->
+                <section class="section" aria-labelledby="grammar-heading">
+                    <div class="section-header">
+                        <h2 id="grammar-heading">Grammatik (Grammar Notes)</h2>
+                        <span class="section-note">Schlüsselkonzepte aus der Episode</span>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>1. Nebensätze mit "dass" (Subordinate clauses with "dass")</h3>
+                        <p class="grammar-explanation">
+                            The subordinating conjunction <strong>dass</strong> (that) introduces a subordinate clause, which means the conjugated verb is moved to the very end of the clause.
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">Also vorzusorgen, <span class="hl-conj">dass</span> ich gar nicht erst schlimmer krank <span class="hl-sub-verb">werde</span>.</p>
+                                <p class="en-translation">So to take precautions that I don't get worse in the first place.</p>
+                            </div>
+                            <div class="grammar-example">
+                                <p class="de-sentence">Hier ist die Luft also so gut, <span class="hl-conj">dass</span> das medizinisch gut für die Menschen <span class="hl-sub-verb">ist</span>.</p>
+                                <p class="en-translation">Here the air is so good that it is medically good for the people.</p>
+                            </div>
+                            <div class="grammar-example">
+                                <p class="de-sentence">...dass sie wieder arbeiten und Geld verdienen <span class="hl-sub-verb">können</span>.</p>
+                                <p class="en-translation">...that they can work and earn money again.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>2. Infinitiv mit "um... zu" (Infinitive clauses with "um... zu")</h3>
+                        <p class="grammar-explanation">
+                            An infinitive clause with <strong>um... zu</strong> expresses a purpose, translated as "in order to". The "zu" is placed directly before the infinitive verb at the end of the clause.
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">Viele reiche Menschen fuhren hier hin, <span class="hl-akk">um sich etwas Gutes zu <span class="hl-verb">tun</span></span>.</p>
+                                <p class="en-translation">Many rich people went there in order to do something good for themselves.</p>
+                            </div>
+                            <div class="grammar-example">
+                                <p class="de-sentence">Viele von ihnen kamen nach dem Ersten Weltkrieg in einen Kurort, <span class="hl-akk">um nach der dortigen Behandlung wieder ein normales Leben beginnen zu <span class="hl-verb">können</span></span>.</p>
+                                <p class="en-translation">Many of them came to a health resort after the First World War in order to be able to start a normal life again after the treatment there.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </main>
+
+        <footer>
+            <p>Slow German Podcast-Inhalte sind Eigentum von Annik Rubens. Besuchen Sie <a href="https://slowgerman.com" target="_blank">slowgerman.com</a> für das Original.</p>
+            <p>Erstellt für strukturierte Deutschpraxis – Stand: Juli 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        const plainStory = `<p>Habt Ihr schon einmal etwas von Kur gehört? Bei einer Kur geht es um die Gesundheit.</p>
+<p>Im Jahr 2000 gab es eine große Gesundheitsreform in Deutschland. Seitdem gibt es das Wort „Kur“ eigentlich nicht mehr im medizinischen Gebrauch – aber wir sprechen alle trotzdem noch davon. Eine Kur kann ich zur Vorsorge machen. Wenn es also darum geht, meine Gesundheit zu erhalten. Also vorzusorgen, dass ich gar nicht erst schlimmer krank werde. So eine Kur dauert in der Regel rund drei Wochen.</p>
+<p>Wenn ich eine Operation hatte oder einen Unfall, dann kann ich auch auf eine Kur gehen, das nennt sich dann aber Rehabilitation oder kurz Reha. Hier bin ich so lange, bis es mir wieder körperlich besser geht. Dafür sorgen Ärzte, aber auch spezielles Personal, das mit mir beispielsweise Sportübungen macht.</p>
+<p>So eine Kur machen die Menschen vor allem in Kurorten. Das sind Orte, die zum Beispiel eigene Quellen mit Thermalwasser oder durch das Meer gereinigte Luft haben. Dadurch geht es den Menschen dann besser als zum Beispiel in einer stinkigen Stadt.</p>
+<p>Manche Deutsche fahren auch ins Ausland, zum Beispiel in Kurorte in Tschechien, Polen, Ungarn oder Italien. Wer unter Allergien oder Asthma leidet, für den ist zum Beispiel das Klima im Gebirge sehr gut geeignet. Oder auch am Meer. Dafür gibt es sogenannte Luftkurorte. Hier ist die Luft also so gut, dass das medizinisch gut für die Menschen ist. Das muss nachweisbar sein.</p>
+<p>In Deutschland gibt es viele kleine Städte und Gemeinden, die sogar das „Bad“ im Namen tragen. Zum Beispiel Bad Wörishofen, Bad Pyrmont oder Bad Kissingen. In solchen Orten gibt es zum Beispiel wenig Verkehr, damit die Menschen nicht gestört werden. Die Kurorte haben eine lange Geschichte. Viele reiche Menschen fuhren hier hin, um sich etwas Gutes zu tun. Dadurch wurden die Kurorte selber sehr reich – und das sieht man auch. In den meisten Kurorten stehen wunderschöne alte Gebäude.</p>
+<p>Vor rund hundert Jahren war es vor allem für Soldaten wichtig, wieder gesund zu werden: Viele von ihnen kamen nach dem Ersten Weltkrieg in einen Kurort, um nach der dortigen Behandlung wieder ein normales Leben beginnen zu können. Das Wort „Kur“ kommt aus dem Lateinischen, denn das Wort „cura“ heißt dort Sorge und Fürsorge. In der Kur sorgt man sich also um kranke Menschen.</p>
+<p>In solchen Orten gibt es dann Kurhotels, in denen die Menschen leben. Sie haben dann einen festen Plan, wann sie zum Beispiel zu bestimmten Behandlungen gehen.</p>
+<p>Eine besondere Form der Kur ist die Mutter-Kind-Kur (die es natürlich auch für Väter gibt). Hier können sich Mütter oder Väter gesundheitlich helfen lassen, während die Kinder zwar mitgereist sind, aber vor Ort versorgt werden. Die Kosten dafür übernimmt die Krankenkasse. Warum sie das tut? Weil es darum geht, die Mütter und Väter so zu stärken, dass sie wieder arbeiten und Geld verdienen können. Eltern lernen bei ihrem Aufenthalt, wie sie mit Stress besser umgehen können.</p>`;
+
+        const highlightedStory = `<p><span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">Habt</span> Ihr schon einmal etwas <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">von <span style="color:var(--hl-fem); font-weight:bold;">Kur</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gehört</span>? <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">Bei einer <span style="color:var(--hl-fem); font-weight:bold;">Kur</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">geht</span> es <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">um die <span style="color:var(--hl-fem); font-weight:bold;">Gesundheit</span></span>.</p>
+<p><span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">Im <span style="color:var(--hl-neut); font-weight:bold;">Jahr</span> 2000</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gab</span> es <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">eine große <span style="color:var(--hl-fem); font-weight:bold;">Gesundheitsreform</span></span> in <span style="color:var(--hl-neut); font-weight:bold;">Deutschland</span>. Seitdem <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gibt</span> es <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">das <span style="color:var(--hl-neut); font-weight:bold;">Wort</span></span> „<span style="color:var(--hl-fem); font-weight:bold;">Kur</span>“ eigentlich nicht mehr <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">im medizinischen <span style="color:var(--hl-masc); font-weight:bold;">Gebrauch</span></span> – aber wir <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sprechen</span> alle trotzdem noch davon. <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">Eine <span style="color:var(--hl-fem); font-weight:bold;">Kur</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">kann</span> ich <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">zur <span style="color:var(--hl-fem); font-weight:bold;">Vorsorge</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">machen</span>. <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">Wenn</span> es also darum <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">geht</span>, <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">meine <span style="color:var(--hl-fem); font-weight:bold;">Gesundheit</span></span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">zu <span style="color:var(--hl-verb); font-weight:bold;">erhalten</span></span>. Also <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">vorzusorgen</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> ich gar nicht erst schlimmer krank <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">werde</span>. So eine <span style="color:var(--hl-fem); font-weight:bold;">Kur</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">dauert</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in der <span style="color:var(--hl-fem); font-weight:bold;">Regel</span></span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">rund drei <span style="color:var(--hl-plur); font-weight:bold;">Wochen</span></span>.</p>
+<p><span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">Wenn</span> ich <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">eine <span style="color:var(--hl-fem); font-weight:bold;">Operation</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">hatte</span> oder <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">einen <span style="color:var(--hl-masc); font-weight:bold;">Unfall</span></span>, dann <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">kann</span> ich auch <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">auf eine <span style="color:var(--hl-fem); font-weight:bold;">Kur</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gehen</span>, das <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">nennt</span> sich dann aber <span style="color:var(--hl-fem); font-weight:bold;">Rehabilitation</span> oder kurz <span style="color:var(--hl-fem); font-weight:bold;">Reha</span>. Hier <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">bin</span> ich so lange, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">bis</span> es mir wieder körperlich besser <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">geht</span>. Dafür <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sorgen</span> <span style="color:var(--hl-plur); font-weight:bold;">Ärzte</span>, aber auch spezielles <span style="color:var(--hl-neut); font-weight:bold;">Personal</span>, das <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">mit mir</span> beispielsweise <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;"><span style="color:var(--hl-plur); font-weight:bold;">Sportübungen</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">macht</span>.</p>
+<p><span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">So eine <span style="color:var(--hl-fem); font-weight:bold;">Kur</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">machen</span> die <span style="color:var(--hl-plur); font-weight:bold;">Menschen</span> vor allem <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in <span style="color:var(--hl-plur); font-weight:bold;">Kurorten</span></span>. Das <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sind</span> <span style="color:var(--hl-plur); font-weight:bold;">Orte</span>, die zum Beispiel <span style="color:var(--hl-plur); font-weight:bold;">Quellen</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">mit <span style="color:var(--hl-neut); font-weight:bold;">Thermalwasser</span></span> oder <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">durch das <span style="color:var(--hl-neut); font-weight:bold;">Meer</span></span> gereinigte <span style="color:var(--hl-fem); font-weight:bold;">Luft</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">haben</span>. Dadurch <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">geht</span> es <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">den <span style="color:var(--hl-plur); font-weight:bold;">Menschen</span></span> dann besser als zum Beispiel <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in einer stinkigen <span style="color:var(--hl-fem); font-weight:bold;">Stadt</span></span>.</p>
+<p>Manche <span style="color:var(--hl-plur); font-weight:bold;">Deutsche</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">fahren</span> auch <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">ins <span style="color:var(--hl-neut); font-weight:bold;">Ausland</span></span>, zum Beispiel <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">in <span style="color:var(--hl-plur); font-weight:bold;">Kurorte</span></span> in <span style="color:var(--hl-neut); font-weight:bold;">Tschechien</span>, <span style="color:var(--hl-neut); font-weight:bold;">Polen</span>, <span style="color:var(--hl-neut); font-weight:bold;">Ungarn</span> oder <span style="color:var(--hl-neut); font-weight:bold;">Italien</span>. Wer <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">unter <span style="color:var(--hl-plur); font-weight:bold;">Allergien</span></span> oder <span style="color:var(--hl-neut); font-weight:bold;">Asthma</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">leidet</span>, für den <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> zum Beispiel das <span style="color:var(--hl-neut); font-weight:bold;">Klima</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">im <span style="color:var(--hl-neut); font-weight:bold;">Gebirge</span></span> sehr gut <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">geeignet</span>. Oder auch <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">am <span style="color:var(--hl-neut); font-weight:bold;">Meer</span></span>. Dafür <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gibt</span> es sogenannte <span style="color:var(--hl-plur); font-weight:bold;">Luftkurorte</span>. Hier <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> die <span style="color:var(--hl-fem); font-weight:bold;">Luft</span> also so gut, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> das medizinisch gut <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">für die <span style="color:var(--hl-plur); font-weight:bold;">Menschen</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">ist</span>. Das <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">muss</span> nachweisbar <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sein</span>.</p>
+<p>In <span style="color:var(--hl-neut); font-weight:bold;">Deutschland</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gibt</span> es viele kleine <span style="color:var(--hl-plur); font-weight:bold;">Städte</span> und <span style="color:var(--hl-plur); font-weight:bold;">Gemeinden</span>, die sogar <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">das „<span style="color:var(--hl-neut); font-weight:bold;">Bad</span>“</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">im <span style="color:var(--hl-masc); font-weight:bold;">Namen</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">tragen</span>. Zum Beispiel <span style="color:var(--hl-neut); font-weight:bold;">Bad Wörishofen</span>, <span style="color:var(--hl-neut); font-weight:bold;">Bad Pyrmont</span> oder <span style="color:var(--hl-neut); font-weight:bold;">Bad Kissingen</span>. <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">In solchen <span style="color:var(--hl-plur); font-weight:bold;">Orten</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gibt</span> es zum Beispiel wenig <span style="color:var(--hl-masc); font-weight:bold;">Verkehr</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">damit</span> die <span style="color:var(--hl-plur); font-weight:bold;">Menschen</span> nicht <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gestört</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">werden</span>. Die <span style="color:var(--hl-plur); font-weight:bold;">Kurorte</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">haben</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">eine lange <span style="color:var(--hl-fem); font-weight:bold;">Geschichte</span></span>. Viele reiche <span style="color:var(--hl-plur); font-weight:bold;">Menschen</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">fuhren</span> hier <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">hin</span>, um sich etwas Gutes <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">zu <span style="color:var(--hl-verb); font-weight:bold;">tun</span></span>. Dadurch <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wurden</span> die <span style="color:var(--hl-plur); font-weight:bold;">Kurorte</span> selber sehr reich – und das <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sieht</span> man auch. <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">In den meisten <span style="color:var(--hl-plur); font-weight:bold;">Kurorten</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">stehen</span> wunderschöne alte <span style="color:var(--hl-plur); font-weight:bold;">Gebäude</span>.</p>
+<p><span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">Vor rund hundert <span style="color:var(--hl-plur); font-weight:bold;">Jahren</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">war</span> es vor allem für <span style="color:var(--hl-plur); font-weight:bold;">Soldaten</span> wichtig, wieder gesund <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">zu <span style="color:var(--hl-verb); font-weight:bold;">werden</span></span>: Viele von ihnen <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">kamen</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">nach dem Ersten <span style="color:var(--hl-masc); font-weight:bold;">Weltkrieg</span></span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">in einen <span style="color:var(--hl-masc); font-weight:bold;">Kurort</span></span>, um <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">nach der dortigen <span style="color:var(--hl-fem); font-weight:bold;">Behandlung</span></span> wieder <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">ein normales <span style="color:var(--hl-neut); font-weight:bold;">Leben</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">beginnen</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">zu <span style="color:var(--hl-verb); font-weight:bold;">können</span></span>. Das <span style="color:var(--hl-neut); font-weight:bold;">Wort</span> „<span style="color:var(--hl-fem); font-weight:bold;">Kur</span>“ <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">kommt</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">aus dem <span style="color:var(--hl-neut); font-weight:bold;">Lateinischen</span></span>, denn das <span style="color:var(--hl-neut); font-weight:bold;">Wort</span> „cura“ <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">heißt</span> dort <span style="color:var(--hl-fem); font-weight:bold;">Sorge</span> und <span style="color:var(--hl-fem); font-weight:bold;">Fürsorge</span>. <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">In der <span style="color:var(--hl-fem); font-weight:bold;">Kur</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sorgt</span> man sich also um kranke <span style="color:var(--hl-plur); font-weight:bold;">Menschen</span>.</p>
+<p><span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">In solchen <span style="color:var(--hl-plur); font-weight:bold;">Orten</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gibt</span> es dann <span style="color:var(--hl-plur); font-weight:bold;">Kurhotels</span>, in denen die <span style="color:var(--hl-plur); font-weight:bold;">Menschen</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">leben</span>. Sie <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">haben</span> dann <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">einen festen <span style="color:var(--hl-masc); font-weight:bold;">Plan</span></span>, wann sie zum Beispiel <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">zu bestimmten <span style="color:var(--hl-plur); font-weight:bold;">Behandlungen</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">gehen</span>.</p>
+<p>Eine besondere <span style="color:var(--hl-fem); font-weight:bold;">Form</span> der <span style="color:var(--hl-fem); font-weight:bold;">Kur</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> die <span style="color:var(--hl-fem); font-weight:bold;">Mutter-Kind-Kur</span> (die es natürlich auch für <span style="color:var(--hl-plur); font-weight:bold;">Väter</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">gibt</span>). Hier <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">können</span> sich <span style="color:var(--hl-plur); font-weight:bold;">Mütter</span> oder <span style="color:var(--hl-plur); font-weight:bold;">Väter</span> gesundheitlich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">helfen</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">lassen</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">während</span> die <span style="color:var(--hl-plur); font-weight:bold;">Kinder</span> zwar <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">mitgereist</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">sind</span>, aber <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">vor <span style="color:var(--hl-masc); font-weight:bold;">Ort</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">versorgt</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">werden</span>. Die <span style="color:var(--hl-plur); font-weight:bold;">Kosten</span> dafür <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">übernimmt</span> die <span style="color:var(--hl-fem); font-weight:bold;">Krankenkasse</span>. Warum sie das <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">tut</span>? <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">Weil</span> es darum <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">geht</span>, die <span style="color:var(--hl-plur); font-weight:bold;">Mütter</span> und <span style="color:var(--hl-plur); font-weight:bold;">Väter</span> so <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">zu <span style="color:var(--hl-verb); font-weight:bold;">stärken</span></span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> sie wieder <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">arbeiten</span> und <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;"><span style="color:var(--hl-neut); font-weight:bold;">Geld</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">verdienen</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">können</span>. <span style="color:var(--hl-plur); font-weight:bold;">Eltern</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">lernen</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">bei ihrem <span style="color:var(--hl-masc); font-weight:bold;">Aufenthalt</span></span>, wie sie <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">mit <span style="color:var(--hl-masc); font-weight:bold;">Stress</span></span> besser <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">umgehen</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">können</span>.</p>`;
+
+        const storedTheme = localStorage.getItem("theme") || "dark";
+        document.documentElement.setAttribute("data-theme", storedTheme);
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute("data-theme");
+            const next    = current === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            localStorage.setItem("theme", next);
+        }
+
+        function renderStory(highlighted) {
+            const storyText = document.getElementById("storyText");
+            storyText.innerHTML = highlighted ? highlightedStory : plainStory;
+            storyText.classList.toggle("is-highlighted", highlighted);
+        }
+
+        function toggleHighlight() {
+            const highlighted = document.getElementById("highlightToggle").checked;
+            renderStory(highlighted);
+            document.querySelector('main').classList.toggle('is-highlighted', highlighted);
+        }
+
+        renderStory(false);
+    </script>
+</body>
+</html>

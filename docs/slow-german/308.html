@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SG 308: Ignaz Semmelweis, Retter der Mütter – Deutsch Lernen</title>
+    <meta name="description" content="Episode 308 des Slow German Podcasts über Ignaz Semmelweis mit Audio-Player, Spotify-Link und Grammatik-Markierungen im Transkript.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* === DESIGN TOKENS === */
+        :root {
+            --bg-primary:    #f6f7f9;
+            --bg-secondary:  #ffffff;
+            --bg-tertiary:   #eef2f6;
+            --text-primary:   #111827;
+            --text-secondary: #536072;
+            --text-muted:     #7b8794;
+            --border-color:  #d9e0e8;
+            --accent:        #2563eb;
+            --accent-hover:  #1d4ed8;
+            --accent-soft:   #dbeafe;
+            --good:    #15803d;
+            --warning: #b45309;
+            --shadow: 0 12px 32px rgb(17 24 39 / 0.08);
+
+            /* Grammar Highlighting */
+            --hl-masc:#1a73e8; --hl-fem:#d93025; --hl-neut:#188038; --hl-plur:#a142f4;
+            --hl-verb:#4b0082; --hl-insep-color:#5f6368; --hl-insep-border:#9aa0a6;
+            --hl-dat-border:#8ab4f8; --hl-akk-border:#81c995;
+            --hl-conj-bg:#ffe082; --hl-conj-color:#111827; --hl-subord-border:#fbc02d;
+        }
+        html[data-theme="dark"] {
+            --bg-primary:    #0d1117;
+            --bg-secondary:  #151b23;
+            --bg-tertiary:   #1f2937;
+            --text-primary:   #f3f4f6;
+            --text-secondary: #a7b0bd;
+            --text-muted:     #7d8794;
+            --border-color:  #2f3a48;
+            --accent:        #60a5fa;
+            --accent-hover:  #93c5fd;
+            --accent-soft:   #172554;
+            --good:    #4ade80;
+            --warning: #fbbf24;
+            --shadow: 0 18px 44px rgb(0 0 0 / 0.35);
+
+            /* Grammar Highlighting */
+            --hl-masc:#60a5fa; --hl-fem:#f87171; --hl-neut:#4ade80; --hl-plur:#c084fc;
+            --hl-verb:#a78bfa; --hl-insep-color:#9ca3af; --hl-insep-border:#6b7280;
+            --hl-dat-border:#93c5fd; --hl-akk-border:#86efac;
+            --hl-conj-bg:#4a3500; --hl-conj-color:#fde68a; --hl-subord-border:#fcd34d;
+        }
+
+        /* === BASE === */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.2s, color 0.2s;
+        }
+        a { color: inherit; }
+        h1, h2, h3, h4, .font-display { font-family: 'Outfit', sans-serif; }
+        h1 { font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.1; }
+        h2 { font-size: 1.35rem; }
+
+        .page {
+            width: min(980px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 28px 0 48px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 28px;
+        }
+        .nav-link {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .nav-link:hover { text-decoration: underline; }
+
+        .btn-theme {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            outline: none;
+            box-shadow: var(--shadow);
+        }
+        .btn-theme:hover { border-color: var(--accent); }
+
+        .section {
+            padding: 26px 0;
+            border-top: 1px solid var(--border-color);
+        }
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 14px;
+        }
+        .section-note { color: var(--text-muted); font-size: 0.86rem; }
+
+        /* === PLAYER CONTAINER === */
+        .podcast-player-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+        .podcast-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-spotify {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #1DB954;
+            color: #ffffff !important;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        .btn-spotify:hover { background-color: #1ed760; }
+        .btn-pdf {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: border-color 0.2s;
+        }
+        .btn-pdf:hover { border-color: var(--accent); }
+
+        /* === TRANSCRIPT GRID === */
+        .story-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        .story-badge {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .story-shell {
+            display: grid;
+            grid-template-columns: 230px minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+            border-top: 1px solid var(--border-color);
+            padding-top: 26px;
+        }
+        .story-controls {
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 16px;
+            position: sticky;
+            top: 20px;
+            box-shadow: var(--shadow);
+        }
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 650;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+            flex: 0 0 auto;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: var(--border-color);
+            transition: 0.2s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            width: 18px;
+            height: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #fff;
+            transition: 0.2s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--accent); }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        .story-body {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px 28px;
+            box-shadow: var(--shadow);
+        }
+        .story-body p { margin-bottom: 1.1em; }
+        .story-body p:last-child { margin-bottom: 0; }
+
+        /* LEGEND */
+        .legend {
+            display: grid;
+            gap: 9px;
+            margin-top: 18px;
+            color: var(--text-secondary);
+            font-size: 0.83rem;
+        }
+        .legend-group-title {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-top: 14px;
+            margin-bottom: 4px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 3px;
+        }
+        .legend-group-title:first-of-type { margin-top: 8px; }
+        .legend-item { display: flex; align-items: center; gap: 8px; }
+        .legend-swatch {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+        .legend-swatch.masc      { background: var(--hl-masc); }
+        .legend-swatch.fem       { background: var(--hl-fem); }
+        .legend-swatch.neut      { background: var(--hl-neut); }
+        .legend-swatch.plur      { background: var(--hl-plur); }
+        .legend-swatch.verb {
+            background: transparent; color: var(--hl-verb);
+            border-bottom: 2px dotted var(--hl-verb); border-radius: 0;
+        }
+        .legend-swatch.pref-sep {
+            background: transparent; border-bottom: 1px dashed var(--hl-verb); border-radius: 0;
+        }
+        .legend-swatch.pref-insep {
+            background: transparent; color: var(--hl-insep-color);
+            border-bottom: 1px dotted var(--hl-insep-border); border-radius: 0;
+        }
+        .legend-swatch.dativ {
+            background: transparent; border-bottom: 2.5px solid var(--hl-dat-border);
+            border-radius: 0; height: 12px;
+        }
+        .legend-swatch.akkusativ {
+            background: transparent; border-bottom: 2.5px solid var(--hl-akk-border);
+            border-radius: 0; height: 12px;
+        }
+        .legend-swatch.conj {
+            background: var(--hl-conj-bg); color: var(--hl-conj-color);
+            border-radius: 3px; font-size: 0.6rem; padding: 0 2px;
+        }
+        .legend-swatch.sub-verb {
+            background: transparent; border-bottom: 2px double var(--hl-subord-border);
+            border-radius: 0; height: 12px;
+        }
+        .legend-swatch.ending {
+            background: transparent; font-style: italic; font-weight: bold;
+            opacity: 0.75; color: var(--text-primary);
+        }
+        .legend-swatch.suffix {
+            background: transparent; font-style: italic; opacity: 0.6; color: var(--text-primary);
+        }
+        .legend-swatch.mutation {
+            background: transparent; color: var(--hl-fem); font-weight: bold;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 22px;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+
+        .icon-sun { display: none; }
+        html[data-theme="light"] .icon-moon { display: none; }
+        html[data-theme="light"] .icon-sun  { display: block; }
+
+        /* === VOCABULARY & GRAMMAR === */
+        .vocab-group {
+            margin-bottom: 24px;
+        }
+        .vocab-group h3 {
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .vocab-table th, .vocab-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .vocab-table th {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .vocab-table td {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        .vocab-table tr:last-child td {
+            border-bottom: none;
+        }
+        .vocab-table td:first-child {
+            font-weight: 600;
+        }
+
+        .grammar-concept {
+            margin-bottom: 24px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+        .grammar-concept h3 {
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        .grammar-explanation {
+            margin-bottom: 16px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .grammar-examples {
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .grammar-example {
+            padding-left: 12px;
+            border-left: 3px solid var(--accent-soft);
+        }
+        .de-sentence {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+        .en-translation {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Highlighting support for vocab and grammar */
+        .is-highlighted .hl-masc {
+            color: var(--hl-masc);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-fem {
+            color: var(--hl-fem);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-neut {
+            color: var(--hl-neut);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-plur {
+            color: var(--hl-plur);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-verb {
+            color: var(--hl-verb);
+            font-weight: bold;
+            border-bottom: 2px dotted var(--hl-verb);
+        }
+        .is-highlighted .hl-conj {
+            background: var(--hl-conj-bg);
+            color: var(--hl-conj-color);
+            border-radius: 3px;
+            padding: 0 4px;
+            font-weight: bold;
+        }
+        .is-highlighted .hl-sub-verb {
+            border-bottom: 2px double var(--hl-subord-border);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-dat {
+            border-bottom: 2.5px solid var(--hl-dat-border);
+            padding-bottom: 1px;
+        }
+        .is-highlighted .hl-akk {
+            border-bottom: 2.5px solid var(--hl-akk-border);
+            padding-bottom: 1px;
+        }
+        .is-highlighted .hl-pref-sep {
+            border-bottom: 1px dashed var(--hl-verb);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-pref-insep {
+            color: var(--hl-insep-color);
+            border-bottom: 1px dotted var(--hl-insep-border);
+            font-weight: bold;
+        }
+
+        @media (max-width: 760px) {
+            .story-shell { grid-template-columns: 1fr; }
+            .story-controls { position: static; }
+        }
+        @media (max-width: 560px) {
+            .page { width: min(100% - 24px, 980px); padding-top: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="topbar">
+            <a href="index.html" class="nav-link">← Zurück zur Episodenübersicht</a>
+            <button class="btn-theme" onclick="toggleTheme()" aria-label="Theme umschalten">
+                <svg class="icon-moon" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.38 5.38 0 0 1-4.4 2.26 5.4 5.4 0 0 1-4.14-9.5c.3-.08.58-.14.88-.16-.42-.16-.86-.24-1.24-.24z"/></svg>
+                <svg class="icon-sun"  width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0v-2a1 1 0 0 1 1-1zM5.64 5.64a1 1 0 0 1 1.41 0l1.42 1.42a1 1 0 0 1-1.42 1.42L5.64 7.05a1 1 0 0 1 0-1.41zm11.31 11.31a1 1 0 0 1 1.42 0l1.41 1.41a1 1 0 0 1-1.41 1.42l-1.41-1.42a1 1 0 0 1 0-1.41zM2 12a1 1 0 0 1 1-1h2a1 1 0 0 1 0 2H3a1 1 0 0 1-1-1zm16 0a1 1 0 0 1 1-1h2a1 1 0 0 1 0 2h-2a1 1 0 0 1-1-1zM7.05 18.36a1 1 0 0 1 0 1.42l-1.42 1.41a1 1 0 0 1-1.41-1.41l1.42-1.42a1 1 0 0 1 1.41 0zm11.31-11.3a1 1 0 0 1 0-1.42l1.42-1.41a1 1 0 0 1 1.41 1.41l-1.42 1.42a1 1 0 0 1-1.41 0z"/></svg>
+            </button>
+        </header>
+
+        <main>
+            <section class="section" aria-labelledby="ep-heading">
+                <div class="section-header">
+                    <h1 id="ep-heading">SG 308: Ignaz Semmelweis, Retter der Mütter</h1>
+                </div>
+
+                <!-- 1. Player Box -->
+                <div class="podcast-player-box">
+                    <audio controls style="width: 100%;">
+                        <source src="https://slowgerman.cdn.svmaudio.com/slowgerman/sg308.mp3" type="audio/mpeg">
+                        Ihr Browser unterstützt das Audio-Element nicht.
+                    </audio>
+                    <div class="podcast-links">
+                        <a href="https://open.spotify.com/show/1LjZv4vFFBWfFPH8bHczGb" target="_blank" class="btn-spotify">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px;"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.893-.982-.336.075-.668-.135-.744-.47-.077-.337.135-.668.47-.743 3.856-.88 7.15-.502 9.822 1.135.296.18.387.563.205.853zm1.224-2.723c-.226.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.076-1.182-.413.125-.85-.107-.975-.522-.125-.413.107-.85.522-.975 3.666-1.11 8.236-.574 11.343 1.34.367.225.487.707.26 1.074zm.106-2.833C14.384 8.71 8.563 8.52 5.176 9.548c-.52.158-1.07-.143-1.227-.662-.158-.52.143-1.07.662-1.228 3.885-1.18 10.316-.96 14.394 1.46.47.28.62.893.34 1.364-.28.47-.893.62-1.364.34z"/></svg>
+                            Auf Spotify anhören
+                        </a>
+                        <a href="https://slowgerman.com/folgen/sg308kurz.pdf" target="_blank" class="btn-pdf">Original-PDF herunterladen</a>
+                    </div>
+                </div>
+
+                <!-- 2. Meta Badges -->
+                <div class="story-meta">
+                    <span class="story-badge">SG 308</span>
+                    <span class="story-badge">B1/B2 Niveau</span>
+                </div>
+
+                <!-- 3. Shell containing Legend Sidebar + Text Body -->
+                <div class="story-shell">
+                    <aside class="story-controls">
+                        <div class="toggle-container">
+                            <span>Grammatik markieren</span>
+                            <label class="switch">
+                                <input type="checkbox" id="highlightToggle" onchange="toggleHighlight()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="legend" aria-label="Markierungslegende">
+                            <div class="legend-group-title">Nomen & Plural</div>
+                            <div class="legend-item"><span class="legend-swatch masc"></span><span>Maskulin (der)</span></div>
+                            <div class="legend-item"><span class="legend-swatch fem"></span><span>Feminin (die)</span></div>
+                            <div class="legend-item"><span class="legend-swatch neut"></span><span>Neutral (das)</span></div>
+                            <div class="legend-item"><span class="legend-swatch plur"></span><span>Plural</span></div>
+                            
+                            <div class="legend-group-title">Verben & Präfixe</div>
+                            <div class="legend-item"><span class="legend-swatch verb">V</span><span>Verb / Partizip</span></div>
+                            <div class="legend-item"><span class="legend-swatch pref-sep">um</span><span>Trennbares Präfix</span></div>
+                            <div class="legend-item"><span class="legend-swatch pref-insep">be</span><span>Untrennbares Präfix</span></div>
+                            
+                            <div class="legend-group-title">Kasus (Phrasen)</div>
+                            <div class="legend-item"><span class="legend-swatch dativ"></span><span>Dativ-Phrase</span></div>
+                            <div class="legend-item"><span class="legend-swatch akkusativ"></span><span>Akkusativ-Phrase</span></div>
+                            
+                            <div class="legend-group-title">Nebensätze</div>
+                            <div class="legend-item"><span class="legend-swatch conj">weil</span><span>Konjunktion</span></div>
+                            <div class="legend-item"><span class="legend-swatch sub-verb">ist</span><span>Nebensatz-Verb</span></div>
+                            
+                            <div class="legend-group-title">Endungen & Details</div>
+                            <div class="legend-item"><span class="legend-swatch ending">-er</span><span>Deklinationsendung</span></div>
+                            <div class="legend-item"><span class="legend-swatch suffix">-ung</span><span>Nomen-Suffix</span></div>
+                            <div class="legend-item"><span class="legend-swatch mutation">ä</span><span>Vokalwechsel (Umlaut)</span></div>
+                        </div>
+                    </aside>
+
+                    <article class="story-card">
+                        <div class="story-body" id="storyText">
+                            <!-- Transcript gets loaded here -->
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 4. Vocabulary Section -->
+                <section class="section" aria-labelledby="vocab-heading">
+                    <div class="section-header">
+                        <h2 id="vocab-heading">Wortschatz (Vocabulary)</h2>
+                        <span class="section-note">Nach Wortart gruppiert</span>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Nomen (Nouns)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>die <span class="hl-fem">Kindersterblichkeit</span></td>
+                                    <td>infant mortality / child mortality</td>
+                                </tr>
+                                <tr>
+                                    <td>das <span class="hl-neut">Kindbettfieber</span></td>
+                                    <td>childbed fever / puerperal fever</td>
+                                </tr>
+                                <tr>
+                                    <td>die <span class="hl-fem">Geburtshilfe</span></td>
+                                    <td>obstetrics / midwifery</td>
+                                </tr>
+                                <tr>
+                                    <td>die <span class="hl-fem">Hebamme</span>, -n</td>
+                                    <td>midwife</td>
+                                </tr>
+                                <tr>
+                                    <td>die <span class="hl-fem">Obduktion</span>, -en</td>
+                                    <td>autopsy / post-mortem examination</td>
+                                </tr>
+                                <tr>
+                                    <td>die <span class="hl-fem">Blutvergiftung</span>, -en</td>
+                                    <td>blood poisoning / sepsis</td>
+                                </tr>
+                                <tr>
+                                    <td>der <span class="hl-masc">Krankheitserreger</span>, -</td>
+                                    <td>pathogen / disease germ</td>
+                                </tr>
+                                <tr>
+                                    <td>die <span class="hl-fem">Anerkennung</span></td>
+                                    <td>recognition / acknowledgement / appreciation</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Verben (Verbs)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="hl-verb">sterben</span> (stirbt, starb, ist gestorben)</td>
+                                    <td>to die</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">desinfizieren</span> (desinfiziert, desinfizierte, hat desinfiziert)</td>
+                                    <td>to disinfect</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">meiden</span> (meidet, mied, hat gemieden)</td>
+                                    <td>to avoid / to shun</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">verhindern</span> (verhindert, verhinderte, hat verhindert)</td>
+                                    <td>to prevent</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">sich zuziehen</span> (zieht sich zu, zog sich zu, hat sich zugezogen)</td>
+                                    <td>to catch / to contract (an illness) / to sustain (an injury)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Adjektive (Adjectives)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>grimmig</td>
+                                    <td>grim / fierce</td>
+                                </tr>
+                                <tr>
+                                    <td>üblich</td>
+                                    <td>common / customary / standard</td>
+                                </tr>
+                                <tr>
+                                    <td>merkwürdig</td>
+                                    <td>strange / peculiar / odd</td>
+                                </tr>
+                                <tr>
+                                    <td>verbittert</td>
+                                    <td>embittered / bitter</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 5. Grammar Section -->
+                <section class="section" aria-labelledby="grammar-heading">
+                    <div class="section-header">
+                        <h2 id="grammar-heading">Grammatik (Grammar Notes)</h2>
+                        <span class="section-note">Schlüsselkonzepte aus der Episode</span>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>1. Relativsätze (Relative Clauses)</h3>
+                        <p class="grammar-explanation">
+                            Relative clauses in German are subordinate clauses that describe a noun in the main clause. They are introduced by relative pronouns (such as <strong>der</strong>, <strong>die</strong>, <strong>das</strong>) and place the conjugated verb at the very end of the clause.
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">Ignaz Semmelweis war ein Arzt, <span class="hl-conj">der</span> im 19. Jahrhundert <span class="hl-sub-verb">lebte</span>.</p>
+                                <p class="en-translation">Ignaz Semmelweis was a doctor who lived in the 19th century.</p>
+                            </div>
+                            <div class="grammar-example">
+                                <p class="de-sentence">...eine Verletzung, <span class="hl-conj">die</span> er sich bei einer Obduktion <span class="hl-sub-verb">zugezogen hatte</span>.</p>
+                                <p class="en-translation">...an injury which he had contracted during an autopsy.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>2. Plusquamperfekt (Past Perfect Tense)</h3>
+                        <p class="grammar-explanation">
+                            The Plusquamperfekt is used to describe actions that occurred prior to a certain point of time in the past. It is formed by using the simple past (Präteritum) of the auxiliary verb <strong>haben</strong> (hatte) or <strong>sein</strong> (war) together with the past participle (Partizip II) of the main verb.
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">Er <span class="hl-verb">war</span> Pathologe <span class="hl-verb">gewesen</span>...</p>
+                                <p class="en-translation">He had been a pathologist...</p>
+                            </div>
+                            <div class="grammar-example">
+                                <p class="de-sentence">...die er sich bei einer Obduktion <span class="hl-verb">zugezogen hatte</span>.</p>
+                                <p class="en-translation">...which he had contracted during an autopsy.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>3. Nebensätze mit "dass" (Subordinate Clauses with "dass")</h3>
+                        <p class="grammar-explanation">
+                            The conjunction <strong>dass</strong> (that) introduces subordinate clauses that function as objects or subjects of the main verb. In these clauses, the conjugated verb is pushed to the very end of the clause.
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">Damals war es üblich, <span class="hl-conj">dass</span> Frauen viele Kinder <span class="hl-sub-verb">bekamen</span>.</p>
+                                <p class="en-translation">Back then it was common that women had many children.</p>
+                            </div>
+                            <div class="grammar-example">
+                                <p class="de-sentence">Er sagte den Ärzten und Studenten, <span class="hl-conj">dass</span> sie sich die Hände mit einer Lösung aus Chlorkalk waschen <span class="hl-sub-verb">mussten</span>...</p>
+                                <p class="en-translation">He told the doctors and students that they had to wash their hands with a solution of chlorinated lime...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </main>
+
+        <footer>
+            <p>Slow German Podcast-Inhalte sind Eigentum von Annik Rubens. Besuchen Sie <a href="https://slowgerman.com" target="_blank">slowgerman.com</a> für das Original.</p>
+            <p>Erstellt für strukturierte Deutschpraxis – Stand: Juli 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        const plainStory = `<p>Ich habe letztens ein altes Familienfoto gesehen. Es zeigt Verwandte von mir vor ungefähr hundert Jahren oder mehr. Zu sehen sind ein grimmig dreinschauender Vater und eine sehr müde aussehende Mutter und viele, viele Kinder. Damals war es üblich, dass Frauen viele Kinder bekamen. Schuld war daran nicht nur die fehlende Verhütung, sondern auch die Kindersterblichkeit. Die Menschen wussten, dass viele ihrer Kinder nicht alt werden würden. Nur wenige schafften es bis ins Erwachsenenalter. Ich habe mir die Statistiken angesehen: Um das Jahr 1870 starb eines von vier Neugeborenen in seinem ersten Lebensjahr, also 25 Prozent. 1938 waren es noch 6 von 100 Lebendgeborenen, also nur noch 6 Prozent. Heute sterben nur noch etwa drei von 1.000 Kindern, also 0,3 Prozent. Das ist eine wahnsinnige Erfolgsgeschichte.</p>
+<p>Und auch bei den Frauen gab es positive Nachrichten: Während früher sehr viele Frauen im sogenannten Kindbett starben, also bei der Geburt oder kurz danach, ist das heute nur noch sehr selten. Dafür gab es viele Gründe, und über einen Grund möchte ich Dir heute mehr erzählen. In dieser wahren Geschichte geht es um einen Mann namens Ignaz Semmelweis.</p>
+<p>Ignaz Semmelweis war ein Arzt, der im 19. Jahrhundert lebte. Er wurde 1818 in Budapest geboren. Damals gehörte Ungarn noch zum Kaiserreich Österreich. Er studierte Medizin in Wien und entschied sich als Spezialfach für die Geburtshilfe, also für die Betreuung von Frauen, die ein Kind bekommen. Nach seinem Studium begann er in Wien im Allgemeinen Krankenhaus zu arbeiten. Das war eines der größten Krankenhäuser Europas, und viele junge Ärzte wurden dort ausgebildet.</p>
+<p>Im Krankenhaus gab es zwei Geburtsstationen. In der einen Station arbeiteten Ärzte und Medizinstudenten, in der anderen Hebammen, die dort ausgebildet wurden. Die Frauen wollten alle lieber zu den Hebammen gehen, und das hatte einen wichtigen Grund: Auf der Station der Ärzte starben viele Frauen nach der Geburt – bei den Hebammen war diese Zahl viel geringer. Niemand wusste, warum das so war. Die Ärzte dachten, es liege vielleicht an der Luft oder an der Angst der Frauen. Damals gab es viele Theorien, aber keine Beweise.</p>
+<p>Ignaz Semmelweis wurde neugierig. Er wollte den Grund dafür herausfinden. Eines Tages starb sein Freund. Er war Pathologe gewesen und starb kurz nach einer Verletzung, die er sich bei einer Obduktion zugezogen hatte. Eine Obduktion ist die Untersuchung eines toten Menschen um herauszufinden, woran er gestorben ist. Der Freund hatte sich bei einer Untersuchung an der Hand verletzt, und kurz danach bekam er dieselben Symptome wie die Frauen, die im Krankenhaus nach der Geburt starben. Da hatte Semmelweis eine Idee: Vielleicht hatten die Ärzte etwas von den Toten auf die gebärenden Frauen übertragen. Die Ärzte machten nämlich Obduktionen, also Leichenuntersuchungen, und gingen danach ohne sich die Hände zu desinfizieren zu den Geburten. Hygiene galt als Zeitverschwendung. Manche wuschen sich nichtmal die Hände mit Wasser und Seife. Niemand fand das damals merkwürdig, es war ganz normal. Über Bakterien und andere Krankheitserreger wusste man damals noch nichts.</p>
+<p>Semmelweis wollte herausfinden, ob seine Theorie richtig war. Er sagte den Ärzten und Studenten, dass sie sich die Hände mit einer Lösung aus Chlorkalk waschen mussten, bevor sie in die Geburtsstation gingen. Und plötzlich geschah etwas Erstaunliches: Die Zahl der toten Frauen sank sehr schnell. Innerhalb weniger Monate starben fast keine Frauen mehr am sogenannten Kindbettfieber. Das war ein riesiger Erfolg.</p>
+<p>Hat man Semmelweis dafür gefeiert und belohnt? Nein. Im Gegenteil. Die Ärzte glaubten ihm nicht. Sie fühlten sich angegriffen. Denn die Theorie sagte ja im Grunde, dass sie selbst schuld waren am Tod vieler Frauen. Das wollte natürlich kein Arzt hören. Außerdem konnte Semmelweis nicht wirklich erklären, warum das Händewaschen half – Bakterien waren noch nicht entdeckt. Erst später, durch die Arbeiten von Louis Pasteur, verstand man, dass winzige Lebewesen Krankheiten verursachen können. Doch Semmelweis hatte das Problem schon vorher gelöst, einfach durch Beobachtung und ein Experiment.</p>
+<p>Er versuchte, seine Ideen bekannt zu machen, schrieb Briefe und Artikel, später sogar ein Buch über seine Erfahrungen. Aber viele Leute lachten über ihn. Er wurde nicht ernst genommen. Heute weiß man, dass er mit allem recht hatte, doch zu seiner Zeit war er ein Außenseiter.</p>
+<p>Nach einigen Jahren verließ Semmelweis Wien und ging zurück nach Budapest. Dort arbeitete er weiter als Arzt und führte das Händewaschen auch in der Geburtsstation seiner Heimatstadt ein. Wieder sanken die Todesfälle deutlich. Trotzdem bekam er keine Anerkennung. Viele seiner Kollegen mieden ihn, und er wurde immer einsamer. Gegen Ende seines Lebens war er sehr verbittert und krank. 1865 wurde er in eine psychiatrische Klinik gebracht, wo er nur wenige Wochen später starb – vermutlich an einer Blutvergiftung, also genau an der Krankheit, die er so oft verhindern wollte.</p>
+<p>Erst Jahre nach seinem Tod erkannte die Welt, wie wichtig seine Entdeckung war. Heute gilt Ignaz Semmelweis als einer der Väter der modernen Hygiene. Händewaschen und vor allem die Hände zu desinfizieren gehört heute zu den einfachsten und wichtigsten Regeln der Medizin. Was heute selbstverständlich is, war zu den Zeiten von Ignaz Semmelweis undenkbar. Gut, dass wir Menschen manchmal klüger werden und dazulernen.</p>`;
+
+        const highlightedStory = `<p>Ich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">habe</span> letztens <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">ein altes <span style="color:var(--hl-neut); font-weight:bold;">Familienfoto</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gesehen</span>. Es <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">zeigt</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;"><span style="color:var(--hl-plur); font-weight:bold;">Verwandte</span> von mir</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">vor ungefähr hundert <span style="color:var(--hl-plur); font-weight:bold;">Jahren</span></span> oder mehr. Zu <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sehen</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sind</span> ein grimmig dreinschauender <span style="color:var(--hl-masc); font-weight:bold;">Vater</span> und eine sehr müde aussehende <span style="color:var(--hl-fem); font-weight:bold;">Mutter</span> und viele, viele <span style="color:var(--hl-plur); font-weight:bold;">Kinder</span>. Damals <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">war</span> es üblich, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> <span style="color:var(--hl-plur); font-weight:bold;">Frauen</span> viele <span style="color:var(--hl-plur); font-weight:bold;">Kinder</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">bekamen</span>. <span style="color:var(--hl-fem); font-weight:bold;">Schuld</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">war</span> daran nicht nur die fehlende <span style="color:var(--hl-fem); font-weight:bold;">Verhütung</span>, sondern auch die <span style="color:var(--hl-fem); font-weight:bold;">Kindersterblichkeit</span>. Die <span style="color:var(--hl-plur); font-weight:bold;">Menschen</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wussten</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> viele ihrer <span style="color:var(--hl-plur); font-weight:bold;">Kinder</span> nicht alt <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">werden würden</span>. Nur wenige <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schafften</span> es <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">bis ins <span style="color:var(--hl-neut); font-weight:bold;">Erwachsenenalter</span></span>. Ich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">habe</span> mir <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">die <span style="color:var(--hl-plur); font-weight:bold;">Statistiken</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">angesehen</span>: <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">Um das <span style="color:var(--hl-neut); font-weight:bold;">Jahr</span> 1870</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">starb</span> eines <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">von vier <span style="color:var(--hl-plur); font-weight:bold;">Neugeborenen</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in seinem ersten <span style="color:var(--hl-neut); font-weight:bold;">Lebensjahr</span></span>, also 25 <span style="color:var(--hl-neut); font-weight:bold;">Prozent</span>. 1938 <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">waren</span> es noch 6 <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">von 100 <span style="color:var(--hl-plur); font-weight:bold;">Lebendgeborenen</span></span>, also nur noch 6 <span style="color:var(--hl-neut); font-weight:bold;">Prozent</span>. Heute <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sterben</span> nur noch etwa drei <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">von 1.000 <span style="color:var(--hl-plur); font-weight:bold;">Kindern</span></span>, also 0,3 <span style="color:var(--hl-neut); font-weight:bold;">Prozent</span>. Das <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> eine wahnsinnige <span style="color:var(--hl-fem); font-weight:bold;">Erfolgsgeschichte</span>.</p>
+<p>Und auch <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">bei den <span style="color:var(--hl-plur); font-weight:bold;">Frauen</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gab</span> es positive <span style="color:var(--hl-plur); font-weight:bold;">Nachrichten</span>: <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">Während</span> früher sehr viele <span style="color:var(--hl-plur); font-weight:bold;">Frauen</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">im sogenannten <span style="color:var(--hl-neut); font-weight:bold;">Kindbett</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">starben</span>, also <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">bei der <span style="color:var(--hl-fem); font-weight:bold;">Geburt</span></span> oder kurz danach, <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> das heute nur noch sehr selten. Dafür <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gab</span> es viele <span style="color:var(--hl-plur); font-weight:bold;">Gründe</span>, und <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">über einen <span style="color:var(--hl-masc); font-weight:bold;">Grund</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">möchte</span> ich Dir heute mehr <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">erzählen</span>. <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">In dieser wahren <span style="color:var(--hl-fem); font-weight:bold;">Geschichte</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">geht</span> es <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">um einen <span style="color:var(--hl-masc); font-weight:bold;">Mann</span> namens Ignaz Semmelweis</span>.</p>
+<p>Ignaz Semmelweis <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">war</span> ein <span style="color:var(--hl-masc); font-weight:bold;">Arzt</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">der</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">im 19. <span style="color:var(--hl-neut); font-weight:bold;">Jahrhundert</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">lebte</span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wurde</span> 1818 <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in <span style="color:var(--hl-neut); font-weight:bold;">Budapest</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">geboren</span>. Damals <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gehörte</span> <span style="color:var(--hl-neut); font-weight:bold;">Ungarn</span> noch <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">zum <span style="color:var(--hl-neut); font-weight:bold;">Kaiserreich</span> Österreich</span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">studierte</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;"><span style="color:var(--hl-fem); font-weight:bold;">Medizin</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in <span style="color:var(--hl-neut); font-weight:bold;">Wien</span></span> und <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">entschied sich</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">als <span style="color:var(--hl-neut); font-weight:bold;">Spezialfach</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">für die <span style="color:var(--hl-fem); font-weight:bold;">Geburtshilfe</span></span>, also <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">für die <span style="color:var(--hl-fem); font-weight:bold;">Betreuung</span> von <span style="color:var(--hl-plur); font-weight:bold;">Frauen</span></span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">die</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">ein <span style="color:var(--hl-neut); font-weight:bold;">Kind</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">bekommen</span>. <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">Nach seinem <span style="color:var(--hl-neut); font-weight:bold;">Studium</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">begann</span> er <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in <span style="color:var(--hl-neut); font-weight:bold;">Wien</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">im Allgemeinen <span style="color:var(--hl-neut); font-weight:bold;">Krankenhaus</span></span> zu <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">arbeiten</span>. Das <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">war</span> eines der größten <span style="color:var(--hl-plur); font-weight:bold;">Krankenhäuser</span> Europas, und viele junge <span style="color:var(--hl-plur); font-weight:bold;">Ärzte</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wurden</span> dort <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ausgebildet</span>.</p>
+<p><span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">Im <span style="color:var(--hl-neut); font-weight:bold;">Krankenhaus</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gab</span> es zwei <span style="color:var(--hl-plur); font-weight:bold;">Geburtsstationen</span>. <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">In der einen <span style="color:var(--hl-fem); font-weight:bold;">Station</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">arbeiteten</span> <span style="color:var(--hl-plur); font-weight:bold;">Ärzte</span> und <span style="color:var(--hl-plur); font-weight:bold;">Medizinstudenten</span>, <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in der anderen</span> <span style="color:var(--hl-plur); font-weight:bold;">Hebammen</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">die</span> dort <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">ausgebildet wurden</span>. Die <span style="color:var(--hl-plur); font-weight:bold;">Frauen</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wollten</span> alle lieber <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">zu den <span style="color:var(--hl-plur); font-weight:bold;">Hebammen</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gehen</span>, und das <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">hatte</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">einen wichtigen <span style="color:var(--hl-masc); font-weight:bold;">Grund</span></span>: <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">Auf der <span style="color:var(--hl-fem); font-weight:bold;">Station</span> der <span style="color:var(--hl-plur); font-weight:bold;">Ärzte</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">starben</span> viele <span style="color:var(--hl-plur); font-weight:bold;">Frauen</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">nach der <span style="color:var(--hl-fem); font-weight:bold;">Geburt</span></span> – <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">bei den <span style="color:var(--hl-plur); font-weight:bold;">Hebammen</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">war</span> diese <span style="color:var(--hl-fem); font-weight:bold;">Zahl</span> viel geringer. Niemand <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wusste</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">warum</span> das so <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">war</span>. Die <span style="color:var(--hl-plur); font-weight:bold;">Ärzte</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">dachten</span>, es <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">liege</span> vielleicht <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">an der <span style="color:var(--hl-fem); font-weight:bold;">Luft</span></span> oder <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">an der <span style="color:var(--hl-fem); font-weight:bold;">Angst</span> der <span style="color:var(--hl-plur); font-weight:bold;">Frauen</span></span>. Damals <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gab</span> es viele <span style="color:var(--hl-plur); font-weight:bold;">Theorien</span>, aber keine <span style="color:var(--hl-plur); font-weight:bold;">Beweise</span>.</p>
+<p>Ignaz Semmelweis <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wurde</span> neugierig. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wollte</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">den <span style="color:var(--hl-masc); font-weight:bold;">Grund</span> dafür</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">heraus</span><span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">finden</span>. Eines <span style="color:var(--hl-masc); font-weight:bold;">Tages</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">starb</span> sein <span style="color:var(--hl-masc); font-weight:bold;">Freund</span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">war</span> <span style="color:var(--hl-masc); font-weight:bold;">Pathologe</span> gewesen und <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">starb</span> kurz <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">nach einer <span style="color:var(--hl-fem); font-weight:bold;">Verletzung</span></span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">die</span> er sich <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">bei einer <span style="color:var(--hl-fem); font-weight:bold;">Obduktion</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">zugezogen hatte</span>. Eine <span style="color:var(--hl-fem); font-weight:bold;">Obduktion</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> die <span style="color:var(--hl-fem); font-weight:bold;">Untersuchung</span> eines toten <span style="color:var(--hl-masc); font-weight:bold;">Menschen</span> um <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">heraus</span>zu<span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">finden</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">woran</span> er gestorben <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">ist</span>. Der <span style="color:var(--hl-masc); font-weight:bold;">Freund</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">hatte</span> sich <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">bei einer <span style="color:var(--hl-fem); font-weight:bold;">Untersuchung</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">an der <span style="color:var(--hl-fem); font-weight:bold;">Hand</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">verletzt</span>, und kurz danach <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">bekam</span> er dieselben <span style="color:var(--hl-plur); font-weight:bold;">Symptome</span> wie die <span style="color:var(--hl-plur); font-weight:bold;">Frauen</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">die</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">im <span style="color:var(--hl-neut); font-weight:bold;">Krankenhaus</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">nach der <span style="color:var(--hl-fem); font-weight:bold;">Geburt</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">starben</span>. Da <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">hatte</span> Semmelweis <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">eine <span style="color:var(--hl-fem); font-weight:bold;">Idee</span></span>: Vielleicht <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">hatten</span> die <span style="color:var(--hl-plur); font-weight:bold;">Ärzte</span> etwas <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">von den <span style="color:var(--hl-plur); font-weight:bold;">Toten</span></span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">auf die gebärenden <span style="color:var(--hl-plur); font-weight:bold;">Frauen</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">übertragen</span>. Die <span style="color:var(--hl-plur); font-weight:bold;">Ärzte</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">machten</span> nämlich <span style="color:var(--hl-plur); font-weight:bold;">Obduktionen</span>, also <span style="color:var(--hl-plur); font-weight:bold;">Leichenuntersuchungen</span>, und <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gingen</span> danach ohne sich die <span style="color:var(--hl-plur); font-weight:bold;">Hände</span> zu desinfizieren zu den <span style="color:var(--hl-plur); font-weight:bold;">Geburten</span>. <span style="color:var(--hl-fem); font-weight:bold;">Hygiene</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">galt</span> als <span style="color:var(--hl-fem); font-weight:bold;">Zeitverschwendung</span>. Manche <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wuschen</span> sich nichtmal die <span style="color:var(--hl-plur); font-weight:bold;">Hände</span> mit <span style="color:var(--hl-neut); font-weight:bold;">Wasser</span> und <span style="color:var(--hl-fem); font-weight:bold;">Seife</span>. Niemand <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">fand</span> das damals merkwürdig, es <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">war</span> ganz normal. Über <span style="color:var(--hl-plur); font-weight:bold;">Bakterien</span> und andere <span style="color:var(--hl-plur); font-weight:bold;">Krankheitserreger</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wusste</span> man damals noch nichts.</p>
+<p>Semmelweis <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wollte</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">heraus</span><span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">finden</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">ob</span> seine <span style="color:var(--hl-fem); font-weight:bold;">Theorie</span> richtig <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">war</span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sagte</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">den <span style="color:var(--hl-plur); font-weight:bold;">Ärzten</span> und <span style="color:var(--hl-plur); font-weight:bold;">Studenten</span></span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> sie sich die <span style="color:var(--hl-plur); font-weight:bold;">Hände</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">mit einer <span style="color:var(--hl-fem); font-weight:bold;">Lösung</span> aus <span style="color:var(--hl-masc); font-weight:bold;">Chlorkalk</span></span> waschen <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">mussten</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">bevor</span> sie <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in die <span style="color:var(--hl-fem); font-weight:bold;">Geburtsstation</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">gingen</span>. Und plötzlich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">geschah</span> etwas Erstaunliches: Die <span style="color:var(--hl-fem); font-weight:bold;">Zahl</span> der toten <span style="color:var(--hl-plur); font-weight:bold;">Frauen</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sank</span> sehr schnell. <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">Innerhalb weniger <span style="color:var(--hl-plur); font-weight:bold;">Monate</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">starben</span> fast keine <span style="color:var(--hl-plur); font-weight:bold;">Frauen</span> mehr <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">am sogenannten <span style="color:var(--hl-neut); font-weight:bold;">Kindbettfieber</span></span>. Das war ein riesiger Erfolg.</p>
+<p>Hat man Semmelweis dafür gefeiert und belohnt? Nein. Im Gegenteil. Die Ärzte glaubten ihm nicht. Sie fühlten sich angegriffen. Denn die <span style="color:var(--hl-fem); font-weight:bold;">Theorie</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sagte</span> ja im Grunde, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> sie selbst schuld <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">am <span style="color:var(--hl-masc); font-weight:bold;">Tod</span> vieler <span style="color:var(--hl-plur); font-weight:bold;">Frauen</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">waren</span>. Das <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wollte</span> natürlich kein <span style="color:var(--hl-masc); font-weight:bold;">Arzt</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">hören</span>. Außerdem <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">konnte</span> Semmelweis nicht wirklich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">erklären</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">warum</span> das Händewaschen half – Bakterien waren noch nicht entdeckt. Erst später, <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">durch die <span style="color:var(--hl-plur); font-weight:bold;">Arbeiten</span> von Louis Pasteur</span>, <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">verstand</span> man, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> winzige <span style="color:var(--hl-plur); font-weight:bold;">Lebewesen</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;"><span style="color:var(--hl-plur); font-weight:bold;">Krankheiten</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">verursachen können</span>. Doch Semmelweis <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">hatte</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">das <span style="color:var(--hl-neut); font-weight:bold;">Problem</span></span> schon vorher <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gelöst</span>, einfach durch Beobachtung und ein Experiment.</p>
+<p>Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">versuchte</span>, <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">seine <span style="color:var(--hl-plur); font-weight:bold;">Ideen</span></span> bekannt zu machen, <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schrieb</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;"><span style="color:var(--hl-plur); font-weight:bold;">Briefe</span> und <span style="color:var(--hl-plur); font-weight:bold;">Artikel</span></span>, später sogar <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">ein <span style="color:var(--hl-neut); font-weight:bold;">Buch</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">über seine <span style="color:var(--hl-plur); font-weight:bold;">Erfahrungen</span></span>. Aber viele <span style="color:var(--hl-plur); font-weight:bold;">Leute</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">lachten</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">über ihn</span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wurde</span> nicht ernst <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">genommen</span>. Heute <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">weiß</span> man, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> er <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">mit allem</span> recht <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">hatte</span>, doch <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">zu seiner <span style="color:var(--hl-fem); font-weight:bold;">Zeit</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">war</span> er ein <span style="color:var(--hl-masc); font-weight:bold;">Außenseiter</span>.</p>
+<p><span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">Nach einigen <span style="color:var(--hl-plur); font-weight:bold;">Jahren</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">verließ</span> Semmelweis <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;"><span style="color:var(--hl-neut); font-weight:bold;">Wien</span></span> und <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ging</span> zurück nach Budapest. Dort <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">arbeitete</span> er weiter <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">als <span style="color:var(--hl-masc); font-weight:bold;">Arzt</span></span> und <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">führte</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">das <span style="color:var(--hl-neut); font-weight:bold;">Händewaschen</span></span> auch <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in der <span style="color:var(--hl-fem); font-weight:bold;">Geburtsstation</span> seiner <span style="color:var(--hl-fem); font-weight:bold;">Heimatstadt</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">ein</span>. Wieder <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sanken</span> die <span style="color:var(--hl-plur); font-weight:bold;">Todesfälle</span> deutlich. Trotzdem <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">bekam</span> er keine <span style="color:var(--hl-fem); font-weight:bold;">Anerkennung</span>. Viele seiner <span style="color:var(--hl-plur); font-weight:bold;">Kollegen</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">mieden</span> ihn, und er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wurde</span> immer einsamer. <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">Gegen <span style="color:var(--hl-neut); font-weight:bold;">Ende</span> seines <span style="color:var(--hl-neut); font-weight:bold;">Lebens</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">war</span> er sehr verbittert und krank. 1865 <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wurde</span> er <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in eine psychiatrische <span style="color:var(--hl-fem); font-weight:bold;">Klinik</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gebracht</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">wo</span> er nur wenige <span style="color:var(--hl-plur); font-weight:bold;">Wochen</span> später <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">starb</span> – vermutlich <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">an einer <span style="color:var(--hl-fem); font-weight:bold;">Blutvergiftung</span></span>, also genau <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">an der <span style="color:var(--hl-fem); font-weight:bold;">Krankheit</span></span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">die</span> er so oft <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">verhindern</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">wollte</span>.</p>
+<p>Erst <span style="color:var(--hl-plur); font-weight:bold;">Jahre</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">nach seinem <span style="color:var(--hl-masc); font-weight:bold;">Tod</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">erkannte</span> die <span style="color:var(--hl-fem); font-weight:bold;">Welt</span>, wie wichtig seine <span style="color:var(--hl-fem); font-weight:bold;">Entdeckung</span> war. Heute <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gilt</span> Ignaz Semmelweis <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">als einer der <span style="color:var(--hl-plur); font-weight:bold;">Väter</span> der modernen <span style="color:var(--hl-fem); font-weight:bold;">Hygiene</span></span>. <span style="color:var(--hl-neut); font-weight:bold;">Händewaschen</span> und vor allem die <span style="color:var(--hl-plur); font-weight:bold;">Hände</span> zu desinfizieren <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gehört</span> heute <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">zu den einfachsten und wichtigsten <span style="color:var(--hl-plur); font-weight:bold;">Regeln</span> der <span style="color:var(--hl-fem); font-weight:bold;">Medizin</span></span>. Was heute selbstverständlich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span>, <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">war</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">zu den <span style="color:var(--hl-plur); font-weight:bold;">Zeiten</span> von Ignaz Semmelweis</span> undenkbar. Gut, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> wir <span style="color:var(--hl-plur); font-weight:bold;">Menschen</span> manchmal klüger <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">werden</span> und <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">dazulernen</span>.</p>`;
+
+        const storedTheme = localStorage.getItem("theme") || "dark";
+        document.documentElement.setAttribute("data-theme", storedTheme);
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute("data-theme");
+            const next    = current === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            localStorage.setItem("theme", next);
+        }
+
+        function renderStory(highlighted) {
+            const storyText = document.getElementById("storyText");
+            storyText.innerHTML = highlighted ? highlightedStory : plainStory;
+            storyText.classList.toggle("is-highlighted", highlighted);
+        }
+
+        function toggleHighlight() {
+            const highlighted = document.getElementById("highlightToggle").checked;
+            renderStory(highlighted);
+            document.querySelector('main').classList.toggle('is-highlighted', highlighted);
+        }
+
+        renderStory(false);
+    </script>
+</body>
+</html>

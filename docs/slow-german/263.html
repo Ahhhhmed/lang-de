@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SG 263: Der Humorist Loriot – Deutsch Lernen</title>
+    <meta name="description" content="Episode 263 des Slow German Podcasts über den berühmten Humoristen Loriot mit Audio-Player, Spotify-Link und Grammatik-Markierungen im Transkript.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* === DESIGN TOKENS === */
+        :root {
+            --bg-primary:    #f6f7f9;
+            --bg-secondary:  #ffffff;
+            --bg-tertiary:   #eef2f6;
+            --text-primary:   #111827;
+            --text-secondary: #536072;
+            --text-muted:     #7b8794;
+            --border-color:  #d9e0e8;
+            --accent:        #2563eb;
+            --accent-hover:  #1d4ed8;
+            --accent-soft:   #dbeafe;
+            --good:    #15803d;
+            --warning: #b45309;
+            --shadow: 0 12px 32px rgb(17 24 39 / 0.08);
+
+            /* Grammar Highlighting */
+            --hl-masc:#1a73e8; --hl-fem:#d93025; --hl-neut:#188038; --hl-plur:#a142f4;
+            --hl-verb:#4b0082; --hl-insep-color:#5f6368; --hl-insep-border:#9aa0a6;
+            --hl-dat-border:#8ab4f8; --hl-akk-border:#81c995;
+            --hl-conj-bg:#ffe082; --hl-conj-color:#111827; --hl-subord-border:#fbc02d;
+        }
+        html[data-theme="dark"] {
+            --bg-primary:    #0d1117;
+            --bg-secondary:  #151b23;
+            --bg-tertiary:   #1f2937;
+            --text-primary:   #f3f4f6;
+            --text-secondary: #a7b0bd;
+            --text-muted:     #7d8794;
+            --border-color:  #2f3a48;
+            --accent:        #60a5fa;
+            --accent-hover:  #93c5fd;
+            --accent-soft:   #172554;
+            --good:    #4ade80;
+            --warning: #fbbf24;
+            --shadow: 0 18px 44px rgb(0 0 0 / 0.35);
+
+            /* Grammar Highlighting */
+            --hl-masc:#60a5fa; --hl-fem:#f87171; --hl-neut:#4ade80; --hl-plur:#c084fc;
+            --hl-verb:#a78bfa; --hl-insep-color:#9ca3af; --hl-insep-border:#6b7280;
+            --hl-dat-border:#93c5fd; --hl-akk-border:#86efac;
+            --hl-conj-bg:#4a3500; --hl-conj-color:#fde68a; --hl-subord-border:#fcd34d;
+        }
+
+        /* === BASE === */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.2s, color 0.2s;
+        }
+        a { color: inherit; }
+        h1, h2, h3, h4, .font-display { font-family: 'Outfit', sans-serif; }
+        h1 { font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.1; }
+        h2 { font-size: 1.35rem; }
+
+        .page {
+            width: min(980px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 28px 0 48px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 28px;
+        }
+        .nav-link {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .nav-link:hover { text-decoration: underline; }
+
+        .btn-theme {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            outline: none;
+            box-shadow: var(--shadow);
+        }
+        .btn-theme:hover { border-color: var(--accent); }
+
+        .section {
+            padding: 26px 0;
+            border-top: 1px solid var(--border-color);
+        }
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 14px;
+        }
+        .section-note { color: var(--text-muted); font-size: 0.86rem; }
+
+        /* === PLAYER CONTAINER === */
+        .podcast-player-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+        .podcast-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-spotify {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #1DB954;
+            color: #ffffff !important;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        .btn-spotify:hover { background-color: #1ed760; }
+        .btn-pdf {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: border-color 0.2s;
+        }
+        .btn-pdf:hover { border-color: var(--accent); }
+
+        /* === TRANSCRIPT GRID === */
+        .story-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        .story-badge {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .story-shell {
+            display: grid;
+            grid-template-columns: 230px minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+            border-top: 1px solid var(--border-color);
+            padding-top: 26px;
+        }
+        .story-controls {
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 16px;
+            position: sticky;
+            top: 20px;
+            box-shadow: var(--shadow);
+        }
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 650;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+            flex: 0 0 auto;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: var(--border-color);
+            transition: 0.2s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            width: 18px;
+            height: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #fff;
+            transition: 0.2s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--accent); }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        .story-body {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px 28px;
+            box-shadow: var(--shadow);
+        }
+        .story-body p { margin-bottom: 1.1em; }
+        .story-body p:last-child { margin-bottom: 0; }
+
+        /* LEGEND */
+        .legend {
+            display: grid;
+            gap: 9px;
+            margin-top: 18px;
+            color: var(--text-secondary);
+            font-size: 0.83rem;
+        }
+        .legend-group-title {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-top: 14px;
+            margin-bottom: 4px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 3px;
+        }
+        .legend-group-title:first-of-type { margin-top: 8px; }
+        .legend-item { display: flex; align-items: center; gap: 8px; }
+        .legend-swatch {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+        .legend-swatch.masc      { background: var(--hl-masc); }
+        .legend-swatch.fem       { background: var(--hl-fem); }
+        .legend-swatch.neut      { background: var(--hl-neut); }
+        .legend-swatch.plur      { background: var(--hl-plur); }
+        .legend-swatch.verb {
+            background: transparent; color: var(--hl-verb);
+            border-bottom: 2px dotted var(--hl-verb); border-radius: 0;
+        }
+        .legend-swatch.pref-sep {
+            background: transparent; border-bottom: 1px dashed var(--hl-verb); border-radius: 0;
+        }
+        .legend-swatch.pref-insep {
+            background: transparent; color: var(--hl-insep-color);
+            border-bottom: 1px dotted var(--hl-insep-border); border-radius: 0;
+        }
+        .legend-swatch.dativ {
+            background: transparent; border-bottom: 2.5px solid var(--hl-dat-border);
+            border-radius: 0; height: 12px;
+        }
+        .legend-swatch.akkusativ {
+            background: transparent; border-bottom: 2.5px solid var(--hl-akk-border);
+            border-radius: 0; height: 12px;
+        }
+        .legend-swatch.conj {
+            background: var(--hl-conj-bg); color: var(--hl-conj-color);
+            border-radius: 3px; font-size: 0.6rem; padding: 0 2px;
+        }
+        .legend-swatch.sub-verb {
+            background: transparent; border-bottom: 2px double var(--hl-subord-border);
+            border-radius: 0; height: 12px;
+        }
+        .legend-swatch.ending {
+            background: transparent; font-style: italic; font-weight: bold;
+            opacity: 0.75; color: var(--text-primary);
+        }
+        .legend-swatch.suffix {
+            background: transparent; font-style: italic; opacity: 0.6; color: var(--text-primary);
+        }
+        .legend-swatch.mutation {
+            background: transparent; color: var(--hl-fem); font-weight: bold;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 22px;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+
+        .icon-sun { display: none; }
+        html[data-theme="light"] .icon-moon { display: none; }
+        html[data-theme="light"] .icon-sun  { display: block; }
+
+        /* === VOCABULARY & GRAMMAR === */
+        .vocab-group {
+            margin-bottom: 24px;
+        }
+        .vocab-group h3 {
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .vocab-table th, .vocab-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .vocab-table th {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .vocab-table td {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        .vocab-table tr:last-child td {
+            border-bottom: none;
+        }
+        .vocab-table td:first-child {
+            font-weight: 600;
+        }
+
+        .grammar-concept {
+            margin-bottom: 24px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+        .grammar-concept h3 {
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        .grammar-explanation {
+            margin-bottom: 16px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .grammar-examples {
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .grammar-example {
+            padding-left: 12px;
+            border-left: 3px solid var(--accent-soft);
+        }
+        .de-sentence {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+        .en-translation {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Highlighting support for vocab and grammar */
+        .is-highlighted .hl-masc {
+            color: var(--hl-masc);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-fem {
+            color: var(--hl-fem);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-neut {
+            color: var(--hl-neut);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-plur {
+            color: var(--hl-plur);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-verb {
+            color: var(--hl-verb);
+            font-weight: bold;
+            border-bottom: 2px dotted var(--hl-verb);
+        }
+        .is-highlighted .hl-conj {
+            background: var(--hl-conj-bg);
+            color: var(--hl-conj-color);
+            border-radius: 3px;
+            padding: 0 4px;
+            font-weight: bold;
+        }
+        .is-highlighted .hl-sub-verb {
+            border-bottom: 2px double var(--hl-subord-border);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-dat {
+            border-bottom: 2.5px solid var(--hl-dat-border);
+            padding-bottom: 1px;
+        }
+        .is-highlighted .hl-akk {
+            border-bottom: 2.5px solid var(--hl-akk-border);
+            padding-bottom: 1px;
+        }
+        .is-highlighted .hl-pref-sep {
+            border-bottom: 1px dashed var(--hl-verb);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-pref-insep {
+            color: var(--hl-insep-color);
+            border-bottom: 1px dotted var(--hl-insep-border);
+            font-weight: bold;
+        }
+
+        @media (max-width: 760px) {
+            .story-shell { grid-template-columns: 1fr; }
+            .story-controls { position: static; }
+        }
+        @media (max-width: 560px) {
+            .page { width: min(100% - 24px, 980px); padding-top: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="topbar">
+            <a href="index.html" class="nav-link">← Zurück zur Episodenübersicht</a>
+            <button class="btn-theme" onclick="toggleTheme()" aria-label="Theme umschalten">
+                <svg class="icon-moon" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.38 5.38 0 0 1-4.4 2.26 5.4 5.4 0 0 1-4.14-9.5c.3-.08.58-.14.88-.16-.42-.16-.86-.24-1.24-.24z"/></svg>
+                <svg class="icon-sun"  width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0v-2a1 1 0 0 1 1-1zM5.64 5.64a1 1 0 0 1 1.41 0l1.42 1.42a1 1 0 0 1-1.42 1.42L5.64 7.05a1 1 0 0 1 0-1.41zm11.31 11.31a1 1 0 0 1 1.42 0l1.41 1.41a1 1 0 0 1-1.41 1.42l-1.41-1.42a1 1 0 0 1 0-1.41zM2 12a1 1 0 0 1 1-1h2a1 1 0 0 1 0 2H3a1 1 0 0 1-1-1zm16 0a1 1 0 0 1 1-1h2a1 1 0 0 1 0 2h-2a1 1 0 0 1-1-1zM7.05 18.36a1 1 0 0 1 0 1.42l-1.42 1.41a1 1 0 0 1-1.41-1.41l1.42-1.42a1 1 0 0 1 1.41 0zm11.31-11.3a1 1 0 0 1 0-1.42l1.42-1.41a1 1 0 0 1 1.41 1.41l-1.42 1.42a1 1 0 0 1-1.41 0z"/></svg>
+            </button>
+        </header>
+
+        <main>
+            <section class="section" aria-labelledby="ep-heading">
+                <div class="section-header">
+                    <h1 id="ep-heading">SG 263: Der Humorist Loriot</h1>
+                </div>
+
+                <!-- 1. Player Box -->
+                <div class="podcast-player-box">
+                    <audio controls style="width: 100%;">
+                        <source src="https://slowgerman.cdn.svmaudio.com/slowgerman/sg263.mp3" type="audio/mpeg">
+                        Ihr Browser unterstützt das Audio-Element nicht.
+                    </audio>
+                    <div class="podcast-links">
+                        <a href="https://open.spotify.com/show/1LjZv4vFFBWfFPH8bHczGb" target="_blank" class="btn-spotify">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px;"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.893-.982-.336.075-.668-.135-.744-.47-.077-.337.135-.668.47-.743 3.856-.88 7.15-.502 9.822 1.135.296.18.387.563.205.853zm1.224-2.723c-.226.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.076-1.182-.413.125-.85-.107-.975-.522-.125-.413.107-.85.522-.975 3.666-1.11 8.236-.574 11.343 1.34.367.225.487.707.26 1.074zm.106-2.833C14.384 8.71 8.563 8.52 5.176 9.548c-.52.158-1.07-.143-1.227-.662-.158-.52.143-1.07.662-1.228 3.885-1.18 10.316-.96 14.394 1.46.47.28.62.893.34 1.364-.28.47-.893.62-1.364.34z"/></svg>
+                            Auf Spotify anhören
+                        </a>
+                        <a href="https://slowgerman.com/folgen/sg263kurz.pdf" target="_blank" class="btn-pdf">Original-PDF herunterladen</a>
+                    </div>
+                </div>
+
+                <!-- 2. Meta Badges -->
+                <div class="story-meta">
+                    <span class="story-badge">SG 263</span>
+                    <span class="story-badge">B1/B2 Niveau</span>
+                </div>
+
+                <!-- 3. Shell containing Legend Sidebar + Text Body -->
+                <div class="story-shell">
+                    <aside class="story-controls">
+                        <div class="toggle-container">
+                            <span>Grammatik markieren</span>
+                            <label class="switch">
+                                <input type="checkbox" id="highlightToggle" onchange="toggleHighlight()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="legend" aria-label="Markierungslegende">
+                            <div class="legend-group-title">Nomen & Plural</div>
+                            <div class="legend-item"><span class="legend-swatch masc"></span><span>Maskulin (der)</span></div>
+                            <div class="legend-item"><span class="legend-swatch fem"></span><span>Feminin (die)</span></div>
+                            <div class="legend-item"><span class="legend-swatch neut"></span><span>Neutral (das)</span></div>
+                            <div class="legend-item"><span class="legend-swatch plur"></span><span>Plural</span></div>
+                            
+                            <div class="legend-group-title">Verben & Präfixe</div>
+                            <div class="legend-item"><span class="legend-swatch verb">V</span><span>Verb / Partizip</span></div>
+                            <div class="legend-item"><span class="legend-swatch pref-sep">um</span><span>Trennbares Präfix</span></div>
+                            <div class="legend-item"><span class="legend-swatch pref-insep">be</span><span>Untrennbares Präfix</span></div>
+                            
+                            <div class="legend-group-title">Kasus (Phrasen)</div>
+                            <div class="legend-item"><span class="legend-swatch dativ"></span><span>Dativ-Phrase</span></div>
+                            <div class="legend-item"><span class="legend-swatch akkusativ"></span><span>Akkusativ-Phrase</span></div>
+                            
+                            <div class="legend-group-title">Nebensätze</div>
+                            <div class="legend-item"><span class="legend-swatch conj">weil</span><span>Konjunktion</span></div>
+                            <div class="legend-item"><span class="legend-swatch sub-verb">ist</span><span>Nebensatz-Verb</span></div>
+                            
+                            <div class="legend-group-title">Endungen & Details</div>
+                            <div class="legend-item"><span class="legend-swatch ending">-er</span><span>Deklinationsendung</span></div>
+                            <div class="legend-item"><span class="legend-swatch suffix">-ung</span><span>Nomen-Suffix</span></div>
+                            <div class="legend-item"><span class="legend-swatch mutation">ä</span><span>Vokalwechsel (Umlaut)</span></div>
+                        </div>
+                    </aside>
+
+                    <article class="story-card">
+                        <div class="story-body" id="storyText">
+                            <!-- Transcript gets loaded here -->
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 4. Vocabulary Section -->
+                <section class="section" aria-labelledby="vocab-heading">
+                    <div class="section-header">
+                        <h2 id="vocab-heading">Wortschatz (Vocabulary)</h2>
+                        <span class="section-note">Nach Wortart gruppiert</span>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Nomen (Nouns)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="hl-masc">der Humorist</span>, -en</td>
+                                    <td>humorist / comedian (weak noun)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Leidenschaft</span>, -en</td>
+                                    <td>passion</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-masc">der Durchbruch</span>, -ü-e</td>
+                                    <td>breakthrough</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Alltagssituation</span>, -en</td>
+                                    <td>everyday situation</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-neut">das Missverständnis</span>, -se</td>
+                                    <td>misunderstanding</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Redewendung</span>, -en</td>
+                                    <td>idiomatic expression / phrase</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Auszeichnung</span>, -en</td>
+                                    <td>award / distinction</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-neut">das Erbe</span>, -n</td>
+                                    <td>heritage / legacy</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Verben (Verbs)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="hl-verb">versterben</span> (verstirbt, verstarb, ist verstorben)</td>
+                                    <td>to pass away (strong, intransitive)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">herausarbeiten</span> (arbeitet heraus, arbeitete heraus, hat herausgearbeitet)</td>
+                                    <td>to elaborate / highlight / carve out (separable)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">prägen</span> (prägt, prägte, hat geprägt)</td>
+                                    <td>to shape / influence / stamp</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Adjektive & Adverben (Adjectives & Adverbs)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>subtil</td>
+                                    <td>subtle</td>
+                                </tr>
+                                <tr>
+                                    <td>überspitzt</td>
+                                    <td>exaggerated / hyper-exaggerated</td>
+                                </tr>
+                                <tr>
+                                    <td>skurril</td>
+                                    <td>bizarre / whimsical</td>
+                                </tr>
+                                <tr>
+                                    <td>zeitlos</td>
+                                    <td>timeless</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 5. Grammar Section -->
+                <section class="section" aria-labelledby="grammar-heading">
+                    <div class="section-header">
+                        <h2 id="grammar-heading">Grammatik (Grammar Notes)</h2>
+                        <span class="section-note">Schlüsselkonzepte aus der Episode</span>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>1. Präteritum (Simple Past)</h3>
+                        <p class="grammar-explanation">
+                            The simple past tense is heavily used in formal written German, storytelling, and biographical narratives to describe past facts and actions. Weak verbs use the suffix <em>-te-</em>, while strong verbs undergo stem vowel changes.
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">Loriot ... <span class="hl-verb">wuchs</span> in bürgerlichen Verhältnissen <span class="hl-pref-sep">auf</span>...</p>
+                                <p class="en-translation">Loriot grew up in middle-class conditions... (Infinitive: <em>aufwachsen</em> - strong, separable)</p>
+                            </div>
+                            <div class="grammar-example">
+                                <p class="de-sentence">Er <span class="hl-verb">wurde</span> am 12. November 1923 ... <span class="hl-verb">geboren</span> und <span class="hl-verb">verstarb</span> am 22. August 2011...</p>
+                                <p class="en-translation">He was born on November 12, 1923, and passed away on August 22, 2011. (<em>wurde... geboren</em> is passive voice; <em>verstarb</em> is strong verb <em>versterben</em>)</p>
+                            </div>
+                            <div class="grammar-example">
+                                <p class="de-sentence">Nach dem Abitur <span class="hl-verb">studierte</span> er Malerei und Grafik...</p>
+                                <p class="en-translation">After finishing school, he studied painting and graphic arts. (Infinitive: <em>studieren</em> - weak, non-separable)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>2. Temporale Nebensätze mit "als" (Temporal subordinate clauses with "when")</h3>
+                        <p class="grammar-explanation">
+                            The subordinating conjunction <strong>als</strong> is used for completed past events or periods. It triggers subordinate word order, sending the conjugated verb to the very end of the clause.
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">...in einer Zeit, <span class="hl-conj">als</span> Deutschland sich vom Zweiten Weltkrieg <span class="hl-sub-verb">erholte</span>.</p>
+                                <p class="en-translation">...in a time when Germany was recovering from the Second World War.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>3. Reflexive Verben (Reflexive Verbs)</h3>
+                        <p class="grammar-explanation">
+                            Reflexive verbs express actions that return to the subject. The reflexive pronoun must match the case required by the verb (often accusative or dative) and agree in person with the subject.
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">...als Deutschland <span class="hl-akk">sich</span> vom Zweiten Weltkrieg erholte.</p>
+                                <p class="en-translation">...when Germany recovered. (Infinitive: <em>sich erholen</em> - reflexive pronoun is accusative)</p>
+                            </div>
+                            <div class="grammar-example">
+                                <p class="de-sentence">Die Sketche von Loriot <span class="hl-verb">zeichneten</span> <span class="hl-akk">sich</span> durch subtilen... Humor <span class="hl-pref-sep">aus</span>.</p>
+                                <p class="en-translation">Loriot's sketches were characterized by subtle humor. (Infinitive: <em>sich auszeichnen durch</em> - reflexive, separable, accusative pronoun)</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </main>
+
+        <footer>
+            <p>Slow German Podcast-Inhalte sind Eigentum von Annik Rubens. Besuchen Sie <a href="https://slowgerman.com" target="_blank">slowgerman.com</a> für das Original.</p>
+            <p>Erstellt für strukturierte Deutschpraxis – Stand: Juli 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        const plainStory = `<p>Ich möchte Dir heute etwas erzählen über einen der bekanntesten Humoristen Deutschlands. Er wäre jetzt 100 Jahre alt, daher ist das doch eine gute Idee, an ihn zu erinnern, oder?</p>
+<p>Loriot, eigentlich Bernhard-Viktor genannt „Vicco“ Christoph-Carl von Bülow, war ein deutscher Humorist, Cartoonist, Regisseur und Schauspieler. Er wurde am 12. November 1923 in Brandenburg an der Havel geboren und verstarb am 22. August 2011 am Starnberger See.</p>
+<p>Die Geschichte von Loriot begann in einer Zeit, als Deutschland sich vom Zweiten Weltkrieg erholte. Er wuchs in bürgerlichen Verhältnissen auf und entwickelte schon früh eine Leidenschaft für Humor und Kunst. Nach dem Abitur studierte er Malerei und Grafik an der Hochschule für Bildende Künste in Hamburg.</p>
+<p>Loriots Durchbruch erfolgte in den 1970er- und 1980er-Jahren durch seine Fernsehsketche und -filme. Die Sketche von Loriot zeichneten sich durch subtilen, oft absurden Humor aus, der Alltagssituationen auf eine komische und leicht überspitzte Weise darstellte.</p>
+<p>Ein charakteristisches Merkmal von Loriots Werken war seine Fähigkeit, die Untiefen der menschlichen Kommunikation und die Komik des Alltags herauszuarbeiten. Seine Sketche nahmen häufig zwischenmenschliche Missverständnisse, soziale Eigenheiten und bürokratische Absurditäten aufs Korn. Aufs Korn nehmen bedeutet übrigens sich darüber lustig machen.</p>
+<p>Seine Figuren, wie der tollpatschige Herr Müller-Lüdenscheidt oder das humorvolle Ehepaar Hoppenstedt, wurden zu Kultfiguren im deutschen Fernsehen. Auch heute noch hört man oft Redewendungen im Alltag, die von Loriot stammen. Zum Beispiel „Früher war mehr Lametta“ oder „Das Bild hängt schief“.</p>
+<p>Loriot war nicht nur ein begabter Komiker, sondern auch ein versierter Cartoonist. Seine Cartoons erschienen in Magazinen und Zeitungen, und er erlangte damit auch außerhalb des Fernsehens große Popularität. Seine Zeichnungen zeigten oft skurrile Situationen des täglichen Lebens und waren geprägt von einer unverwechselbaren, feinen Ironie. Er zeichnete zum Beispiel eine ganze Serie von Bildern, in denen Hunde und Menschen die Rollen tauschten.</p>
+<p>Neben seiner Arbeit im Bereich Humor war Loriot auch als Regisseur erfolgreich. Er führte Regie bei Filmen wie „Ödipussi“ und „Pappa ante Portas“, die zu den erfolgreichsten deutschen Filmkomödien gehören. Sein Talent als Regisseur spiegelte sich in seinen detailreichen Inszenierungen und dem Gespür für komödiantisches Timing wider.</p>
+<p>Loriot erhielt zahlreiche Auszeichnungen für sein künstlerisches Schaffen, darunter den Adolf-Grimme-Preis, das Bundesverdienstkreuz und den Bayerischen Filmpreis. Sein Werk hat Generationen von Menschen in Deutschland geprägt und seinen Platz in der deutschen Popkultur gefestigt.</p>
+<p>In Erinnerung bleibt Loriot nicht nur als Meister des deutschen Humors, sondern auch als Künstler, der mit subtiler Ironie und feinem Gespür für das Komische das tägliche Leben auf unterhaltsame Weise beleuchtete. Sein Erbe lebt in seinen zeitlosen Sketchen, Cartoons und Filmen fort, die auch heute noch Menschen jeden Alters zum Lachen bringen. Schaut Euch doch mal auf YouTube einige seiner Arbeiten an – ich werde versuchen, auf slowgerman.com auch einige Videos einzubinden, wenn das rechtlich möglich ist. Wenn nicht, dann wenigstens ein paar Links, denn da Loriot gerade 100 Jahre alt geworden wäre, gab es viele Fernsehsendungen zu seinen Ehren. Ich bin gespannt, ob Du seinen Humor lustig findest. Schreib gerne in die Kommentare! Und ich freue mich natürlich sehr, wenn Du diesen Podcast abonnierst.</p>`;
+
+        const highlightedStory = `<p>Ich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">möchte</span> Dir heute etwas <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">erzählen</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">über einen der bekanntesten <span style="color:var(--hl-masc); font-weight:bold;">Humoristen</span> Deutschlands</span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wäre</span> jetzt 100 <span style="color:var(--hl-plur); font-weight:bold;">Jahre</span> alt, daher <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> das doch eine gute <span style="color:var(--hl-fem); font-weight:bold;">Idee</span>, <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">an ihn</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">zu erinnern</span>, oder?</p>
+<p>Loriot, eigentlich Bernhard-Viktor <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">genannt</span> „Vicco“ Christoph-Carl von Bülow, <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">war</span> ein deutscher <span style="color:var(--hl-masc); font-weight:bold;">Humorist</span>, <span style="color:var(--hl-masc); font-weight:bold;">Cartoonist</span>, <span style="color:var(--hl-masc); font-weight:bold;">Regisseur</span> und <span style="color:var(--hl-masc); font-weight:bold;">Schauspieler</span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wurde</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">am 12. <span style="color:var(--hl-masc); font-weight:bold;">November</span> 1923</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in <span style="color:var(--hl-neut); font-weight:bold;">Brandenburg</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">an der <span style="color:var(--hl-fem); font-weight:bold;">Havel</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">geboren</span> und <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">verstarb</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">am 22. <span style="color:var(--hl-masc); font-weight:bold;">August</span> 2011</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">am Starnberger <span style="color:var(--hl-masc); font-weight:bold;">See</span></span>.</p>
+<p>Die <span style="color:var(--hl-fem); font-weight:bold;">Geschichte</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">von Loriot</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">begann</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in einer <span style="color:var(--hl-fem); font-weight:bold;">Zeit</span></span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">als</span> <span style="color:var(--hl-neut); font-weight:bold;">Deutschland</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">sich</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">vom Zweiten <span style="color:var(--hl-masc); font-weight:bold;">Weltkrieg</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">erholte</span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wuchs</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in bürgerlichen <span style="color:var(--hl-plur); font-weight:bold;">Verhältnissen</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">auf</span> und <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">entwickelte</span> schon früh <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">eine <span style="color:var(--hl-fem); font-weight:bold;">Leidenschaft</span></span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">für <span style="color:var(--hl-masc); font-weight:bold;">Humor</span> und <span style="color:var(--hl-fem); font-weight:bold;">Kunst</span></span>. <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">Nach dem <span style="color:var(--hl-neut); font-weight:bold;">Abitur</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">studierte</span> er <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;"><span style="color:var(--hl-fem); font-weight:bold;">Malerei</span> und <span style="color:var(--hl-fem); font-weight:bold;">Grafik</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">an der <span style="color:var(--hl-fem); font-weight:bold;">Hochschule</span> für Bildende <span style="color:var(--hl-plur); font-weight:bold;">Künste</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in <span style="color:var(--hl-neut); font-weight:bold;">Hamburg</span></span>.</p>
+<p>Loriots <span style="color:var(--hl-masc); font-weight:bold;">Durchbruch</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">erfolgte</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in den 1970er- und 1980er-<span style="color:var(--hl-plur); font-weight:bold;">Jahren</span></span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">durch seine <span style="color:var(--hl-plur); font-weight:bold;">Fernsehsketche</span> und -<span style="color:var(--hl-plur); font-weight:bold;">filme</span></span>. Die <span style="color:var(--hl-plur); font-weight:bold;">Sketche</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">von Loriot</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">zeichneten</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">sich</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">durch subtilen, oft absurden <span style="color:var(--hl-masc); font-weight:bold;">Humor</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">aus</span>, der <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;"><span style="color:var(--hl-plur); font-weight:bold;">Alltagssituationen</span></span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">auf eine komische und leicht überspitzte <span style="color:var(--hl-fem); font-weight:bold;">Weise</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">darstellte</span>.</p>
+<p>Ein charakteristisches <span style="color:var(--hl-neut); font-weight:bold;">Merkmal</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">von Loriots <span style="color:var(--hl-plur); font-weight:bold;">Werken</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">war</span> seine <span style="color:var(--hl-fem); font-weight:bold;">Fähigkeit</span>, <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">die <span style="color:var(--hl-plur); font-weight:bold;">Untiefen</span> der menschlichen <span style="color:var(--hl-fem); font-weight:bold;">Kommunikation</span></span> und <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">die <span style="color:var(--hl-fem); font-weight:bold;">Komik</span> des <span style="color:var(--hl-masc); font-weight:bold;">Alltags</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">herauszuarbeiten</span>. Seine <span style="color:var(--hl-plur); font-weight:bold;">Sketche</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">nahmen</span> häufig <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">zwischenmenschliche <span style="color:var(--hl-plur); font-weight:bold;">Missverständnisse</span>, soziale <span style="color:var(--hl-plur); font-weight:bold;">Eigenheiten</span> und bürokratische <span style="color:var(--hl-plur); font-weight:bold;">Absurditäten</span></span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">aufs <span style="color:var(--hl-neut); font-weight:bold;">Korn</span></span>. <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">Aufs <span style="color:var(--hl-neut); font-weight:bold;">Korn</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">nehmen</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">bedeutet</span> übrigens <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">sich</span> darüber lustig <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">machen</span>.</p>
+<p>Seine <span style="color:var(--hl-plur); font-weight:bold;">Figuren</span>, wie der tollpatschige <span style="color:var(--hl-masc); font-weight:bold;">Herr</span> Müller-Lüdenscheidt oder das humorvolle <span style="color:var(--hl-neut); font-weight:bold;">Ehepaar</span> Hoppenstedt, <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wurden</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">zu <span style="color:var(--hl-plur); font-weight:bold;">Kultfiguren</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">im deutschen <span style="color:var(--hl-neut); font-weight:bold;">Fernsehen</span></span>. Auch heute noch <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">hört</span> man oft <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;"><span style="color:var(--hl-plur); font-weight:bold;">Redewendungen</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">im <span style="color:var(--hl-masc); font-weight:bold;">Alltag</span></span>, die <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">von Loriot</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">stammen</span>. Zum <span style="color:var(--hl-neut); font-weight:bold;">Beispiel</span> „Früher <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">war</span> mehr <span style="color:var(--hl-neut); font-weight:bold;">Lametta</span>“ oder „Das <span style="color:var(--hl-neut); font-weight:bold;">Bild</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">hängt</span> schief“.</p>
+<p>Loriot <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">war</span> nicht nur ein begabter <span style="color:var(--hl-masc); font-weight:bold;">Komiker</span>, sondern auch ein versierter <span style="color:var(--hl-masc); font-weight:bold;">Cartoonist</span>. Seine <span style="color:var(--hl-plur); font-weight:bold;">Cartoons</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">erschienen</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in <span style="color:var(--hl-plur); font-weight:bold;">Magazinen</span> und <span style="color:var(--hl-plur); font-weight:bold;">Zeitungen</span></span>, und er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">erlangte</span> damit auch außerhalb des <span style="color:var(--hl-neut); font-weight:bold;">Fernsehens</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">große <span style="color:var(--hl-fem); font-weight:bold;">Popularität</span></span>. Seine <span style="color:var(--hl-plur); font-weight:bold;">Zeichnungen</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">zeigten</span> oft <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">skurrile <span style="color:var(--hl-plur); font-weight:bold;">Situationen</span></span> des täglichen <span style="color:var(--hl-neut); font-weight:bold;">Lebens</span> und <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">waren</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">geprägt</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">von einer unverwechselbaren, feinen <span style="color:var(--hl-fem); font-weight:bold;">Ironie</span></span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">zeichnete</span> zum <span style="color:var(--hl-neut); font-weight:bold;">Beispiel</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">eine ganze <span style="color:var(--hl-fem); font-weight:bold;">Serie</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">von <span style="color:var(--hl-plur); font-weight:bold;">Bildern</span></span>, <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in denen</span> <span style="color:var(--hl-plur); font-weight:bold;">Hunde</span> und <span style="color:var(--hl-plur); font-weight:bold;">Menschen</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">die <span style="color:var(--hl-plur); font-weight:bold;">Rollen</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">tauschten</span>.</p>
+<p><span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">Neben seiner <span style="color:var(--hl-fem); font-weight:bold;">Arbeit</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">im <span style="color:var(--hl-masc); font-weight:bold;">Bereich</span> <span style="color:var(--hl-masc); font-weight:bold;">Humor</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">war</span> Loriot auch als <span style="color:var(--hl-masc); font-weight:bold;">Regisseur</span> erfolgreich. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">führte</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;"><span style="color:var(--hl-fem); font-weight:bold;">Regie</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">bei <span style="color:var(--hl-plur); font-weight:bold;">Filmen</span></span> wie „Ödipussi“ und „Pappa ante Portas“, die <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">zu den erfolgreichsten deutschen <span style="color:var(--hl-plur); font-weight:bold;">Filmkomödien</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">gehören</span>. Sein <span style="color:var(--hl-neut); font-weight:bold;">Talent</span> als <span style="color:var(--hl-masc); font-weight:bold;">Regisseur</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">spiegelte</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">sich</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in seinen detailreichen <span style="color:var(--hl-plur); font-weight:bold;">Inszenierungen</span></span> und <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">dem <span style="color:var(--hl-neut); font-weight:bold;">Gespür</span></span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">für komödiantisches <span style="color:var(--hl-neut); font-weight:bold;">Timing</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">wider</span>.</p>
+<p>Loriot <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">erhielt</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">zahlreiche <span style="color:var(--hl-plur); font-weight:bold;">Auszeichnungen</span></span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">für sein künstlerisches <span style="color:var(--hl-neut); font-weight:bold;">Schaffen</span></span>, darunter <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">den <span style="color:var(--hl-masc); font-weight:bold;">Adolf-Grimme-Preis</span></span>, <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">das <span style="color:var(--hl-neut); font-weight:bold;">Bundesverdienstkreuz</span></span> und <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">den Bayerischen <span style="color:var(--hl-masc); font-weight:bold;">Filmpreis</span></span>. Sein <span style="color:var(--hl-neut); font-weight:bold;">Werk</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">hat</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;"><span style="color:var(--hl-plur); font-weight:bold;">Generationen</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">von <span style="color:var(--hl-plur); font-weight:bold;">Menschen</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in <span style="color:var(--hl-neut); font-weight:bold;">Deutschland</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">geprägt</span> und <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">seinen <span style="color:var(--hl-masc); font-weight:bold;">Platz</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in der deutschen <span style="color:var(--hl-fem); font-weight:bold;">Popkultur</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gefestigt</span>.</p>
+<p><span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">In <span style="color:var(--hl-fem); font-weight:bold;">Erinnerung</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">bleibt</span> Loriot nicht nur als <span style="color:var(--hl-masc); font-weight:bold;">Meister</span> des deutschen <span style="color:var(--hl-masc); font-weight:bold;">Humors</span>, sondern auch als <span style="color:var(--hl-masc); font-weight:bold;">Künstler</span>, der <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">mit subtiler <span style="color:var(--hl-fem); font-weight:bold;">Ironie</span></span> und <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">feinem <span style="color:var(--hl-neut); font-weight:bold;">Gespür</span></span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">für das Komische</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">das tägliche <span style="color:var(--hl-neut); font-weight:bold;">Leben</span></span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">auf unterhaltsame <span style="color:var(--hl-fem); font-weight:bold;">Weise</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">beleuchtete</span>. Sein <span style="color:var(--hl-neut); font-weight:bold;">Erbe</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">lebt</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in seinen zeitlosen <span style="color:var(--hl-plur); font-weight:bold;">Sketchen</span>, <span style="color:var(--hl-plur); font-weight:bold;">Cartoons</span> und <span style="color:var(--hl-plur); font-weight:bold;">Filmen</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">fort</span>, die auch heute noch <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;"><span style="color:var(--hl-plur); font-weight:bold;">Menschen</span></span> jeden <span style="color:var(--hl-neut); font-weight:bold;">Alters</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">zum <span style="color:var(--hl-neut); font-weight:bold;">Lachen</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">bringen</span>. <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">Schaut</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">Euch</span> doch mal <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">auf YouTube</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">einige seiner <span style="color:var(--hl-plur); font-weight:bold;">Arbeiten</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">an</span> – ich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">werde</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">versuchen</span>, auf slowgerman.com auch <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">einige <span style="color:var(--hl-plur); font-weight:bold;">Videos</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">einzubinden</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">wenn</span> das rechtlich möglich <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">ist</span>. Wenn nicht, dann wenigstens ein paar <span style="color:var(--hl-plur); font-weight:bold;">Links</span>, denn <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">da</span> Loriot gerade 100 <span style="color:var(--hl-plur); font-weight:bold;">Jahre</span> alt geworden <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">wäre</span>, <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">gab</span> es <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">viele <span style="color:var(--hl-plur); font-weight:bold;">Fernsehsendungen</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">zu seinen <span style="color:var(--hl-plur); font-weight:bold;">Ehren</span></span>. Ich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">bin</span> gespannt, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">ob</span> Du <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">seinen <span style="color:var(--hl-masc); font-weight:bold;">Humor</span></span> lustig <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">findest</span>. <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">Schreib</span> gerne <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">in die <span style="color:var(--hl-plur); font-weight:bold;">Kommentare</span></span>! Und ich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">freue</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">mich</span> natürlich sehr, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">wenn</span> Du <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">diesen <span style="color:var(--hl-masc); font-weight:bold;">Podcast</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">abonnierst</span>.</p>`;
+
+        const storedTheme = localStorage.getItem("theme") || "dark";
+        document.documentElement.setAttribute("data-theme", storedTheme);
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute("data-theme");
+            const next    = current === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            localStorage.setItem("theme", next);
+        }
+
+        function renderStory(highlighted) {
+            const storyText = document.getElementById("storyText");
+            storyText.innerHTML = highlighted ? highlightedStory : plainStory;
+            storyText.classList.toggle("is-highlighted", highlighted);
+        }
+
+        function toggleHighlight() {
+            const highlighted = document.getElementById("highlightToggle").checked;
+            renderStory(highlighted);
+            document.querySelector('main').classList.toggle('is-highlighted', highlighted);
+        }
+
+        renderStory(false);
+    </script>
+</body>
+</html>

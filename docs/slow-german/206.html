@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SG 206: Brief schreiben – So schreibe ich einen Brief! – Deutsch Lernen</title>
+    <meta name="description" content="Wie schreibt man einen formellen Brief auf Deutsch? Lerne den Aufbau eines Briefes (Briefkopf, Anrede, Grußformel) und wichtige Grammatikregeln für formelle Schreiben.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* === DESIGN TOKENS === */
+        :root {
+            --bg-primary:    #f6f7f9;
+            --bg-secondary:  #ffffff;
+            --bg-tertiary:   #eef2f6;
+            --text-primary:   #111827;
+            --text-secondary: #536072;
+            --text-muted:     #7b8794;
+            --border-color:  #d9e0e8;
+            --accent:        #2563eb;
+            --accent-hover:  #1d4ed8;
+            --accent-soft:   #dbeafe;
+            --good:    #15803d;
+            --warning: #b45309;
+            --shadow: 0 12px 32px rgb(17 24 39 / 0.08);
+
+            /* Grammar Highlighting */
+            --hl-masc:#1a73e8; --hl-fem:#d93025; --hl-neut:#188038; --hl-plur:#a142f4;
+            --hl-verb:#4b0082; --hl-insep-color:#5f6368; --hl-insep-border:#9aa0a6;
+            --hl-dat-border:#8ab4f8; --hl-akk-border:#81c995;
+            --hl-conj-bg:#ffe082; --hl-conj-color:#111827; --hl-subord-border:#fbc02d;
+        }
+        html[data-theme="dark"] {
+            --bg-primary:    #0d1117;
+            --bg-secondary:  #151b23;
+            --bg-tertiary:   #1f2937;
+            --text-primary:   #f3f4f6;
+            --text-secondary: #a7b0bd;
+            --text-muted:     #7d8794;
+            --border-color:  #2f3a48;
+            --accent:        #60a5fa;
+            --accent-hover:  #93c5fd;
+            --accent-soft:   #172554;
+            --good:    #4ade80;
+            --warning: #fbbf24;
+            --shadow: 0 18px 44px rgb(0 0 0 / 0.35);
+
+            /* Grammar Highlighting */
+            --hl-masc:#60a5fa; --hl-fem:#f87171; --hl-neut:#4ade80; --hl-plur:#c084fc;
+            --hl-verb:#a78bfa; --hl-insep-color:#9ca3af; --hl-insep-border:#6b7280;
+            --hl-dat-border:#93c5fd; --hl-akk-border:#86efac;
+            --hl-conj-bg:#4a3500; --hl-conj-color:#fde68a; --hl-subord-border:#fcd34d;
+        }
+
+        /* === BASE === */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.2s, color 0.2s;
+        }
+        a { color: inherit; }
+        h1, h2, h3, h4, .font-display { font-family: 'Outfit', sans-serif; }
+        h1 { font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.1; }
+        h2 { font-size: 1.35rem; }
+
+        .page {
+            width: min(980px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 28px 0 48px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 28px;
+        }
+        .nav-link {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .nav-link:hover { text-decoration: underline; }
+
+        .btn-theme {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            outline: none;
+            box-shadow: var(--shadow);
+        }
+        .btn-theme:hover { border-color: var(--accent); }
+
+        .section {
+            padding: 26px 0;
+            border-top: 1px solid var(--border-color);
+        }
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 14px;
+        }
+        .section-note { color: var(--text-muted); font-size: 0.86rem; }
+
+        /* === PLAYER CONTAINER === */
+        .podcast-player-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+        .podcast-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-spotify {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #1DB954;
+            color: #ffffff !important;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        .btn-spotify:hover { background-color: #1ed760; }
+        .btn-pdf {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: border-color 0.2s;
+        }
+        .btn-pdf:hover { border-color: var(--accent); }
+
+        /* === TRANSCRIPT GRID === */
+        .story-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        .story-badge {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .story-shell {
+            display: grid;
+            grid-template-columns: 230px minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+            border-top: 1px solid var(--border-color);
+            padding-top: 26px;
+        }
+        .story-controls {
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 16px;
+            position: sticky;
+            top: 20px;
+            box-shadow: var(--shadow);
+        }
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 650;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+            flex: 0 0 auto;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: var(--border-color);
+            transition: 0.2s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            width: 18px;
+            height: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #fff;
+            transition: 0.2s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--accent); }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        .story-body {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px 28px;
+            box-shadow: var(--shadow);
+        }
+        .story-body p { margin-bottom: 1.1em; }
+        .story-body p:last-child { margin-bottom: 0; }
+
+        /* LEGEND */
+        .legend {
+            display: grid;
+            gap: 9px;
+            margin-top: 18px;
+            color: var(--text-secondary);
+            font-size: 0.83rem;
+        }
+        .legend-group-title {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-top: 14px;
+            margin-bottom: 4px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 3px;
+        }
+        .legend-group-title:first-of-type { margin-top: 8px; }
+        .legend-item { display: flex; align-items: center; gap: 8px; }
+        .legend-swatch {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+        .legend-swatch.masc      { background: var(--hl-masc); }
+        .legend-swatch.fem       { background: var(--hl-fem); }
+        .legend-swatch.neut      { background: var(--hl-neut); }
+        .legend-swatch.plur      { background: var(--hl-plur); }
+        .legend-swatch.verb {
+            background: transparent; color: var(--hl-verb);
+            border-bottom: 2px dotted var(--hl-verb); border-radius: 0;
+        }
+        .legend-swatch.pref-sep {
+            background: transparent; border-bottom: 1px dashed var(--hl-verb); border-radius: 0;
+        }
+        .legend-swatch.pref-insep {
+            background: transparent; color: var(--hl-insep-color);
+            border-bottom: 1px dotted var(--hl-insep-border); border-radius: 0;
+        }
+        .legend-swatch.dativ {
+            background: transparent; border-bottom: 2.5px solid var(--hl-dat-border);
+            border-radius: 0; height: 12px;
+        }
+        .legend-swatch.akkusativ {
+            background: transparent; border-bottom: 2.5px solid var(--hl-akk-border);
+            border-radius: 0; height: 12px;
+        }
+        .legend-swatch.conj {
+            background: var(--hl-conj-bg); color: var(--hl-conj-color);
+            border-radius: 3px; font-size: 0.6rem; padding: 0 2px;
+        }
+        .legend-swatch.sub-verb {
+            background: transparent; border-bottom: 2px double var(--hl-subord-border);
+            border-radius: 0; height: 12px;
+        }
+        .legend-swatch.ending {
+            background: transparent; font-style: italic; font-weight: bold;
+            opacity: 0.75; color: var(--text-primary);
+        }
+        .legend-swatch.suffix {
+            background: transparent; font-style: italic; opacity: 0.6; color: var(--text-primary);
+        }
+        .legend-swatch.mutation {
+            background: transparent; color: var(--hl-fem); font-weight: bold;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 22px;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+
+        .icon-sun { display: none; }
+        html[data-theme="light"] .icon-moon { display: none; }
+        html[data-theme="light"] .icon-sun  { display: block; }
+
+        /* === VOCABULARY & GRAMMAR === */
+        .vocab-group {
+            margin-bottom: 24px;
+        }
+        .vocab-group h3 {
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .vocab-table th, .vocab-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .vocab-table th {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .vocab-table td {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        .vocab-table tr:last-child td {
+            border-bottom: none;
+        }
+        .vocab-table td:first-child {
+            font-weight: 600;
+        }
+
+        .grammar-concept {
+            margin-bottom: 24px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+        .grammar-concept h3 {
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        .grammar-explanation {
+            margin-bottom: 16px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .grammar-examples {
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .grammar-example {
+            padding-left: 12px;
+            border-left: 3px solid var(--accent-soft);
+        }
+        .de-sentence {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+        .en-translation {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Highlighting support for vocab and grammar */
+        .is-highlighted .hl-masc {
+            color: var(--hl-masc);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-fem {
+            color: var(--hl-fem);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-neut {
+            color: var(--hl-neut);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-plur {
+            color: var(--hl-plur);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-verb {
+            color: var(--hl-verb);
+            font-weight: bold;
+            border-bottom: 2px dotted var(--hl-verb);
+        }
+        .is-highlighted .hl-conj {
+            background: var(--hl-conj-bg);
+            color: var(--hl-conj-color);
+            border-radius: 3px;
+            padding: 0 4px;
+            font-weight: bold;
+        }
+        .is-highlighted .hl-sub-verb {
+            border-bottom: 2px double var(--hl-subord-border);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-dat {
+            border-bottom: 2.5px solid var(--hl-dat-border);
+            padding-bottom: 1px;
+        }
+        .is-highlighted .hl-akk {
+            border-bottom: 2.5px solid var(--hl-akk-border);
+            padding-bottom: 1px;
+        }
+        .is-highlighted .hl-pref-sep {
+            border-bottom: 1px dashed var(--hl-verb);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-pref-insep {
+            color: var(--hl-insep-color);
+            border-bottom: 1px dotted var(--hl-insep-border);
+            font-weight: bold;
+        }
+
+        @media (max-width: 760px) {
+            .story-shell { grid-template-columns: 1fr; }
+            .story-controls { position: static; }
+        }
+        @media (max-width: 560px) {
+            .page { width: min(100% - 24px, 980px); padding-top: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="topbar">
+            <a href="index.html" class="nav-link">← Zurück zur Episodenübersicht</a>
+            <button class="btn-theme" onclick="toggleTheme()" aria-label="Theme umschalten">
+                <svg class="icon-moon" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.38 5.38 0 0 1-4.4 2.26 5.4 5.4 0 0 1-4.14-9.5c.3-.08.58-.14.88-.16-.42-.16-.86-.24-1.24-.24z"/></svg>
+                <svg class="icon-sun"  width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0v-2a1 1 0 0 1 1-1zM5.64 5.64a1 1 0 0 1 1.41 0l1.42 1.42a1 1 0 0 1-1.42 1.42L5.64 7.05a1 1 0 0 1 0-1.41zm11.31 11.31a1 1 0 0 1 1.42 0l1.41 1.41a1 1 0 0 1-1.41 1.42l-1.41-1.42a1 1 0 0 1 0-1.41zM2 12a1 1 0 0 1 1-1h2a1 1 0 0 1 0 2H3a1 1 0 0 1-1-1zm16 0a1 1 0 0 1 1-1h2a1 1 0 0 1 0 2h-2a1 1 0 0 1-1-1zM7.05 18.36a1 1 0 0 1 0 1.42l-1.42 1.41a1 1 0 0 1-1.41-1.41l1.42-1.42a1 1 0 0 1 1.41 0zm11.31-11.3a1 1 0 0 1 0-1.42l1.42-1.41a1 1 0 0 1 1.41 1.41l-1.42 1.42a1 1 0 0 1-1.41 0z"/></svg>
+            </button>
+        </header>
+
+        <main>
+            <section class="section" aria-labelledby="ep-heading">
+                <div class="section-header">
+                    <h1 id="ep-heading">SG 206: Brief schreiben – So schreibe ich einen Brief!</h1>
+                </div>
+
+                <!-- 1. Player Box -->
+                <div class="podcast-player-box">
+                    <audio controls style="width: 100%;">
+                        <source src="https://slowgerman.cdn.svmaudio.com/slowgerman/sg206.mp3" type="audio/mpeg">
+                        Ihr Browser unterstützt das Audio-Element nicht.
+                    </audio>
+                    <div class="podcast-links">
+                        <a href="https://open.spotify.com/show/1LjZv4vFFBWfFPH8bHczGb" target="_blank" class="btn-spotify">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px;"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.893-.982-.336.075-.668-.135-.744-.47-.077-.337.135-.668.47-.743 3.856-.88 7.15-.502 9.822 1.135.296.18.387.563.205.853zm1.224-2.723c-.226.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.076-1.182-.413.125-.85-.107-.975-.522-.125-.413.107-.85.522-.975 3.666-1.11 8.236-.574 11.343 1.34.367.225.487.707.26 1.074zm.106-2.833C14.384 8.71 8.563 8.52 5.176 9.548c-.52.158-1.07-.143-1.227-.662-.158-.52.143-1.07.662-1.228 3.885-1.18 10.316-.96 14.394 1.46.47.28.62.893.34 1.364-.28.47-.893.62-1.364.34z"/></svg>
+                            Auf Spotify anhören
+                        </a>
+                        <a href="https://slowgerman.com/folgen/sg206kurz.pdf" target="_blank" class="btn-pdf">Original-PDF herunterladen</a>
+                    </div>
+                </div>
+
+                <!-- 2. Meta Badges -->
+                <div class="story-meta">
+                    <span class="story-badge">SG 206</span>
+                    <span class="story-badge">B1/B2 Niveau</span>
+                </div>
+
+                <!-- 3. Shell containing Legend Sidebar + Text Body -->
+                <div class="story-shell">
+                    <aside class="story-controls">
+                        <div class="toggle-container">
+                            <span>Grammatik markieren</span>
+                            <label class="switch">
+                                <input type="checkbox" id="highlightToggle" onchange="toggleHighlight()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="legend" aria-label="Markierungslegende">
+                            <div class="legend-group-title">Nomen & Plural</div>
+                            <div class="legend-item"><span class="legend-swatch masc"></span><span>Maskulin (der)</span></div>
+                            <div class="legend-item"><span class="legend-swatch fem"></span><span>Feminin (die)</span></div>
+                            <div class="legend-item"><span class="legend-swatch neut"></span><span>Neutral (das)</span></div>
+                            <div class="legend-item"><span class="legend-swatch plur"></span><span>Plural</span></div>
+                            
+                            <div class="legend-group-title">Verben & Präfixe</div>
+                            <div class="legend-item"><span class="legend-swatch verb">V</span><span>Verb / Partizip</span></div>
+                            <div class="legend-item"><span class="legend-swatch pref-sep">um</span><span>Trennbares Präfix</span></div>
+                            <div class="legend-item"><span class="legend-swatch pref-insep">be</span><span>Untrennbares Präfix</span></div>
+                            
+                            <div class="legend-group-title">Kasus (Phrasen)</div>
+                            <div class="legend-item"><span class="legend-swatch dativ"></span><span>Dativ-Phrase</span></div>
+                            <div class="legend-item"><span class="legend-swatch akkusativ"></span><span>Akkusativ-Phrase</span></div>
+                            
+                            <div class="legend-group-title">Nebensätze</div>
+                            <div class="legend-item"><span class="legend-swatch conj">weil</span><span>Konjunktion</span></div>
+                            <div class="legend-item"><span class="legend-swatch sub-verb">ist</span><span>Nebensatz-Verb</span></div>
+                            
+                            <div class="legend-group-title">Endungen & Details</div>
+                            <div class="legend-item"><span class="legend-swatch ending">-er</span><span>Deklinationsendung</span></div>
+                            <div class="legend-item"><span class="legend-swatch suffix">-ung</span><span>Nomen-Suffix</span></div>
+                            <div class="legend-item"><span class="legend-swatch mutation">ä</span><span>Vokalwechsel (Umlaut)</span></div>
+                        </div>
+                    </aside>
+
+                    <article class="story-card">
+                        <div class="story-body" id="storyText">
+                            <!-- Transcript gets loaded here -->
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 4. Vocabulary Section -->
+                <section class="section" aria-labelledby="vocab-heading">
+                    <div class="section-header">
+                        <h2 id="vocab-heading">Wortschatz (Vocabulary)</h2>
+                        <span class="section-note">Nach Wortart gruppiert</span>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Nomen (Nouns)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="hl-masc">der Absender</span>, -</td>
+                                    <td>sender</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-masc">der Empfänger</span>, -</td>
+                                    <td>recipient</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-masc">der Briefkopf</span>, -e</td>
+                                    <td>letterhead</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-masc">der Briefumschlag</span>, -e</td>
+                                    <td>envelope</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-neut">das Kuvert</span>, -s</td>
+                                    <td>envelope</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-neut">das Einschreiben</span>, -</td>
+                                    <td>registered mail</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Betreffzeile</span>, -n</td>
+                                    <td>subject line</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Kündigung</span>, -en</td>
+                                    <td>termination / notice</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Anrede</span>, -n</td>
+                                    <td>salutation / greeting</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Grußformel</span>, -n</td>
+                                    <td>complimentary close / salutation</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Verben (Verbs)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="hl-verb">sich bewerben</span> (bewirbt sich, bewarb sich, hat sich beworben)</td>
+                                    <td>to apply (for a job)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">darauf hinweisen</span> (weist darauf hin, wies darauf hin, hat darauf hingewiesen)</td>
+                                    <td>to point out / to indicate</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">duzen</span> (duzt, duzte, hat geduzt)</td>
+                                    <td>to address with "du" (informal)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">siezen</span> (siezt, siezte, hat gesiezt)</td>
+                                    <td>to address with "Sie" (formal)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 5. Grammar Section -->
+                <section class="section" aria-labelledby="grammar-heading">
+                    <div class="section-header">
+                        <h2 id="grammar-heading">Grammatik (Grammar Notes)</h2>
+                        <span class="section-note">Schlüsselkonzepte aus der Episode</span>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>1. Nebensätze mit "dass" (Subordinate clauses with "that")</h3>
+                        <p class="grammar-explanation">
+                            The conjunction <strong>dass</strong> introduces a subordinate clause. Just like with other subordinating conjunctions (like <em>weil</em> or <em>wenn</em>), the conjugated verb is pushed to the very end of the clause.
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">Ich möchte Ihnen mitteilen, <span class="hl-conj">dass</span> mein Sohn Hans nicht mehr länger in den Schwimmunterricht <span class="hl-sub-verb">kommen kann</span>.</p>
+                                <p class="en-translation">I would like to inform you that my son Hans can no longer come to swimming lessons.</p>
+                            </div>
+                            <div class="grammar-example">
+                                <p class="de-sentence">Ich weise Sie hiermit darauf hin, <span class="hl-conj">dass</span> ich nicht bereit <span class="hl-sub-verb">bin</span>, die Kosten für das Verfahren zu tragen.</p>
+                                <p class="en-translation">I hereby point out to you that I am not willing to bear the costs of the proceedings.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>2. Formelle Anrede: Siezen vs. Duzen (Formal vs. Informal Address)</h3>
+                        <p class="grammar-explanation">
+                            In formal German letters (to businesses, landlords, or government offices), you must use the formal address <strong>Sie</strong> (you) and its related forms (<strong>Ihnen</strong>, <strong>Ihr</strong>, <strong>Ihre</strong>). These formal pronouns are always capitalized in written communication. Informal address (<strong>du</strong>, <strong>dir</strong>, <strong>dein</strong>) is only used for friends, family, and children.
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">Ich bitte <span class="hl-akk">Sie</span>...</p>
+                                <p class="en-translation">I ask you... (Akkusativ formal address)</p>
+                            </div>
+                            <div class="grammar-example">
+                                <p class="de-sentence">Ich möchte <span class="hl-dat">Ihnen</span> mitteilen, dass...</p>
+                                <p class="en-translation">I would like to inform you that... (Dativ formal address)</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </main>
+
+        <footer>
+            <p>Slow German Podcast-Inhalte sind Eigentum von Annik Rubens. Besuchen Sie <a href="https://slowgerman.com" target="_blank">slowgerman.com</a> für das Original.</p>
+            <p>Erstellt für strukturierte Deutschpraxis – Stand: Juli 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        const plainStory = `<p>Normalerweise erzähle ich dir etwas über Deutschland und die deutsche Kultur. Jetzt habe ich mir aber eine andere Idee: Ich sage dir, wie du einen Brief schreiben kannst. Das ist wichtig im Alltag.</p>
+<p>Wir nehmen an, du schreibst einen formellen Brief. Das ist ein Brief an eine Firma oder ein Amt. Kein Brief an einen Freund oder ein Familienmitglied. Vielleicht möchtest du dich irgendwo auf einen Job bewerben. Oder du möchtest eine Beschwerde loswerden. Dann schreibst du einen Brief.</p>
+<p>Überlege dir zunächst gut, was du schreiben möchtest.</p>
+<p>Alles was oben auf dem Brief steht, nennt man Briefkopf. Ganz oben links steht deine Adresse. Du bist der Absender. Schreibe deinen Namen auf und deine Adresse, vielleicht auch deine Mailadresse und Telefonnummer, wenn du so erreicht werden möchtest. Diese Daten können links oben stehen, du kannst sie aber auch rechts oben hinschreiben.</p>
+<p>Dann schreibst du links auf die Seite, an wen du den Brief schicken möchtest. Diese Person nennt man Empfänger. Also erst Vorname und Nachname, dann die Straße und Hausnummer und in die letzte Zeile die Postleitzahl und den Ort.</p>
+<p>Oben rechts, unter deiner Adresse, steht der Ort, an dem du den Brief schreibst, und das Datum. Also zum Beispiel München, 24. Februar 2020.</p>
+<p>Dann kommt die sogenannte Betreffzeile. Du kannst diese fett schreiben, damit man sie gut sieht. Hier schreibst du in einer Zeile, worum es geht. Zum Beispiel: „Ihr Schreiben vom 13.1.2020 bezüglich meiner Kündigung“. Oder „Frage zu Ihren Produkten“.</p>
+<p>Nach dem Betreff kommt die Anrede. Sie sollte höflich sein. Standard ist „Sehr geehrte Damen und Herren,“. Am Ende der Anrede kommt ein Komma, der nächste Satz wird klein geschrieben. Wenn Du weißt, welche Person den Brief bekommen soll, schreibst du „Sehr geehrte Frau Müller,“ oder „Sehr geehrter Herr Schmid“.</p>
+<p>Als nächstes schreibst du kurz und knapp, worum es geht. Bleibe sachlich und schreibe höflich. Wenn du die Person ansprichst, dann duzt du sie nicht. Siezen ist wichtig. Schreib also „ich bitte Sie“ oder „ich möchte Ihnen mitteilen, dass…“.</p>
+<p>Dann schreibst du, worum es geht. Also zum Beispiel „Ich möchte Ihnen mitteilen, dass mein Sohn Hans nicht mehr länger in den Schwimmunterricht kommen kann.“. Oder „Ich weise Sie hiermit darauf hin, dass ich nicht bereit bin, die Kosten für das Verfahren zu tragen.“</p>
+<p>Am Ende kommt dann nur noch die Grußformel und deine Unterschrift. Standard ist als Grußformel „Mit freundlichen Grüßen“. Dann schreibst du deinen ganzen Namen. Wenn der Brief mit dem Computer getippt wurde, unterschreibst du anschließend noch einmal per Hand.</p>
+<p>Jetzt ist dein Brief fertig. Hole dir einen Briefumschlag, ein Kuvert. Links oben schreibst du deinen Namen und deine Adresse hin, das ist der sogenannte Absender. Rechts unten schreibst du deutlich den Empfänger und seine Adresse hin. Rechts oben klebt dann die passende Briefmarke.</p>
+<p>Übrigens: Wenn du sichergehen möchtest, dass dein Brief ankommt und dir das auch bestätigt wird, dann kannst du ihn per Einschreiben schicken. Das kostet dann zwar mehr, aber dafür kannst du beweisen, dass der Brief auch wirklich abgeschickt wurde. Frag einfach beim Postamt nach oder schau im Internet, dort kannst du dir eine Briefmarke ausdrucken.</p>
+<p>Ein kleiner Tipp von mir: Schreib doch Menschen, die dir wichtig sind, einen netten Brief und schicke ihn per Post! Sie werden sehr erstaunt sein und sich freuen. Und für dich ist es eine gute Übung.</p>`;
+
+        const highlightedStory = `<p>Normalerweise <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">erzähle</span> ich dir etwas <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">über <span style="color:var(--hl-neut); font-weight:bold;">Deutschland</span></span> und <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">die deutsche <span style="color:var(--hl-fem); font-weight:bold;">Kultur</span></span>. Jetzt <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">habe</span> ich mir aber <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">eine andere <span style="color:var(--hl-fem); font-weight:bold;">Idee</span></span>: Ich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sage</span> dir, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">wie</span> du <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">einen <span style="color:var(--hl-masc); font-weight:bold;">Brief</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">schreiben kannst</span>. Das <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> wichtig <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">im <span style="color:var(--hl-masc); font-weight:bold;">Alltag</span></span>.</p>
+<p>Wir <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">nehmen</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">an</span>, du <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schreibst</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">einen formellen <span style="color:var(--hl-masc); font-weight:bold;">Brief</span></span>. Das <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> ein <span style="color:var(--hl-masc); font-weight:bold;">Brief</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">an <span style="color:var(--hl-fem); font-weight:bold;">eine Firma</span></span> oder <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">ein <span style="color:var(--hl-neut); font-weight:bold;">Amt</span></span>. Kein <span style="color:var(--hl-masc); font-weight:bold;">Brief</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">an <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">einen <span style="color:var(--hl-masc); font-weight:bold;">Freund</span></span></span> oder <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">ein <span style="color:var(--hl-neut); font-weight:bold;">Familienmitglied</span></span>. Vielleicht <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">möchtest</span> du dich irgendwo <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">auf <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">einen <span style="color:var(--hl-masc); font-weight:bold;">Job</span></span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">bewerben</span>. Oder du <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">möchtest</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">eine <span style="color:var(--hl-fem); font-weight:bold;">Beschwerde</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">loswerden</span>. Dann <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schreibst</span> du <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">einen <span style="color:var(--hl-masc); font-weight:bold;">Brief</span></span>.</p>
+<p><span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">Überlege</span> dir zunächst gut, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">was</span> du <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">schreiben möchtest</span>.</p>
+<p>Alles <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">was</span> oben <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">auf dem <span style="color:var(--hl-masc); font-weight:bold;">Brief</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">steht</span>, <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">nennt</span> man <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;"><span style="color:var(--hl-masc); font-weight:bold;">Briefkopf</span></span>. Ganz oben links <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">steht</span> deine <span style="color:var(--hl-fem); font-weight:bold;">Adresse</span>. Du <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">bist</span> der <span style="color:var(--hl-masc); font-weight:bold;">Absender</span>. <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">Schreibe</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">deinen <span style="color:var(--hl-masc); font-weight:bold;">Namen</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">auf</span> und deine <span style="color:var(--hl-fem); font-weight:bold;">Adresse</span>, vielleicht auch deine <span style="color:var(--hl-fem); font-weight:bold;">Mailadresse</span> und <span style="color:var(--hl-fem); font-weight:bold;">Telefonnummer</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">wenn</span> du so <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">erreicht werden möchtest</span>. Diese <span style="color:var(--hl-plur); font-weight:bold;">Daten</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">können</span> links oben <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">stehen</span>, du <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">kannst</span> sie aber auch rechts oben <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">hinschreiben</span>.</p>
+<p>Dann <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schreibst</span> du links <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">auf die <span style="color:var(--hl-fem); font-weight:bold;">Seite</span></span>, an wen du <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">den <span style="color:var(--hl-masc); font-weight:bold;">Brief</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">schicken möchtest</span>. Diese <span style="color:var(--hl-fem); font-weight:bold;">Person</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">nennt</span> man <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;"><span style="color:var(--hl-masc); font-weight:bold;">Empfänger</span></span>. Also erst <span style="color:var(--hl-masc); font-weight:bold;">Vorname</span> und <span style="color:var(--hl-masc); font-weight:bold;">Nachname</span>, dann die <span style="color:var(--hl-fem); font-weight:bold;">Straße</span> und <span style="color:var(--hl-fem); font-weight:bold;">Hausnummer</span> und <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">in die letzte <span style="color:var(--hl-fem); font-weight:bold;">Zeile</span></span> die <span style="color:var(--hl-fem); font-weight:bold;">Postleitzahl</span> und <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">den <span style="color:var(--hl-masc); font-weight:bold;">Ort</span></span>.</p>
+<p>Oben rechts, <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">unter deiner <span style="color:var(--hl-fem); font-weight:bold;">Adresse</span></span>, <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">steht</span> der <span style="color:var(--hl-masc); font-weight:bold;">Ort</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">an dem</span> du <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">den <span style="color:var(--hl-masc); font-weight:bold;">Brief</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">schreibst</span>, und das <span style="color:var(--hl-neut); font-weight:bold;">Datum</span>. Also zum <span style="color:var(--hl-neut); font-weight:bold;">Beispiel</span> München, 24. <span style="color:var(--hl-masc); font-weight:bold;">Februar</span> 2020.</p>
+<p>Dann <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">kommt</span> die sogenannte <span style="color:var(--hl-fem); font-weight:bold;">Betreffzeile</span>. Du <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">kannst</span> diese fett <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schreiben</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">damit</span> man sie gut <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">sieht</span>. Hier <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schreibst</span> du <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in einer <span style="color:var(--hl-fem); font-weight:bold;">Zeile</span></span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">worum</span> es <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">geht</span>. Zum <span style="color:var(--hl-neut); font-weight:bold;">Beispiel</span>: „Ihr <span style="color:var(--hl-neut); font-weight:bold;">Schreiben</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">vom 13.1.2020</span> bezüglich meiner <span style="color:var(--hl-fem); font-weight:bold;">Kündigung</span>“. Oder „<span style="color:var(--hl-fem); font-weight:bold;">Frage</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">zu Ihren <span style="color:var(--hl-plur); font-weight:bold;">Produkten</span></span>“.</p>
+<p><span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">Nach dem <span style="color:var(--hl-masc); font-weight:bold;">Betreff</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">kommt</span> die <span style="color:var(--hl-fem); font-weight:bold;">Anrede</span>. Sie <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sollte</span> höflich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sein</span>. <span style="color:var(--hl-masc); font-weight:bold;">Standard</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> „Sehr geehrte <span style="color:var(--hl-plur); font-weight:bold;">Damen</span> und <span style="color:var(--hl-plur); font-weight:bold;">Herren</span>,“. <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">Am <span style="color:var(--hl-neut); font-weight:bold;">Ende</span></span> der <span style="color:var(--hl-fem); font-weight:bold;">Anrede</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">kommt</span> ein <span style="color:var(--hl-neut); font-weight:bold;">Komma</span>, der nächste <span style="color:var(--hl-masc); font-weight:bold;">Satz</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wird</span> klein <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">geschrieben</span>. <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">Wenn</span> du <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">weißt</span>, welche <span style="color:var(--hl-fem); font-weight:bold;">Person</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">den <span style="color:var(--hl-masc); font-weight:bold;">Brief</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">bekommen soll</span>, <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schreibst</span> du „Sehr geehrte Frau Müller,“ oder „Sehr geehrter Herr Schmid“.</p>
+<p>Als nächstes <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schreibst</span> du kurz und knapp, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">worum</span> es <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">geht</span>. <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">Bleibe</span> sachlich und <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schreibe</span> höflich. <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">Wenn</span> du <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">die <span style="color:var(--hl-fem); font-weight:bold;">Person</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">ansprichst</span>, dann <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">duzt</span> du sie nicht. <span style="color:var(--hl-neut); font-weight:bold;">Siezen</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> wichtig. <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">Schreib</span> also „ich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">bitte</span> Sie“ oder „ich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">möchte</span> Ihnen <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">mitteilen</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span>…“.</p>
+<p>Dann <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schreibst</span> du, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">worum</span> es <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">geht</span>. Also zum <span style="color:var(--hl-neut); font-weight:bold;">Beispiel</span> „Ich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">möchte</span> Ihnen <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">mitteilen</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> mein <span style="color:var(--hl-masc); font-weight:bold;">Sohn</span> Hans nicht mehr länger <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">in den <span style="color:var(--hl-masc); font-weight:bold;">Schwimmunterricht</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">kommen kann</span>.“. Oder „Ich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">weise</span> Sie hiermit <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">darauf hin</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> ich nicht bereit <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">bin</span>, <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">die <span style="color:var(--hl-plur); font-weight:bold;">Kosten</span></span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">für das <span style="color:var(--hl-neut); font-weight:bold;">Verfahren</span></span> zu <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">tragen</span>.“</p>
+<p><span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">Am <span style="color:var(--hl-neut); font-weight:bold;">Ende</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">kommt</span> dann nur noch die <span style="color:var(--hl-fem); font-weight:bold;">Grußformel</span> und deine <span style="color:var(--hl-fem); font-weight:bold;">Unterschrift</span>. <span style="color:var(--hl-masc); font-weight:bold;">Standard</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> als <span style="color:var(--hl-fem); font-weight:bold;">Grußformel</span> „Mit freundlichen Grüßen“. Dann <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schreibst</span> du <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">deinen ganzen <span style="color:var(--hl-masc); font-weight:bold;">Namen</span></span>. <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">Wenn</span> der <span style="color:var(--hl-masc); font-weight:bold;">Brief</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">mit dem <span style="color:var(--hl-masc); font-weight:bold;">Computer</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">getippt</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">wurde</span>, <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">unterschreibst</span> du anschließend noch einmal per <span style="color:var(--hl-fem); font-weight:bold;">Hand</span>.</p>
+<p>Jetzt <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> dein <span style="color:var(--hl-masc); font-weight:bold;">Brief</span> fertig. <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">Hole</span> dir <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">einen <span style="color:var(--hl-masc); font-weight:bold;">Briefumschlag</span></span>, <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">ein <span style="color:var(--hl-neut); font-weight:bold;">Kuvert</span></span>. Links oben <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schreibst</span> du <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">deinen <span style="color:var(--hl-masc); font-weight:bold;">Namen</span></span> und deine <span style="color:var(--hl-fem); font-weight:bold;">Adresse</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">hin</span>, das <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> der sogenannte <span style="color:var(--hl-masc); font-weight:bold;">Absender</span>. Rechts unten <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schreibst</span> du deutlich <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">den <span style="color:var(--hl-masc); font-weight:bold;">Empfänger</span></span> und seine <span style="color:var(--hl-fem); font-weight:bold;">Adresse</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">hin</span>. Rechts oben <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">klebt</span> dann die passende <span style="color:var(--hl-fem); font-weight:bold;">Briefmarke</span>.</p>
+<p>Übrigens: <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">Wenn</span> du <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sichergehen</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">möchtest</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> dein <span style="color:var(--hl-masc); font-weight:bold;">Brief</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">ankommt</span> und dir das auch <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">bestätigt wird</span>, dann <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">kannst</span> du ihn per <span style="color:var(--hl-neut); font-weight:bold;">Einschreiben</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schicken</span>. Das <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">kostet</span> dann zwar mehr, aber dafür <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">kannst</span> du <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">beweisen</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> der <span style="color:var(--hl-masc); font-weight:bold;">Brief</span> auch wirklich <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">abgeschickt wurde</span>. <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">Frag</span> einfach <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">beim <span style="color:var(--hl-neut); font-weight:bold;">Postamt</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">nach</span> oder <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schau</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">im <span style="color:var(--hl-neut); font-weight:bold;">Internet</span></span>, dort <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">kannst</span> du dir <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">eine <span style="color:var(--hl-fem); font-weight:bold;">Briefmarke</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ausdrucken</span>.</p>
+<p>Ein kleiner <span style="color:var(--hl-masc); font-weight:bold;">Tipp</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">von mir</span>: <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">Schreib</span> doch <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;"><span style="color:var(--hl-plur); font-weight:bold;">Menschen</span></span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">die</span> dir wichtig <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">sind</span>, <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">einen netten <span style="color:var(--hl-masc); font-weight:bold;">Brief</span></span> und <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schicke</span> ihn per <span style="color:var(--hl-fem); font-weight:bold;">Post</span>! Sie <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">werden</span> sehr erstaunt <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sein</span> und sich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">freuen</span>. Und <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">für dich</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> es <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">eine gute <span style="color:var(--hl-fem); font-weight:bold;">Übung</span></span>.</p>`;
+
+        const storedTheme = localStorage.getItem("theme") || "dark";
+        document.documentElement.setAttribute("data-theme", storedTheme);
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute("data-theme");
+            const next    = current === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            localStorage.setItem("theme", next);
+        }
+
+        function renderStory(highlighted) {
+            const storyText = document.getElementById("storyText");
+            storyText.innerHTML = highlighted ? highlightedStory : plainStory;
+            storyText.classList.toggle("is-highlighted", highlighted);
+        }
+
+        function toggleHighlight() {
+            const highlighted = document.getElementById("highlightToggle").checked;
+            renderStory(highlighted);
+            document.querySelector('main').classList.toggle('is-highlighted', highlighted);
+        }
+
+        renderStory(false);
+    </script>
+</body>
+</html>

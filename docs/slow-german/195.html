@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SG 195: Der Mediziner Robert Koch – Deutsch Lernen</title>
+    <meta name="description" content="Episode 195 des Slow German Podcasts über Robert Koch mit Audio-Player, Spotify-Link und Grammatik-Markierungen im Transkript.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* === DESIGN TOKENS === */
+        :root {
+            --bg-primary:    #f6f7f9;
+            --bg-secondary:  #ffffff;
+            --bg-tertiary:   #eef2f6;
+            --text-primary:   #111827;
+            --text-secondary: #536072;
+            --text-muted:     #7b8794;
+            --border-color:  #d9e0e8;
+            --accent:        #2563eb;
+            --accent-hover:  #1d4ed8;
+            --accent-soft:   #dbeafe;
+            --good:    #15803d;
+            --warning: #b45309;
+            --shadow: 0 12px 32px rgb(17 24 39 / 0.08);
+
+            /* Grammar Highlighting */
+            --hl-masc:#1a73e8; --hl-fem:#d93025; --hl-neut:#188038; --hl-plur:#a142f4;
+            --hl-verb:#4b0082; --hl-insep-color:#5f6368; --hl-insep-border:#9aa0a6;
+            --hl-dat-border:#8ab4f8; --hl-akk-border:#81c995;
+            --hl-conj-bg:#ffe082; --hl-conj-color:#111827; --hl-subord-border:#fbc02d;
+        }
+        html[data-theme="dark"] {
+            --bg-primary:    #0d1117;
+            --bg-secondary:  #151b23;
+            --bg-tertiary:   #1f2937;
+            --text-primary:   #f3f4f6;
+            --text-secondary: #a7b0bd;
+            --text-muted:     #7d8794;
+            --border-color:  #2f3a48;
+            --accent:        #60a5fa;
+            --accent-hover:  #93c5fd;
+            --accent-soft:   #172554;
+            --good:    #4ade80;
+            --warning: #fbbf24;
+            --shadow: 0 18px 44px rgb(0 0 0 / 0.35);
+
+            /* Grammar Highlighting */
+            --hl-masc:#60a5fa; --hl-fem:#f87171; --hl-neut:#4ade80; --hl-plur:#c084fc;
+            --hl-verb:#a78bfa; --hl-insep-color:#9ca3af; --hl-insep-border:#6b7280;
+            --hl-dat-border:#93c5fd; --hl-akk-border:#86efac;
+            --hl-conj-bg:#4a3500; --hl-conj-color:#fde68a; --hl-subord-border:#fcd34d;
+        }
+
+        /* === BASE === */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.2s, color 0.2s;
+        }
+        a { color: inherit; }
+        h1, h2, h3, h4, .font-display { font-family: 'Outfit', sans-serif; }
+        h1 { font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.1; }
+        h2 { font-size: 1.35rem; }
+
+        .page {
+            width: min(980px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 28px 0 48px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 28px;
+        }
+        .nav-link {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .nav-link:hover { text-decoration: underline; }
+
+        .btn-theme {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            outline: none;
+            box-shadow: var(--shadow);
+        }
+        .btn-theme:hover { border-color: var(--accent); }
+
+        .section {
+            padding: 26px 0;
+            border-top: 1px solid var(--border-color);
+        }
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 14px;
+        }
+        .section-note { color: var(--text-muted); font-size: 0.86rem; }
+
+        /* === PLAYER CONTAINER === */
+        .podcast-player-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+        .podcast-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-spotify {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #1DB954;
+            color: #ffffff !important;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        .btn-spotify:hover { background-color: #1ed760; }
+        .btn-pdf {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: border-color 0.2s;
+        }
+        .btn-pdf:hover { border-color: var(--accent); }
+
+        /* === TRANSCRIPT GRID === */
+        .story-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        .story-badge {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .story-shell {
+            display: grid;
+            grid-template-columns: 230px minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+            border-top: 1px solid var(--border-color);
+            padding-top: 26px;
+        }
+        .story-controls {
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 16px;
+            position: sticky;
+            top: 20px;
+            box-shadow: var(--shadow);
+        }
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 650;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+            flex: 0 0 auto;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: var(--border-color);
+            transition: 0.2s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            width: 18px;
+            height: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #fff;
+            transition: 0.2s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--accent); }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        .story-body {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px 28px;
+            box-shadow: var(--shadow);
+        }
+        .story-body p { margin-bottom: 1.1em; }
+        .story-body p:last-child { margin-bottom: 0; }
+
+        /* LEGEND */
+        .legend {
+            display: grid;
+            gap: 9px;
+            margin-top: 18px;
+            color: var(--text-secondary);
+            font-size: 0.83rem;
+        }
+        .legend-group-title {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-top: 14px;
+            margin-bottom: 4px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 3px;
+        }
+        .legend-group-title:first-of-type { margin-top: 8px; }
+        .legend-item { display: flex; align-items: center; gap: 8px; }
+        .legend-swatch {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+        .legend-swatch.masc      { background: var(--hl-masc); }
+        .legend-swatch.fem       { background: var(--hl-fem); }
+        .legend-swatch.neut      { background: var(--hl-neut); }
+        .legend-swatch.plur      { background: var(--hl-plur); }
+        .legend-swatch.verb {
+            background: transparent; color: var(--hl-verb);
+            border-bottom: 2px dotted var(--hl-verb); border-radius: 0;
+        }
+        .legend-swatch.pref-sep {
+            background: transparent; border-bottom: 1px dashed var(--hl-verb); border-radius: 0;
+        }
+        .legend-swatch.pref-insep {
+            background: transparent; color: var(--hl-insep-color);
+            border-bottom: 1px dotted var(--hl-insep-border); border-radius: 0;
+        }
+        .legend-swatch.dativ {
+            background: transparent; border-bottom: 2.5px solid var(--hl-dat-border);
+            border-radius: 0; height: 12px;
+        }
+        .legend-swatch.akkusativ {
+            background: transparent; border-bottom: 2.5px solid var(--hl-akk-border);
+            border-radius: 0; height: 12px;
+        }
+        .legend-swatch.conj {
+            background: var(--hl-conj-bg); color: var(--hl-conj-color);
+            border-radius: 3px; font-size: 0.6rem; padding: 0 2px;
+        }
+        .legend-swatch.sub-verb {
+            background: transparent; border-bottom: 2px double var(--hl-subord-border);
+            border-radius: 0; height: 12px;
+        }
+        .legend-swatch.ending {
+            background: transparent; font-style: italic; font-weight: bold;
+            opacity: 0.75; color: var(--text-primary);
+        }
+        .legend-swatch.suffix {
+            background: transparent; font-style: italic; opacity: 0.6; color: var(--text-primary);
+        }
+        .legend-swatch.mutation {
+            background: transparent; color: var(--hl-fem); font-weight: bold;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 22px;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+
+        .icon-sun { display: none; }
+        html[data-theme="light"] .icon-moon { display: none; }
+        html[data-theme="light"] .icon-sun  { display: block; }
+
+        /* === VOCABULARY & GRAMMAR === */
+        .vocab-group {
+            margin-bottom: 24px;
+        }
+        .vocab-group h3 {
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .vocab-table th, .vocab-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .vocab-table th {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .vocab-table td {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        .vocab-table tr:last-child td {
+            border-bottom: none;
+        }
+        .vocab-table td:first-child {
+            font-weight: 600;
+        }
+
+        .grammar-concept {
+            margin-bottom: 24px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+        .grammar-concept h3 {
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        .grammar-explanation {
+            margin-bottom: 16px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .grammar-examples {
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .grammar-example {
+            padding-left: 12px;
+            border-left: 3px solid var(--accent-soft);
+        }
+        .de-sentence {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+        .en-translation {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Highlighting support for vocab and grammar */
+        .is-highlighted .hl-masc {
+            color: var(--hl-masc);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-fem {
+            color: var(--hl-fem);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-neut {
+            color: var(--hl-neut);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-plur {
+            color: var(--hl-plur);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-verb {
+            color: var(--hl-verb);
+            font-weight: bold;
+            border-bottom: 2px dotted var(--hl-verb);
+        }
+        .is-highlighted .hl-conj {
+            background: var(--hl-conj-bg);
+            color: var(--hl-conj-color);
+            border-radius: 3px;
+            padding: 0 4px;
+            font-weight: bold;
+        }
+        .is-highlighted .hl-sub-verb {
+            border-bottom: 2px double var(--hl-subord-border);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-dat {
+            border-bottom: 2.5px solid var(--hl-dat-border);
+            padding-bottom: 1px;
+        }
+        .is-highlighted .hl-akk {
+            border-bottom: 2.5px solid var(--hl-akk-border);
+            padding-bottom: 1px;
+        }
+        .is-highlighted .hl-pref-sep {
+            border-bottom: 1px dashed var(--hl-verb);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-pref-insep {
+            color: var(--hl-insep-color);
+            border-bottom: 1px dotted var(--hl-insep-border);
+            font-weight: bold;
+        }
+
+        @media (max-width: 760px) {
+            .story-shell { grid-template-columns: 1fr; }
+            .story-controls { position: static; }
+        }
+        @media (max-width: 560px) {
+            .page { width: min(100% - 24px, 980px); padding-top: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="topbar">
+            <a href="index.html" class="nav-link">← Zurück zur Episodenübersicht</a>
+            <button class="btn-theme" onclick="toggleTheme()" aria-label="Theme umschalten">
+                <svg class="icon-moon" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.38 5.38 0 0 1-4.4 2.26 5.4 5.4 0 0 1-4.14-9.5c.3-.08.58-.14.88-.16-.42-.16-.86-.24-1.24-.24z"/></svg>
+                <svg class="icon-sun"  width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0v-2a1 1 0 0 1 1-1zM5.64 5.64a1 1 0 0 1 1.41 0l1.42 1.42a1 1 0 0 1-1.42 1.42L5.64 7.05a1 1 0 0 1 0-1.41zm11.31 11.31a1 1 0 0 1 1.42 0l1.41 1.41a1 1 0 0 1-1.41 1.42l-1.41-1.42a1 1 0 0 1 0-1.41zM2 12a1 1 0 0 1 1-1h2a1 1 0 0 1 0 2H3a1 1 0 0 1-1-1zm16 0a1 1 0 0 1 1-1h2a1 1 0 0 1 0 2h-2a1 1 0 0 1-1-1zM7.05 18.36a1 1 0 0 1 0 1.42l-1.42 1.41a1 1 0 0 1-1.41-1.41l1.42-1.42a1 1 0 0 1 1.41 0zm11.31-11.3a1 1 0 0 1 0-1.42l1.42-1.41a1 1 0 0 1 1.41 1.41l-1.42 1.42a1 1 0 0 1-1.41 0z"/></svg>
+            </button>
+        </header>
+
+        <main>
+            <section class="section" aria-labelledby="ep-heading">
+                <div class="section-header">
+                    <h1 id="ep-heading">SG 195: Der Mediziner Robert Koch</h1>
+                </div>
+
+                <!-- 1. Player Box -->
+                <div class="podcast-player-box">
+                    <audio controls style="width: 100%;">
+                        <source src="https://slowgerman.cdn.svmaudio.com/slowgerman/sg195.mp3" type="audio/mpeg">
+                        Ihr Browser unterstützt das Audio-Element nicht.
+                    </audio>
+                    <div class="podcast-links">
+                        <a href="https://open.spotify.com/show/1LjZv4vFFBWfFPH8bHczGb" target="_blank" class="btn-spotify">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px;"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.893-.982-.336.075-.668-.135-.744-.47-.077-.337.135-.668.47-.743 3.856-.88 7.15-.502 9.822 1.135.296.18.387.563.205.853zm1.224-2.723c-.226.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.076-1.182-.413.125-.85-.107-.975-.522-.125-.413.107-.85.522-.975 3.666-1.11 8.236-.574 11.343 1.34.367.225.487.707.26 1.074zm.106-2.833C14.384 8.71 8.563 8.52 5.176 9.548c-.52.158-1.07-.143-1.227-.662-.158-.52.143-1.07.662-1.228 3.885-1.18 10.316-.96 14.394 1.46.47.28.62.893.34 1.364-.28.47-.893.62-1.364.34z"/></svg>
+                            Auf Spotify anhören
+                        </a>
+                        <a href="https://slowgerman.com/folgen/sg195kurz.pdf" target="_blank" class="btn-pdf">Original-PDF herunterladen</a>
+                    </div>
+                </div>
+
+                <!-- 2. Meta Badges -->
+                <div class="story-meta">
+                    <span class="story-badge">SG 195</span>
+                    <span class="story-badge">B1/B2 Niveau</span>
+                </div>
+
+                <!-- 3. Shell containing Legend Sidebar + Text Body -->
+                <div class="story-shell">
+                    <aside class="story-controls">
+                        <div class="toggle-container">
+                            <span>Grammatik markieren</span>
+                            <label class="switch">
+                                <input type="checkbox" id="highlightToggle" onchange="toggleHighlight()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="legend" aria-label="Markierungslegende">
+                            <div class="legend-group-title">Nomen & Plural</div>
+                            <div class="legend-item"><span class="legend-swatch masc"></span><span>Maskulin (der)</span></div>
+                            <div class="legend-item"><span class="legend-swatch fem"></span><span>Feminin (die)</span></div>
+                            <div class="legend-item"><span class="legend-swatch neut"></span><span>Neutral (das)</span></div>
+                            <div class="legend-item"><span class="legend-swatch plur"></span><span>Plural</span></div>
+                            
+                            <div class="legend-group-title">Verben & Präfixe</div>
+                            <div class="legend-item"><span class="legend-swatch verb">V</span><span>Verb / Partizip</span></div>
+                            <div class="legend-item"><span class="legend-swatch pref-sep">um</span><span>Trennbares Präfix</span></div>
+                            <div class="legend-item"><span class="legend-swatch pref-insep">be</span><span>Untrennbares Präfix</span></div>
+                            
+                            <div class="legend-group-title">Kasus (Phrasen)</div>
+                            <div class="legend-item"><span class="legend-swatch dativ"></span><span>Dativ-Phrase</span></div>
+                            <div class="legend-item"><span class="legend-swatch akkusativ"></span><span>Akkusativ-Phrase</span></div>
+                            
+                            <div class="legend-group-title">Nebensätze</div>
+                            <div class="legend-item"><span class="legend-swatch conj">weil</span><span>Konjunktion</span></div>
+                            <div class="legend-item"><span class="legend-swatch sub-verb">ist</span><span>Nebensatz-Verb</span></div>
+                            
+                            <div class="legend-group-title">Endungen & Details</div>
+                            <div class="legend-item"><span class="legend-swatch ending">-er</span><span>Deklinationsendung</span></div>
+                            <div class="legend-item"><span class="legend-swatch suffix">-ung</span><span>Nomen-Suffix</span></div>
+                            <div class="legend-item"><span class="legend-swatch mutation">ä</span><span>Vokalwechsel (Umlaut)</span></div>
+                        </div>
+                    </aside>
+
+                    <article class="story-card">
+                        <div class="story-body" id="storyText">
+                            <!-- Transcript gets loaded here -->
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 4. Vocabulary Section -->
+                <section class="section" aria-labelledby="vocab-heading">
+                    <div class="section-header">
+                        <h2 id="vocab-heading">Wortschatz (Vocabulary)</h2>
+                        <span class="section-note">Nach Wortart gruppiert</span>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Nomen (Nouns)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="hl-fem">die Seuche</span>, -n</td>
+                                    <td>epidemic / plague</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-masc">der Impfstoff</span>, -e</td>
+                                    <td>vaccine</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-masc">der Erreger</span>, -</td>
+                                    <td>pathogen / causative agent</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Behörde</span>, -n</td>
+                                    <td>authority / agency</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Forschungseinrichtung</span>, -en</td>
+                                    <td>research facility / institution</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-neut">das Hauptanliegen</span>, -</td>
+                                    <td>primary concern / main objective</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Verben (Verbs)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="hl-verb">beweisen</span> (beweist, bewies, hat bewiesen)</td>
+                                    <td>to prove</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">auslösen</span> (löst aus, löste aus, hat ausgelöst)</td>
+                                    <td>to trigger / cause</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">kultivieren</span> (kultiviert, kultivierte, hat kultiviert)</td>
+                                    <td>to cultivate</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">infizieren</span> (infiziert, infizierte, hat infiziert)</td>
+                                    <td>to infect</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Adjektive (Adjectives)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>winzig</td>
+                                    <td>tiny</td>
+                                </tr>
+                                <tr>
+                                    <td>verseucht</td>
+                                    <td>contaminated / polluted</td>
+                                </tr>
+                                <tr>
+                                    <td>ständig</td>
+                                    <td>constant / continuous</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 5. Grammar Section -->
+                <section class="section" aria-labelledby="grammar-heading">
+                    <div class="section-header">
+                        <h2 id="grammar-heading">Grammatik (Grammar Notes)</h2>
+                        <span class="section-note">Schlüsselkonzepte aus der Episode</span>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>1. Infinitivsätze mit "zu" (Infinitive clauses with "zu")</h3>
+                        <p class="grammar-explanation">
+                            In German, when a verb depends on another verb, adjective, or noun, it is often placed at the end of the sentence in the infinitive form with <strong>zu</strong> right before it. If the verb is separable, <em>zu</em> is placed between the prefix and the verb stem.
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">Robert Koch <span class="hl-verb">schafft</span> es <span class="hl-verb">zu beweisen</span>, dass diese Stäbchen Lebewesen sind...</p>
+                                <p class="en-translation">Robert Koch manages to prove that these rods are living things...</p>
+                            </div>
+                            <div class="grammar-example">
+                                <p class="de-sentence">Robert Koch hat es geschafft, die kleinen Lebewesen außerhalb eines Körpers <span class="hl-verb">zu kultivieren</span>.</p>
+                                <p class="en-translation">Robert Koch managed to cultivate the small living things outside of a body.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>2. Nebensätze mit "dass" (Subordinate clauses with "dass")</h3>
+                        <p class="grammar-explanation">
+                            The subordinating conjunction <strong>dass</strong> (that) introduces a dependent clause. In these clauses, the conjugated verb must stand at the very end.
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">...zu beweisen, <span class="hl-conj">dass</span> diese Stäbchen Lebewesen <span class="hl-sub-verb">sind</span>...</p>
+                                <p class="en-translation">...to prove that these rods are living things...</p>
+                            </div>
+                            <div class="grammar-example">
+                                <p class="de-sentence">Er warnt davor, <span class="hl-conj">dass</span> die Tuberkulose über die Atemluft <span class="hl-sub-verb">übertragen wird</span>.</p>
+                                <p class="en-translation">He warns that tuberculosis is transmitted through the air we breathe.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </main>
+
+        <footer>
+            <p>Slow German Podcast-Inhalte sind Eigentum von Annik Rubens. Besuchen Sie <a href="https://slowgerman.com" target="_blank">slowgerman.com</a> für das Original.</p>
+            <p>Erstellt für strukturierte Deutschpraxis – Stand: Juli 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        const storedTheme = localStorage.getItem("theme") || "dark";
+        document.documentElement.setAttribute("data-theme", storedTheme);
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute("data-theme");
+            const next    = current === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            localStorage.setItem("theme", next);
+        }
+
+        const plainStory = `<p>Robert Koch wird 1843 geboren. Er hat zwölf Geschwister. Er möchte Entdecker werden. Sein großes Vorbild ist Alexander von Humboldt. Also studiert Robert Koch Naturwissenschaften. Doch dann wechselt er zur Medizin. Er arbeitet als Arzt. Eine Krankheit begegnet ihm besonders häufig: Der Milzbrand. Es ist eine Seuche. Viele Bauern und ihre Tiere sind krank. Niemand weiß, wie sich die Krankheit überträgt.</p>
+<p>Im Blut der Tiere entdeckt man winzige stäbchenförmige Körper. Robert Koch schafft es zu beweisen, dass diese Stäbchen Lebewesen sind – und dass sie die Krankheit auslösen. Robert Koch hat es geschafft, die kleinen Lebewesen außerhalb eines Körpers zu kultivieren. Er legt eine sogenannte Bakterienkultur an. Dann beobachtet er die Bakterien und hält fest, wie sie leben und sich vermehren. Er infiziert gesunde Tiere mit den Bakterien und kann so zeigen, wie sie krank werden. Der französische Wissenschaftler Louis Pasteur entwickelt daraufhin einen Impfstoff gegen die Krankheit. Und Robert Koch darf in Berlin an Bakterien forschen. Er wird Professor. Allerdings möchte er nicht gerne unterrichten, er möchte lieber forschen.</p>
+<p>1882 entdeckt er wieder einen Erreger, diesmal den von Tuberkulose. Er warnt davor, dass die Tuberkulose über die Atemluft übertragen wird. Die Tuberkulose ist damals eine gefährliche Krankheit in Deutschland: jeder siebte Deutsche stirbt an ihr.</p>
+<p>1890 denkt Koch, einen Impfstoff gegen Tuberkulose entwickelt zu haben – er nennt ihn Tuberkulin. Er testet das Mittel an Meerschweinchen und an seiner Geliebten. Das Mittel hilft aber nicht. Viele Patienten sterben. Für Robert Koch ist das ein Skandal. Er lässt sich beurlauben und reist nach Ägypten.</p>
+<p>Später reist er nach Südafrika, Indien, auf Java und Neuguinea. Er erforscht die Schlafkrankheit, Pest, Rinderkrankheit und Malaria und geht auf eine große Weltreise. Er forscht auch am Erreger der Cholera und findet heraus, dass diese Krankheit über verseuchtes Wasser übertragen wird.</p>
+<p>Koch erhält 1905 den Nobelpreis für Medizin. Der Preis ist allerdings noch nicht so wertvoll wie heute, er existiert erst seit vier Jahren.</p>
+<p>Leider hat seine Forschung einen Nachteil: Durch den ständigen Kontakt mit Bakterien infiziert er sich selbst immer wieder mit Tropenkrankheiten. Auch Malaria bekommt er. Er stirbt 1910. Noch heute ist sein Name in Deutschland sehr bekannt. Unter anderem durch das nach ihm benannte Robert-Koch-Institut. Das ist eine Behörde in Deutschland, die sich um Infektionskrankheiten kümmert. Diese Behörde ist die zentrale Forschungseinrichtung Deutschlands und empfiehlt beispielsweise, welche Impfungen es geben sollte. Ihr Hauptanliegen ist die Gesundheit der Menschen in Deutschland.</p>`;
+
+        const highlightedStory = `<p>Robert Koch <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wird</span> 1843 <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">geboren</span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">hat</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">twölf <span style="color:var(--hl-plur); font-weight:bold;">Geschwister</span></span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">möchte</span> <span style="color:var(--hl-masc); font-weight:bold;">Entdecker</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">werden</span>. Sein großes <span style="color:var(--hl-neut); font-weight:bold;">Vorbild</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> Alexander von Humboldt. Also <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">studiert</span> Robert Koch <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;"><span style="color:var(--hl-plur); font-weight:bold;">Naturwissenschaften</span></span>. Doch dann <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wechselt</span> er <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">zur <span style="color:var(--hl-fem); font-weight:bold;">Medizin</span></span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">arbeitet</span> als <span style="color:var(--hl-masc); font-weight:bold;">Arzt</span>. Eine <span style="color:var(--hl-fem); font-weight:bold;">Krankheit</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">begegnet</span> ihm besonders häufig: Der <span style="color:var(--hl-masc); font-weight:bold;">Milzbrand</span>. Es <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> eine <span style="color:var(--hl-fem); font-weight:bold;">Seuche</span>. Viele <span style="color:var(--hl-plur); font-weight:bold;">Bauern</span> und ihre <span style="color:var(--hl-plur); font-weight:bold;">Tiere</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sind</span> krank. Niemand <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">weiß</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">wie</span> sich die <span style="color:var(--hl-fem); font-weight:bold;">Krankheit</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">überträgt</span>.</p>
+<p><span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">Im <span style="color:var(--hl-neut); font-weight:bold;">Blut</span> der <span style="color:var(--hl-plur); font-weight:bold;">Tiere</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">entdeckt</span> man <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">winzige stäbchenförmige <span style="color:var(--hl-plur); font-weight:bold;">Körper</span></span>. Robert Koch <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">schafft</span> es <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">zu beweisen</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> diese <span style="color:var(--hl-plur); font-weight:bold;">Stäbchen</span> <span style="color:var(--hl-plur); font-weight:bold;">Lebewesen</span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">sind</span> – und <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> sie <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">die <span style="color:var(--hl-fem); font-weight:bold;">Krankheit</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">auslösen</span>. Robert Koch <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">hat</span> es <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">geschafft</span>, <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">die kleinen <span style="color:var(--hl-plur); font-weight:bold;">Lebewesen</span></span> außerhalb eines <span style="color:var(--hl-masc); font-weight:bold;">Körpers</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">zu kultivieren</span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">legt</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">eine sogenannte <span style="color:var(--hl-fem); font-weight:bold;">Bakterienkultur</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">an</span>. Dann <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">beobachtet</span> er <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">die <span style="color:var(--hl-plur); font-weight:bold;">Bakterien</span></span> und <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">hält</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">fest</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">wie</span> sie <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">leben</span> und sich <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">vermehren</span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">infiziert</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">gesunde <span style="color:var(--hl-plur); font-weight:bold;">Tiere</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">mit den <span style="color:var(--hl-plur); font-weight:bold;">Bakterien</span></span> und <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">kann</span> so <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">zeigen</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">wie</span> sie krank <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">werden</span>. Der französische <span style="color:var(--hl-masc); font-weight:bold;">Wissenschaftler</span> Louis Pasteur <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">entwickelt</span> daraufhin <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">einen <span style="color:var(--hl-masc); font-weight:bold;">Impfstoff</span></span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">gegen die <span style="color:var(--hl-fem); font-weight:bold;">Krankheit</span></span>. Und Robert Koch <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">darf</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in <span style="color:var(--hl-neut); font-weight:bold;">Berlin</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">an <span style="color:var(--hl-plur); font-weight:bold;">Bakterien</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">forschen</span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">wird</span> <span style="color:var(--hl-masc); font-weight:bold;">Professor</span>. Allerdings <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">möchte</span> er nicht gerne <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">unterrichten</span>, er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">möchte</span> lieber <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">forschen</span>.</p>
+<p>1882 <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">entdeckt</span> er wieder <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">einen <span style="color:var(--hl-masc); font-weight:bold;">Erreger</span></span>, diesmal den von <span style="color:var(--hl-fem); font-weight:bold;">Tuberkulose</span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">warnt</span> davor, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> die <span style="color:var(--hl-fem); font-weight:bold;">Tuberkulose</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">über die <span style="color:var(--hl-fem); font-weight:bold;">Atemluft</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">übertragen wird</span>. Die <span style="color:var(--hl-fem); font-weight:bold;">Tuberkulose</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> damals eine gefährliche <span style="color:var(--hl-fem); font-weight:bold;">Krankheit</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in <span style="color:var(--hl-neut); font-weight:bold;">Deutschland</span></span>: jeder siebte <span style="color:var(--hl-masc); font-weight:bold;">Deutsche</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">stirbt</span> an ihr.</p>
+<p>1890 <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">denkt</span> Koch, <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">einen <span style="color:var(--hl-masc); font-weight:bold;">Impfstoff</span></span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">gegen <span style="color:var(--hl-fem); font-weight:bold;">Tuberkulose</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">entwickelt zu haben</span> – er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">nennt</span> ihn Tuberkulin. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">testet</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">das <span style="color:var(--hl-neut); font-weight:bold;">Mittel</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">an <span style="color:var(--hl-plur); font-weight:bold;">Meerschweinchen</span></span> und <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">an seiner <span style="color:var(--hl-fem); font-weight:bold;">Geliebten</span></span>. Das <span style="color:var(--hl-neut); font-weight:bold;">Mittel</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">hilft</span> aber nicht. Viele <span style="color:var(--hl-plur); font-weight:bold;">Patienten</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">sterben</span>. Für Robert Koch <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> das ein <span style="color:var(--hl-masc); font-weight:bold;">Skandal</span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">lässt</span> sich <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">beurlauben</span> und <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">reist</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">nach <span style="color:var(--hl-neut); font-weight:bold;">Ägypten</span></span>.</p>
+<p>Später <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">reist</span> er <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">nach <span style="color:var(--hl-neut); font-weight:bold;">Südafrika</span>, <span style="color:var(--hl-neut); font-weight:bold;">Indien</span></span>, <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">auf <span style="color:var(--hl-neut); font-weight:bold;">Java</span> und <span style="color:var(--hl-neut); font-weight:bold;">Neuguinea</span></span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">erforscht</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">die <span style="color:var(--hl-fem); font-weight:bold;">Schlafkrankheit</span>, <span style="color:var(--hl-fem); font-weight:bold;">Pest</span>, <span style="color:var(--hl-fem); font-weight:bold;">Rinderkrankheit</span> und <span style="color:var(--hl-fem); font-weight:bold;">Malaria</span></span> und <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">geht</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">auf eine große <span style="color:var(--hl-fem); font-weight:bold;">Weltreise</span></span>. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">forscht</span> auch <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">am <span style="color:var(--hl-masc); font-weight:bold;">Erreger</span> der <span style="color:var(--hl-fem); font-weight:bold;">Cholera</span></span> und <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">findet</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:1px dashed var(--hl-verb);">heraus</span>, <span style="background-color:var(--hl-conj-bg); color:var(--hl-conj-color); padding:0 4px; border-radius:3px; font-weight:bold;">dass</span> diese <span style="color:var(--hl-fem); font-weight:bold;">Krankheit</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">über verseuchtes <span style="color:var(--hl-neut); font-weight:bold;">Wasser</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">übertragen wird</span>.</p>
+<p>Koch <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">erhält</span> 1905 <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">den <span style="color:var(--hl-masc); font-weight:bold;">Nobelpreis</span></span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">für <span style="color:var(--hl-fem); font-weight:bold;">Medizin</span></span>. Der <span style="color:var(--hl-masc); font-weight:bold;">Preis</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> allerdings noch nicht so wertvoll wie heute, er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">existiert</span> erst <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">seit vier <span style="color:var(--hl-plur); font-weight:bold;">Jahren</span></span>.</p>
+<p>Leider <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">hat</span> seine <span style="color:var(--hl-fem); font-weight:bold;">Forschung</span> <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">einen <span style="color:var(--hl-masc); font-weight:bold;">Nachteil</span></span>: <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">Durch den ständigen <span style="color:var(--hl-masc); font-weight:bold;">Kontakt</span></span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">mit <span style="color:var(--hl-plur); font-weight:bold;">Bakterien</span></span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">infiziert</span> er sich selbst immer wieder <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">mit <span style="color:var(--hl-plur); font-weight:bold;">Tropenkrankheiten</span></span>. Auch <span style="color:var(--hl-fem); font-weight:bold;">Malaria</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">bekommt</span> er. Er <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">stirbt</span> 1910. Noch heute <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> sein <span style="color:var(--hl-masc); font-weight:bold;">Name</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in <span style="color:var(--hl-neut); font-weight:bold;">Deutschland</span></span> sehr bekannt. Unter anderem <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">durch das nach ihm benannte <span style="color:var(--hl-neut); font-weight:bold;">Robert-Koch-Institut</span></span>. Das <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> eine <span style="color:var(--hl-fem); font-weight:bold;">Behörde</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in <span style="color:var(--hl-neut); font-weight:bold;">Deutschland</span></span>, die sich <span style="border-bottom:2px solid var(--hl-akk-border); padding-bottom:1px;">um <span style="color:var(--hl-plur); font-weight:bold;">Infektionskrankheiten</span></span> <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">kümmert</span>. Diese <span style="color:var(--hl-fem); font-weight:bold;">Behörde</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> die zentrale <span style="color:var(--hl-fem); font-weight:bold;">Forschungseinrichtung</span> <span style="color:var(--hl-neut); font-weight:bold;">Deutschlands</span> und <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">empfiehlt</span> beispielsweise, welche <span style="color:var(--hl-plur); font-weight:bold;">Impfungen</span> es <span style="font-style:italic; border-bottom:2px double var(--hl-subord-border);">geben sollte</span>. Ihr <span style="color:var(--hl-neut); font-weight:bold;">Hauptanliegen</span> <span style="color:var(--hl-verb); font-weight:bold; border-bottom:2px dotted var(--hl-verb);">ist</span> die <span style="color:var(--hl-fem); font-weight:bold;">Gesundheit</span> der <span style="color:var(--hl-plur); font-weight:bold;">Menschen</span> <span style="border-bottom:2px solid var(--hl-dat-border); padding-bottom:1px;">in <span style="color:var(--hl-neut); font-weight:bold;">Deutschland</span></span>.</p>`;
+
+        function renderStory(highlighted) {
+            const storyText = document.getElementById("storyText");
+            storyText.innerHTML = highlighted ? highlightedStory : plainStory;
+            storyText.classList.toggle("is-highlighted", highlighted);
+        }
+
+        function toggleHighlight() {
+            const highlighted = document.getElementById("highlightToggle").checked;
+            renderStory(highlighted);
+            document.querySelector('main').classList.toggle('is-highlighted', highlighted);
+        }
+
+        renderStory(false);
+    </script>
+</body>
+</html>
