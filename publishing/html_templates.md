@@ -1367,6 +1367,140 @@ This page includes metadata, an HTML5 audio player, a Spotify button, and toggle
         html[data-theme="light"] .icon-moon { display: none; }
         html[data-theme="light"] .icon-sun  { display: block; }
 
+        /* === VOCABULARY & GRAMMAR === */
+        .vocab-group {
+            margin-bottom: 24px;
+        }
+        .vocab-group h3 {
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .vocab-table th, .vocab-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .vocab-table th {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .vocab-table td {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        .vocab-table tr:last-child td {
+            border-bottom: none;
+        }
+        .vocab-table td:first-child {
+            font-weight: 600;
+        }
+
+        .grammar-concept {
+            margin-bottom: 24px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+        .grammar-concept h3 {
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        .grammar-explanation {
+            margin-bottom: 16px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .grammar-examples {
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .grammar-example {
+            padding-left: 12px;
+            border-left: 3px solid var(--accent-soft);
+        }
+        .de-sentence {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+        .en-translation {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Highlighting support for vocab and grammar */
+        .is-highlighted .hl-masc {
+            color: var(--hl-masc);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-fem {
+            color: var(--hl-fem);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-neut {
+            color: var(--hl-neut);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-plur {
+            color: var(--hl-plur);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-verb {
+            color: var(--hl-verb);
+            font-weight: bold;
+            border-bottom: 2px dotted var(--hl-verb);
+        }
+        .is-highlighted .hl-conj {
+            background: var(--hl-conj-bg);
+            color: var(--hl-conj-color);
+            border-radius: 3px;
+            padding: 0 4px;
+            font-weight: bold;
+        }
+        .is-highlighted .hl-sub-verb {
+            border-bottom: 2px double var(--hl-subord-border);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-dat {
+            border-bottom: 2.5px solid var(--hl-dat-border);
+            padding-bottom: 1px;
+        }
+        .is-highlighted .hl-akk {
+            border-bottom: 2.5px solid var(--hl-akk-border);
+            padding-bottom: 1px;
+        }
+        .is-highlighted .hl-pref-sep {
+            border-bottom: 1px dashed var(--hl-verb);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-pref-insep {
+            color: var(--hl-insep-color);
+            border-bottom: 1px dotted var(--hl-insep-border);
+            font-weight: bold;
+        }
+
         @media (max-width: 760px) {
             .story-shell { grid-template-columns: 1fr; }
             .story-controls { position: static; }
@@ -1456,6 +1590,86 @@ This page includes metadata, an HTML5 audio player, a Spotify button, and toggle
                         </div>
                     </article>
                 </div>
+
+                <!-- 4. Vocabulary Section -->
+                <section class="section" aria-labelledby="vocab-heading">
+                    <div class="section-header">
+                        <h2 id="vocab-heading">Wortschatz (Vocabulary)</h2>
+                        <span class="section-note">Nach Wortart gruppiert</span>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Nomen (Nouns)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Example rows -->
+                                <tr>
+                                    <td><span class="hl-masc">der Vorentscheid</span>, -e</td>
+                                    <td>preliminary decision / national selection show</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Verben (Verbs)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Example rows -->
+                                <tr>
+                                    <td><span class="hl-verb">antreten</span> (tritt an, trat an, ist angetreten)</td>
+                                    <td>to compete / to start</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 5. Grammar Section -->
+                <section class="section" aria-labelledby="grammar-heading">
+                    <div class="section-header">
+                        <h2 id="grammar-heading">Grammatik (Grammar Notes)</h2>
+                        <span class="section-note">Schlüsselkonzepte aus der Episode</span>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>1. Nebensätze mit "weil" (Subordinate clauses with "because")</h3>
+                        <p class="grammar-explanation">
+                            In German, the conjunction <strong>weil</strong> introduces a subordinate clause. In these clauses, the conjugated verb is placed at the very end of the clause.
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">Nur 1996 war Deutschland nicht im Finale, <span class="hl-conj">weil</span> das Lied in einer internen Vorauswahl nicht genug Punkte <span class="hl-sub-verb">bekam</span>.</p>
+                                <p class="en-translation">Only in 1996 was Germany not in the final, because the song did not get enough points in an internal pre-selection.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>2. Trennbare Verben (Separable Verbs)</h3>
+                        <p class="grammar-explanation">
+                            Verbs with prefixes that separate in simple present and simple past tenses, with the prefix going to the end of the clause.
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">Länder aus Europa und auch aus anderen Teilen der Welt <span class="hl-verb">nehmen</span> <span class="hl-pref-sep">teil</span>...</p>
+                                <p class="en-translation">Countries from Europe and also from other parts of the world participate... (Infinitive: <em>teilnehmen</em>)</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
             </section>
         </main>
 
@@ -1480,12 +1694,13 @@ This page includes metadata, an HTML5 audio player, a Spotify button, and toggle
         function toggleHighlight() {
             highlightingActive = !highlightingActive;
             const container = document.getElementById("storyText");
+            const main = document.querySelector("main");
             if (highlightingActive) {
                 container.classList.add("is-highlighted");
-                // Reveal styles inside storyText by setting custom properties or showing highlighted spans
-                // All marked elements are colored per the CSS custom properties
+                main.classList.add("is-highlighted");
             } else {
                 container.classList.remove("is-highlighted");
+                main.classList.remove("is-highlighted");
             }
         }
     </script>

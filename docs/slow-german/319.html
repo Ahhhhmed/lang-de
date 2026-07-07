@@ -339,6 +339,140 @@
         html[data-theme="light"] .icon-moon { display: none; }
         html[data-theme="light"] .icon-sun  { display: block; }
 
+        /* === VOCABULARY & GRAMMAR === */
+        .vocab-group {
+            margin-bottom: 24px;
+        }
+        .vocab-group h3 {
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .vocab-table th, .vocab-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .vocab-table th {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .vocab-table td {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        .vocab-table tr:last-child td {
+            border-bottom: none;
+        }
+        .vocab-table td:first-child {
+            font-weight: 600;
+        }
+
+        .grammar-concept {
+            margin-bottom: 24px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+        .grammar-concept h3 {
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        .grammar-explanation {
+            margin-bottom: 16px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .grammar-examples {
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .grammar-example {
+            padding-left: 12px;
+            border-left: 3px solid var(--accent-soft);
+        }
+        .de-sentence {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+        .en-translation {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Highlighting support for vocab and grammar */
+        .is-highlighted .hl-masc {
+            color: var(--hl-masc);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-fem {
+            color: var(--hl-fem);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-neut {
+            color: var(--hl-neut);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-plur {
+            color: var(--hl-plur);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-verb {
+            color: var(--hl-verb);
+            font-weight: bold;
+            border-bottom: 2px dotted var(--hl-verb);
+        }
+        .is-highlighted .hl-conj {
+            background: var(--hl-conj-bg);
+            color: var(--hl-conj-color);
+            border-radius: 3px;
+            padding: 0 4px;
+            font-weight: bold;
+        }
+        .is-highlighted .hl-sub-verb {
+            border-bottom: 2px double var(--hl-subord-border);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-dat {
+            border-bottom: 2.5px solid var(--hl-dat-border);
+            padding-bottom: 1px;
+        }
+        .is-highlighted .hl-akk {
+            border-bottom: 2.5px solid var(--hl-akk-border);
+            padding-bottom: 1px;
+        }
+        .is-highlighted .hl-pref-sep {
+            border-bottom: 1px dashed var(--hl-verb);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-pref-insep {
+            color: var(--hl-insep-color);
+            border-bottom: 1px dotted var(--hl-insep-border);
+            font-weight: bold;
+        }
+
         @media (max-width: 760px) {
             .story-shell { grid-template-columns: 1fr; }
             .story-controls { position: static; }
@@ -428,6 +562,211 @@
                         </div>
                     </article>
                 </div>
+
+                <!-- 4. Vocabulary Section -->
+                <section class="section" aria-labelledby="vocab-heading">
+                    <div class="section-header">
+                        <h2 id="vocab-heading">Wortschatz (Vocabulary)</h2>
+                        <span class="section-note">Nach Wortart gruppiert</span>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Nomen (Nouns)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="hl-masc">der Vorentscheid</span>, -e</td>
+                                    <td>preliminary decision / national selection show</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Abkürzung</span>, -en</td>
+                                    <td>abbreviation</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-masc">der Musikwettbewerb</span>, -e</td>
+                                    <td>music competition</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-masc">der Zusammenschluss</span>, -e</td>
+                                    <td>association / union / merger</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-masc">der Geburtstag</span>, -e</td>
+                                    <td>birthday</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-fem">die Jury</span>, -s</td>
+                                    <td>jury</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-neut">das Finale</span>, -</td>
+                                    <td>final</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-masc">der Gastgeber</span>, -</td>
+                                    <td>host</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-masc">der Ausschnitt</span>, -e</td>
+                                    <td>excerpt / extract</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-masc">der Ohrwurm</span>, -er</td>
+                                    <td>earworm (catchy tune)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Verben (Verbs)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="hl-verb">abkürzen</span> (kürzt ab, kürzte ab, hat abgekürzt)</td>
+                                    <td>to abbreviate</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">teilnehmen</span> (nimmt teil, nahm teil, hat teilgenommen)</td>
+                                    <td>to participate</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">abstimmen</span> (stimmt ab, stimmte ab, hat abgestimmt)</td>
+                                    <td>to vote</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">antreten</span> (tritt an, trat an, ist angetreten)</td>
+                                    <td>to compete / to start</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">schmücken</span> (schmückt, schmückte, hat geschmückt)</td>
+                                    <td>to decorate</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">überwinden</span> (überwindet, überwand, hat überwunden)</td>
+                                    <td>to overcome</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">beitragen</span> (trägt bei, trug bei, hat beigetragen)</td>
+                                    <td>to contribute</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="hl-verb">abschneiden</span> (schneidet ab, schnitt ab, hat abgeschnitten)</td>
+                                    <td>to perform / to fare (well/badly)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="vocab-group">
+                        <h3>Adjektive (Adjectives)</h3>
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%;">Wort</th>
+                                    <th>Bedeutung (Englisch)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>öffentlich-rechtlich</td>
+                                    <td>public-law (relating to public broadcasting)</td>
+                                </tr>
+                                <tr>
+                                    <td>kulturell</td>
+                                    <td>cultural</td>
+                                </tr>
+                                <tr>
+                                    <td>automatisch</td>
+                                    <td>automatic</td>
+                                </tr>
+                                <tr>
+                                    <td>aufwändig</td>
+                                    <td>elaborate / complex / costly</td>
+                                </tr>
+                                <tr>
+                                    <td>erfolgreich</td>
+                                    <td>successful</td>
+                                </tr>
+                                <tr>
+                                    <td>originell</td>
+                                    <td>original / creative</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 5. Grammar Section -->
+                <section class="section" aria-labelledby="grammar-heading">
+                    <div class="section-header">
+                        <h2 id="grammar-heading">Grammatik (Grammar Notes)</h2>
+                        <span class="section-note">Schlüsselkonzepte aus der Episode</span>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>1. Passiv (Passive Voice)</h3>
+                        <p class="grammar-explanation">
+                            Used to focus on the action rather than who is performing it. Formed with <strong>werden</strong> + Past Participle (Partizip II).
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">Organisiert <span class="hl-verb">wird</span> der Wettbewerb von der Europäischen Rundfunkunion...</p>
+                                <p class="en-translation">The competition is organized by the European Broadcasting Union...</p>
+                            </div>
+                            <div class="grammar-example">
+                                <p class="de-sentence">...dass in einer großen Show am Samstagabend neun Lieder vorgestellt <span class="hl-verb">wurden</span>.</p>
+                                <p class="en-translation">...that nine songs were presented in a big show on Saturday evening.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>2. Nebensätze mit "weil" (Subordinate clauses with "because")</h3>
+                        <p class="grammar-explanation">
+                            "Weil" introduces a subordinate clause, which sends the conjugated verb to the end of the clause.
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">Nur 1996 war Deutschland nicht im Finale, <span class="hl-conj">weil</span> das Lied in einer internen Vorauswahl nicht genug Punkte <span class="hl-sub-verb">bekam</span>.</p>
+                                <p class="en-translation">Only in 1996 was Germany not in the final, because the song did not get enough points in an internal pre-selection.</p>
+                            </div>
+                            <div class="grammar-example">
+                                <p class="de-sentence">...weil so viele Länder <span class="hl-sub-verb">teilnehmen</span>.</p>
+                                <p class="en-translation">...because so many countries participate.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grammar-concept">
+                        <h3>3. Trennbare Verben (Separable Verbs)</h3>
+                        <p class="grammar-explanation">
+                            Verbs with prefixes that separate in simple present and simple past tenses, with the prefix going to the end of the clause.
+                        </p>
+                        <div class="grammar-examples">
+                            <div class="grammar-example">
+                                <p class="de-sentence">Länder aus Europa und auch aus anderen Teilen der Welt <span class="hl-verb">nehmen</span> <span class="hl-pref-sep">teil</span>...</p>
+                                <p class="en-translation">Countries from Europe and also from other parts of the world participate... (Infinitive: <em>teilnehmen</em>)</p>
+                            </div>
+                            <div class="grammar-example">
+                                <p class="de-sentence">Wir schmücken das Wohnzimmer, <span class="hl-verb">schalten</span> den Fernseher <span class="hl-pref-sep">ein</span>...</p>
+                                <p class="en-translation">We decorate the living room, turn on the TV... (Infinitive: <em>einschalten</em>)</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
             </section>
         </main>
 
@@ -483,6 +822,7 @@
         function toggleHighlight() {
             const highlighted = document.getElementById("highlightToggle").checked;
             renderStory(highlighted);
+            document.querySelector('main').classList.toggle('is-highlighted', highlighted);
         }
 
         renderStory(false);
