@@ -1001,6 +1001,7 @@ This page lists all the published podcast episodes.
         </main>
 
         <footer>
+            <p>Slow German Podcast-Inhalte sind Eigentum von Annik Rubens. Besuchen Sie <a href="https://slowgerman.com" target="_blank">slowgerman.com</a> für das Original.</p>
             <p>Erstellt für strukturierte Deutschpraxis – Stand: Juli 2026</p>
         </footer>
     </div>
@@ -1674,6 +1675,7 @@ This page includes metadata, an HTML5 audio player, a Spotify button, and toggle
         </main>
 
         <footer>
+            <p>Slow German Podcast-Inhalte sind Eigentum von Annik Rubens. Besuchen Sie <a href="https://slowgerman.com" target="_blank">slowgerman.com</a> für das Original.</p>
             <p>Erstellt für strukturierte Deutschpraxis – Stand: Juli 2026</p>
         </footer>
     </div>
