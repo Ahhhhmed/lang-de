@@ -238,6 +238,230 @@ source:       notes/slow_german/041.md
 
 ---
 
+### `writing/index.html`
+
+```
+title:        Interaktive Schreibübungen (A1-A2)
+type:         writing-section
+status:       published
+output:       docs/writing/index.html
+action_label: Schreiben üben
+description:  Sammlung interaktiver Übersetzung- und Schreibübungen für Deutsch A1-A2 mit Hover-Tipps und Lösungskontrolle.
+source:       notes/writing/
+```
+
+---
+
+### `writing/01-mein-tag.html`
+
+```
+title:        Schreibübung 1: Mein Tag (Daily Routine)
+type:         writing-exercise
+status:       published
+output:       docs/writing/01-mein-tag.html
+action_label: Üben
+description:  A1-A2 Schreibübung zu Tagesablauf, trennbaren Verben und Zeitangaben.
+source:       notes/writing/01-mein-tag.md
+```
+
+---
+
+### `writing/02-einkaufen-auf-dem-markt.html`
+
+```
+title:        Schreibübung 2: Einkaufen auf dem Markt
+type:         writing-exercise
+status:       published
+output:       docs/writing/02-einkaufen-auf-dem-markt.html
+action_label: Üben
+description:  A1-A2 Schreibübung zu Einkaufen, Akkusativ, Mengenangaben und Höflichkeitsformen.
+source:       notes/writing/02-einkaufen-auf-dem-markt.md
+```
+
+---
+
+### `writing/03-meine-wohnung-und-familie.html`
+
+```
+title:        Schreibübung 3: Meine Wohnung und meine Familie
+type:         writing-exercise
+status:       published
+output:       docs/writing/03-meine-wohnung-und-familie.html
+action_label: Üben
+description:  A1-A2 Schreibübung zu Possessivpronomen, Negation, Dativ-Präpositionen und Adjektiven.
+source:       notes/writing/03-meine-wohnung-und-familie.md
+```
+
+---
+
+### `writing/04-ein-ausflug-am-wochenende.html`
+
+```
+title:        Schreibübung 4: Ein Ausflug am Wochenende
+type:         writing-exercise
+status:       published
+output:       docs/writing/04-ein-ausflug-am-wochenende.html
+action_label: Üben
+description:  A2 Schreibübung zum Perfekt (haben/sein), Richtungspräpositionen und Ausflügen.
+source:       notes/writing/04-ein-ausflug-am-wochenende.md
+```
+
+---
+
+### `writing/05-ein-brief-an-einen-freund.html`
+
+```
+title:        Schreibübung 5: Ein Brief an einen Freund
+type:         writing-exercise
+status:       published
+output:       docs/writing/05-ein-brief-an-einen-freund.html
+action_label: Üben
+description:  A1-A2 Schreibübung für informelle Briefe/E-Mails mit Nebensätzen (weil) und Einladungen.
+source:       notes/writing/05-ein-brief-an-einen-freund.md
+```
+
+---
+
+### `writing/06-sich-vorstellen-und-im-cafe.html`
+
+```
+title:        Schreibübung 6: Sich vorstellen & Im Café
+type:         writing-exercise
+status:       published
+output:       docs/writing/06-sich-vorstellen-und-im-cafe.html
+action_label: Üben
+description:  A1 Schreibübung zu Präsens-Konjugation, W-Fragen, Bestellung und Bezahlen im Café.
+source:       notes/writing/06-sich-vorstellen-und-im-cafe.md
+```
+
+---
+
+### `writing/07-nach-dem-weg-fragen.html`
+
+```
+title:        Schreibübung 7: Nach dem Weg fragen
+type:         writing-exercise
+status:       published
+output:       docs/writing/07-nach-dem-weg-fragen.html
+action_label: Üben
+description:  A2 Schreibübung zu Wegbeschreibungen, Imperativ, Dativ-Präpositionen und Verkehrsmitteln.
+source:       notes/writing/07-nach-dem-weg-fragen.md
+```
+
+---
+
+### `writing/08-beim-arzt-und-gesundheit.html`
+
+```
+title:        Schreibübung 8: Beim Arzt und Gesundheit
+type:         writing-exercise
+status:       published
+output:       docs/writing/08-beim-arzt-und-gesundheit.html
+action_label: Üben
+description:  A2 Schreibübung zu Gesundheit, Modalverben (müssen/sollen/dürfen) und Nebensätzen mit dass.
+source:       notes/writing/08-beim-arzt-und-gesundheit.md
+```
+
+---
+
+### `writing/09-termine-vereinbaren.html`
+
+```
+title:        Schreibübung 9: Termine vereinbaren
+type:         writing-exercise
+status:       published
+output:       docs/writing/09-termine-vereinbaren.html
+action_label: Üben
+description:  A1-A2 Schreibübung zu Zeitangaben (am/um/im), Terminabsprachen und Verschieben.
+source:       notes/writing/09-termine-vereinbaren.md
+```
+
+---
+
+### `writing/10-beruf-und-arbeit.html`
+
+```
+title:        Schreibübung 10: Beruf und Arbeit
+type:         writing-exercise
+status:       published
+output:       docs/writing/10-beruf-und-arbeit.html
+action_label: Üben
+description:  A2 Schreibübung zu Arbeitsplatz, Komparativ, Nebensätzen mit wenn und Vergangenheit.
+source:       notes/writing/10-beruf-und-arbeit.md
+```
+
+---
+
+### `writing/11-das-oktoberfest.html`
+
+```
+title:        Volltext-Schreibübung 11: Das Oktoberfest in München
+type:         writing-exercise
+status:       published
+output:       docs/writing/11-das-oktoberfest.html
+action_label: Übersetzen
+description:  A2 Volltext-Übersetzung in einem Textfeld über das berühmte Volksfest in München.
+source:       notes/writing/11-das-oktoberfest.md
+```
+
+---
+
+### `writing/12-deutsche-brotkultur.html`
+
+```
+title:        Volltext-Schreibübung 12: Deutsche Brotkultur
+type:         writing-exercise
+status:       published
+output:       docs/writing/12-deutsche-brotkultur.html
+action_label: Übersetzen
+description:  A2 Volltext-Übersetzung über Bäckerei-Traditionen, Brotsorten und Frühstücksgewohnheiten.
+source:       notes/writing/11-deutsche-brotkultur.md
+```
+
+---
+
+### `writing/13-weihnachten-in-deutschland.html`
+
+```
+title:        Volltext-Schreibübung 13: Weihnachten in Deutschland
+type:         writing-exercise
+status:       published
+output:       docs/writing/13-weihnachten-in-deutschland.html
+action_label: Übersetzen
+description:  A2 Volltext-Übersetzung über Weihnachtsmärkte, Traditionen und Familienfeste im Dezember.
+source:       notes/writing/13-weihnachten-in-deutschland.md
+```
+
+---
+
+### `writing/14-kaffee-und-kuchen.html`
+
+```
+title:        Volltext-Schreibübung 14: Kaffee und Kuchen am Sonntag
+type:         writing-exercise
+status:       published
+output:       docs/writing/14-kaffee-und-kuchen.html
+action_label: Übersetzen
+description:  A2 Volltext-Übersetzung über die deutsche Gemütlichkeit und Sonntags-Tradition.
+source:       notes/writing/14-kaffee-und-kuchen.md
+```
+
+---
+
+### `writing/15-reisen-mit-der-bahn.html`
+
+```
+title:        Volltext-Schreibübung 15: Reisen mit der Deutschen Bahn
+type:         writing-exercise
+status:       published
+output:       docs/writing/15-reisen-mit-der-bahn.html
+action_label: Übersetzen
+description:  A2 Volltext-Übersetzung über Zugfahrten, Bahnhofs-Wortschatz und Fahrkarten buchen.
+source:       notes/writing/15-reisen-mit-der-bahn.md
+```
+
+---
+
 ## Status Reference
 
 

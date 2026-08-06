@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volltext-Schreibübung 13: Weihnachten in Deutschland – Deutsch Lernen</title>
+    <meta name="description" content="Volltext-Schreibübung 13: Weihnachten in Deutschland mit zuschaltbaren Grammatikmarkierungen, Hover-Übersetzungstipps und Lösungskontrolle.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* === DESIGN TOKENS === */
+        :root {
+            --bg-primary:    #f6f7f9;
+            --bg-secondary:  #ffffff;
+            --bg-tertiary:   #eef2f6;
+            --text-primary:   #111827;
+            --text-secondary: #536072;
+            --text-muted:     #7b8794;
+            --border-color:  #d9e0e8;
+            --accent:        #2563eb;
+            --accent-hover:  #1d4ed8;
+            --accent-soft:   #dbeafe;
+            --good:    #15803d;
+            --warning: #b45309;
+            --shadow: 0 12px 32px rgb(17 24 39 / 0.08);
+
+            /* Grammar Highlighting Tokens */
+            --hl-masc:          #1a73e8;
+            --hl-fem:           #d93025;
+            --hl-neut:          #188038;
+            --hl-plur:          #a142f4;
+            --hl-verb:          #4b0082;
+            --hl-insep-color:   #5f6368;
+            --hl-insep-border:  #9aa0a6;
+            --hl-dat-border:    #8ab4f8;
+            --hl-akk-border:    #81c995;
+            --hl-conj-bg:       #ffe082;
+            --hl-conj-color:    #111827;
+            --hl-subord-border: #fbc02d;
+        }
+        html[data-theme="dark"] {
+            --bg-primary:    #0d1117;
+            --bg-secondary:  #151b23;
+            --bg-tertiary:   #1f2937;
+            --text-primary:   #f3f4f6;
+            --text-secondary: #a7b0bd;
+            --text-muted:     #7d8794;
+            --border-color:  #2f3a48;
+            --accent:        #60a5fa;
+            --accent-hover:  #93c5fd;
+            --accent-soft:   #172554;
+            --good:    #4ade80;
+            --warning: #fbbf24;
+            --shadow: 0 18px 44px rgb(0 0 0 / 0.35);
+
+            /* Grammar Highlighting Tokens - Dark */
+            --hl-masc:          #60a5fa;
+            --hl-fem:           #f87171;
+            --hl-neut:          #4ade80;
+            --hl-plur:          #c084fc;
+            --hl-verb:          #a78bfa;
+            --hl-insep-color:   #9ca3af;
+            --hl-insep-border:  #6b7280;
+            --hl-dat-border:    #93c5fd;
+            --hl-akk-border:    #86efac;
+            --hl-conj-bg:       #4a3500;
+            --hl-conj-color:    #fde68a;
+            --hl-subord-border: #fcd34d;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.2s, color 0.2s;
+        }
+        a { color: inherit; }
+        h1, h2, h3, .font-display { font-family: 'Outfit', sans-serif; }
+        h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.15; }
+        h2 { font-size: 1.25rem; }
+
+        .page {
+            width: min(860px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 28px 0 48px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 28px;
+        }
+        .nav-link {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .nav-link:hover { text-decoration: underline; }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-highlight {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .btn-highlight:hover { border-color: var(--accent); }
+        .btn-highlight.is-active {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .btn-theme {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            outline: none;
+            box-shadow: var(--shadow);
+        }
+        .btn-theme:hover { border-color: var(--accent); }
+
+        .header-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .level-badge {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .source-badge {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .source-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+        }
+        .source-link-btn:hover {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .instruction-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 24px 0 20px;
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .instruction-box strong {
+            color: var(--accent);
+        }
+
+        /* Legend Box Styling */
+        .grammar-legend {
+            display: none;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+        }
+        .is-highlighted .grammar-legend {
+            display: block;
+        }
+        .legend-title {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+        }
+        .legend-swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .legend-swatch.masc { background: var(--hl-masc); }
+        .legend-swatch.fem { background: var(--hl-fem); }
+        .legend-swatch.neut { background: var(--hl-neut); }
+        .legend-swatch.plur { background: var(--hl-plur); }
+        .legend-swatch.verb { background: transparent; color: var(--hl-verb); border-bottom: 2px dotted var(--hl-verb); border-radius: 0; height: 10px; }
+        .legend-swatch.akk { background: transparent; border-bottom: 2.5px solid var(--hl-akk-border); border-radius: 0; height: 10px; }
+        .legend-swatch.dat { background: transparent; border-bottom: 2.5px solid var(--hl-dat-border); border-radius: 0; height: 10px; }
+        .legend-swatch.conj { background: var(--hl-conj-bg); color: var(--hl-conj-color); border-radius: 3px; font-size: 0.65rem; font-weight: bold; padding: 0 4px; }
+        .legend-swatch.sub-verb { background: transparent; border-bottom: 2px double var(--hl-subord-border); border-radius: 0; height: 10px; }
+        .legend-swatch.pref-sep { background: transparent; border-bottom: 1px dashed var(--hl-verb); border-radius: 0; height: 10px; }
+
+        /* Hover Tooltip Styling with Rich HTML */
+        .hint-word {
+            border-bottom: 2px dotted var(--accent);
+            cursor: help;
+            position: relative;
+            display: inline-block;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        .hint-word .hint-popup {
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+            z-index: 100;
+            pointer-events: none;
+        }
+        .hint-word:hover .hint-popup {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(-3px);
+        }
+
+        /* Exercise Cards */
+        .sentence-card, .paragraph-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+        }
+        .sentence-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        .sentence-num {
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.06em;
+        }
+        .prompt-en, .prompt-en-paragraph {
+            font-size: 1.12rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+        .prompt-en-paragraph {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 18px 20px;
+            border-radius: 10px;
+        }
+
+        .write-input, .write-input-large {
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--text-primary);
+            resize: vertical;
+            min-height: 60px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .write-input-large {
+            min-height: 160px;
+            line-height: 1.6;
+        }
+        .write-input:focus, .write-input-large:focus {
+            border-color: var(--accent);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .btn-action {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid transparent;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .btn-action:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .solution-box {
+            display: none;
+            margin-top: 20px;
+            padding: 18px 20px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--good);
+            border-radius: 8px;
+        }
+        .solution-box.is-visible {
+            display: block;
+        }
+        .solution-de {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--good);
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .solution-tip {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* Summary Box */
+        .summary-section {
+            margin-top: 40px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .summary-section h2 {
+            margin-bottom: 16px;
+            color: var(--accent);
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .summary-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .summary-card h3 {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+        .summary-card ul {
+            list-style: none;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Grammatik-Highlighting CSS Classes */
+        .is-highlighted .hl-masc {
+            color: var(--hl-masc);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-fem {
+            color: var(--hl-fem);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-neut {
+            color: var(--hl-neut);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-plur {
+            color: var(--hl-plur);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-verb {
+            color: var(--hl-verb);
+            font-weight: bold;
+            border-bottom: 2px dotted var(--hl-verb);
+        }
+        .is-highlighted .hl-conj {
+            background: var(--hl-conj-bg);
+            color: var(--hl-conj-color);
+            border-radius: 3px;
+            padding: 0 4px;
+            font-weight: bold;
+        }
+        .is-highlighted .hl-sub-verb {
+            border-bottom: 2px double var(--hl-subord-border);
+            font-weight: bold;
+        }
+        .is-highlighted .hl-dat {
+            border-bottom: 2.5px solid var(--hl-dat-border);
+            padding-bottom: 1px;
+        }
+        .is-highlighted .hl-akk {
+            border-bottom: 2.5px solid var(--hl-akk-border);
+            padding-bottom: 1px;
+        }
+        .is-highlighted .hl-pref-sep {
+            border-bottom: 1px dashed var(--hl-verb);
+            font-weight: bold;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+            padding-top: 22px;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+
+        .icon-sun { display: none; }
+        html[data-theme="light"] .icon-moon { display: none; }
+        html[data-theme="light"] .icon-sun { display: block; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="topbar">
+            <a href="index.html" class="nav-link">← Zurück zur Übungsübersicht</a>
+            <div class="topbar-actions">
+                <button class="btn-highlight" onclick="toggleHighlight()" id="btnHighlight">🎨 Grammatik markieren</button>
+                <button class="btn-theme" onclick="toggleTheme()" aria-label="Theme umschalten">
+                    <svg class="icon-moon" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.38 5.38 0 0 1-4.4 2.26 5.4 5.4 0 0 1-4.14-9.5c.3-.08.58-.14.88-.16-.42-.16-.86-.24-1.24-.24z"/></svg>
+                    <svg class="icon-sun" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0v-2a1 1 0 0 1 1-1zM5.64 5.64a1 1 0 0 1 1.41 0l1.42 1.42a1 1 0 0 1-1.42 1.42L5.64 7.05a1 1 0 0 1 0-1.41zm11.31 11.31a1 1 0 0 1 1.42 0l1.41 1.41a1 1 0 0 1-1.41 1.42l-1.41-1.42a1 1 0 0 1 0-1.41zM2 12a1 1 0 0 1 1-1h2a1 1 0 0 1 0 2H3a1 1 0 0 1-1-1zm16 0a1 1 0 0 1 1-1h2a1 1 0 0 1 0 2h-2a1 1 0 0 1-1-1zM7.05 18.36a1 1 0 0 1 0 1.42l-1.42 1.41a1 1 0 0 1-1.41-1.41l1.42-1.42a1 1 0 0 1 1.41 0zm11.31-11.3a1 1 0 0 1 0-1.42l1.42-1.41a1 1 0 0 1 1.41 1.41l-1.42 1.42a1 1 0 0 1-1.41 0z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <main id="mainContainer">
+            <div class="header-meta">
+                <span class="level-badge">Niveau A2 – Volltext-Übersetzung</span>
+                <span class="source-badge">Quelle: Slow German A2</span>
+                <a href="https://slowgerman.com/2007/12/17/sg-104-weihnachten/" target="_blank" rel="noopener" class="source-link-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                    Original-Quelle öffnen ↗
+                </a>
+            </div>
+            <h1>Volltext-Schreibübung 13: Weihnachten in Deutschland</h1>
+
+            <div class="instruction-box">
+                💡 <strong>Anleitung:</strong> Übersetze den gesamten englischen Absatz auf einmal in das große Textfeld unten. Fahre mit der Maus über die <u>unterstrichenen Wörter</u>, um Übersetzungshinweise in den Hovercards zu sehen. Grammatikmarkierungen sind <strong>standardmäßig aktiviert</strong>.
+            </div>
+
+            <!-- Grammar Legend Box -->
+            <div class="grammar-legend">
+                <div class="legend-title">🎨 Grammatik-Legende</div>
+                <div class="legend-grid">
+                    <div class="legend-item"><span class="legend-swatch masc"></span> Maskulin (der)</div>
+                    <div class="legend-item"><span class="legend-swatch fem"></span> Feminin (die)</div>
+                    <div class="legend-item"><span class="legend-swatch neut"></span> Neutral (das)</div>
+                    <div class="legend-item"><span class="legend-swatch plur"></span> Plural (die)</div>
+                    <div class="legend-item"><span class="legend-swatch verb">v</span> Verb / Stamm</div>
+                    <div class="legend-item"><span class="legend-swatch akk"></span> Akkusativ-Phrase</div>
+                    <div class="legend-item"><span class="legend-swatch dat"></span> Dativ-Phrase</div>
+                    <div class="legend-item"><span class="legend-swatch conj">weil</span> Konjunktion</div>
+                    <div class="legend-item"><span class="legend-swatch sub-verb"></span> Endverb (Nebensatz)</div>
+                    <div class="legend-item"><span class="legend-swatch pref-sep"></span> Trennbare Vorsilbe</div>
+                </div>
+            </div>
+
+            <!-- Full Paragraph Translation Card -->
+            <div class="paragraph-card">
+                <div class="sentence-header">
+                    <span class="sentence-num">Volltext-Übersetzung (Absatz)</span>
+                </div>
+                <div class="prompt-en-paragraph">
+                    <span class="hint-word">In December<span class="hint-popup"><span class="hl-dat">Im <span class="hl-masc">Dezember</span></span></span></span> <span class="hint-word">many cities open romantic Christmas markets<span class="hint-popup"><span class="hl-verb">öffnen</span> viele <span class="hl-plur">Städte</span> romantische <span class="hl-akk"><span class="hl-plur">Weihnachtsmärkte</span></span></span></span>. <span class="hint-word">People stroll through the decorated streets<span class="hint-popup"><span class="hl-plur">Die Menschen</span> <span class="hl-verb">spazieren</span> <span class="hl-akk">durch die geschmückten <span class="hl-plur">Straßen</span></span></span></span>, <span class="hint-word">drink hot mulled wine<span class="hint-popup"><span class="hl-verb">trinken</span> heißen <span class="hl-akk"><span class="hl-masc">Glühwein</span></span></span></span> and <span class="hint-word">eat sweet gingerbread<span class="hint-popup">und <span class="hl-verb">essen</span> süßen <span class="hl-akk"><span class="hl-masc">Lebkuchen</span></span></span></span>. <span class="hint-word">On Christmas Eve<span class="hint-popup"><span class="hl-dat">Am <span class="hl-masc">Heiligabend</span></span></span></span> <span class="hint-word">families gather around the green Christmas tree<span class="hint-popup"><span class="hl-verb">versammeln sich</span> <span class="hl-plur">Familien</span> <span class="hl-akk">um den grünen <span class="hl-masc">Weihnachtsbaum</span></span></span></span>. <span class="hint-word">They unpack gifts<span class="hint-popup">Sie <span class="hl-verb">packen</span> <span class="hl-akk"><span class="hl-plur">Geschenke</span></span> <span class="hl-pref-sep">aus</span></span></span> <span class="hint-word">and sing traditional Christmas carols together<span class="hint-popup">und <span class="hl-verb">singen</span> zusammen traditionelle <span class="hl-akk"><span class="hl-plur">Weihnachtslieder</span></span></span></span>. <span class="hint-word">It is a peaceful time for young and old<span class="hint-popup">Es <span class="hl-verb">ist</span> <span class="hl-fem">eine friedliche Zeit</span> für <span class="hl-akk">Jung und Alt</span></span></span>.
+                </div>
+                <textarea class="write-input-large" placeholder="Schreibe deine vollständige deutsche Übersetzung hier..." rows="8"></textarea>
+                <div class="card-actions">
+                    <button class="btn-action" onclick="toggleSolution('sol-paragraph')">Gesamtlösung anzeigen</button>
+                </div>
+                <div class="solution-box" id="sol-paragraph">
+                    <div class="solution-de"><span class="hl-dat">Im <span class="hl-masc">Dezember</span></span> <span class="hl-verb">öffnen</span> viele <span class="hl-plur">Städte</span> romantische <span class="hl-akk"><span class="hl-plur">Weihnachtsmärkte</span></span>. <span class="hl-plur">Die Menschen</span> <span class="hl-verb">spazieren</span> <span class="hl-akk">durch die geschmückten <span class="hl-plur">Straßen</span></span>, <span class="hl-verb">trinken</span> heißen <span class="hl-akk"><span class="hl-masc">Glühwein</span></span> und <span class="hl-verb">essen</span> süßen <span class="hl-akk"><span class="hl-masc">Lebkuchen</span></span>. <span class="hl-dat">Am <span class="hl-masc">Heiligabend</span></span> <span class="hl-verb">versammeln sich</span> <span class="hl-plur">Familien</span> <span class="hl-akk">um den grünen <span class="hl-masc">Weihnachtsbaum</span></span>. Sie <span class="hl-verb">packen</span> <span class="hl-akk"><span class="hl-plur">Geschenke</span></span> <span class="hl-pref-sep">aus</span> und <span class="hl-verb">singen</span> zusammen traditionelle <span class="hl-akk"><span class="hl-plur">Weihnachtslieder</span></span>. Es <span class="hl-verb">ist</span> <span class="hl-fem">eine friedliche Zeit</span> für <span class="hl-akk">Jung und Alt</span>.</div>
+                    <div class="solution-tip">💡 <strong>Absatz-Grammatiktipps:</strong><br>• <strong>Durch + Akkusativ:</strong> <em>durch die geschmückten Straßen</em>.<br>• <strong>Um + Akkusativ:</strong> <em>um den grünen Weihnachtsbaum</em>.<br>• <strong>Reflexivverb:</strong> <em>sich versammeln</em> (Familien versammeln sich).<br>• <strong>Trennbares Verb auspacken:</strong> <em>Sie packen Geschenke aus.</em></div>
+                </div>
+            </div>
+
+            <!-- Summary Box -->
+            <section class="summary-section">
+                <h2>📚 Übungszusammenfassung</h2>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h3>Wortschatz: Winter & Feste</h3>
+                        <ul>
+<li><strong class="hl-masc">der Heiligabend:</strong> Christmas Eve</li><li><strong class="hl-masc">der Glühwein / Lebkuchen:</strong> mulled wine / gingerbread</li><li><strong class="hl-masc">der Weihnachtsbaum:</strong> Christmas tree</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Grammatik-Struktur A2</h3>
+                        <ul>
+<li><strong>Präpositionen mit Akkusativ:</strong> durch, um, für</li><li><strong>Reflexivverben:</strong> <span class="hl-verb">versammeln sich</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Erstellt für strukturierte Deutsch-Schreibpraxis – Stand: August 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        const storedTheme = localStorage.getItem("theme") || "dark";
+        document.documentElement.setAttribute("data-theme", storedTheme);
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute("data-theme");
+            const next    = current === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            localStorage.setItem("theme", next);
+        }
+
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle("is-visible");
+            }
+        }
+
+        let highlightingActive = localStorage.getItem("writing_highlight") !== "false";
+        if (highlightingActive) {
+            document.getElementById("mainContainer").classList.add("is-highlighted");
+            document.getElementById("btnHighlight").classList.add("is-active");
+        }
+
+        function toggleHighlight() {
+            highlightingActive = !highlightingActive;
+            const main = document.getElementById("mainContainer");
+            const btn  = document.getElementById("btnHighlight");
+            if (highlightingActive) {
+                main.classList.add("is-highlighted");
+                btn.classList.add("is-active");
+            } else {
+                main.classList.remove("is-highlighted");
+                btn.classList.remove("is-active");
+            }
+            localStorage.setItem("writing_highlight", highlightingActive);
+        }
+    </script>
+</body>
+</html>

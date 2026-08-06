@@ -55,3 +55,16 @@ Slow German podcast content is structured as a dedicated sub-section:
   - Section Page (`docs/slow-german/index.html`) → links to episodes (e.g. `319.html`) and has a back link to `../` (`docs/index.html`).
   - Episode Pages (`docs/slow-german/<episode_number>.html`) → have back links to `index.html` (the podcast section list).
 
+---
+
+## ✍️ Interactive Writing & Translation Publishing
+
+Writing practice content is structured under `docs/writing/`:
+
+- **Section Page (`docs/writing/index.html`)**: Portal listing all A1-A2 writing exercises. Linked directly from main `docs/index.html`.
+- **Writing Pages (`docs/writing/<slug>.html`)**: Interactive pages with sentence-by-sentence English prompts OR full-paragraph English prompts (translated in a single large textbox), **clear clickable links to original content sources (`.source-link-btn`)**, rich HTML hover tooltips for German translations (`.hint-word` with `.hint-popup`), text areas for writing German, reveal/check solution buttons, toggleable grammar highlighting (ON by default with `hl-*` classes applied to solutions, hints, and summary tables), interactive grammar legend box (`.grammar-legend`), and targeted A1–A2 summary cards.
+- **Hierarchy & Navigation**:
+  - Main Index (`docs/index.html`) → links to `docs/writing/index.html`.
+  - Section Page (`docs/writing/index.html`) → links to individual writing exercises (`<slug>.html`) and has a back link to `../`.
+  - Writing Pages (`docs/writing/<slug>.html`) → link back to `index.html` (writing portal).
+

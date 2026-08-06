@@ -1706,7 +1706,43 @@ This page includes metadata, an HTML5 audio player, a Spotify button, and toggle
             }
         }
     </script>
-</body>
-</html>
 ```
+
+---
+
+## 13. Interactive Writing Exercise Templates
+
+Writing exercises allow users to write German translations for English sentences with hover tooltips and interactive solution checks.
+
+### 13.1 Writing Section Page (`docs/writing/index.html`)
+Location: `docs/writing/index.html`
+Lists all A1-A2 writing episodes/exercises.
+
+### 13.2 Interactive Writing Exercise Page (`docs/writing/<slug>.html`)
+Location: `docs/writing/<slug>.html`
+Structure:
+1. Topbar with back link → `index.html` (Writing Section) and theme toggle button
+2. Header with level badge, title, source badge (*Quelle*), **direct clickable link to original content (`.source-link-btn`)**, **"Grammatik markieren"** toggle button, and instructions callout
+3. **Grammar Highlighting Legend Box (`.grammar-legend`)**: Collapsible/toggleable legend detailing color codes (Maskulin, Feminin, Neutral, Plural, Verben, Akkusativ, Dativ, Konjunktionen, Nebensatz-Verb) when highlighting is active
+4. Interactive Sentence Cards (`.sentence-card`):
+   - `.prompt-en`: English text containing `.hint-word` with child `.hint-popup` HTML tooltips containing `hl-*` grammar classes for rich hovercard highlighting
+   - `.write-input`: `<textarea placeholder="Schreibe deinen deutschen Satz hier...">`
+   - `.card-actions`: Button to show/hide solutions
+   - `.solution-box`: Reveals official German sentence (annotated with `hl-*` classes) + grammar notes
+5. Grammar & Vocabulary Recap Section at bottom (annotated with `hl-*` classes)
+6. Footer and `toggleHighlight()` script support for `.is-highlighted` (**enabled by default** on initial page load)
+
+### 13.3 Full Paragraph Writing Exercise Page (`docs/writing/<slug>.html`)
+Location: `docs/writing/<slug>.html`
+Structure:
+1. Topbar with back link → `index.html` (Writing Section) and theme toggle button
+2. Header with level badge (e.g. `Niveau A2 – Volltext-Übersetzung`), title, source badge (*Quelle: Slow German A2*), **"Grammatik markieren"** toggle button, and instructions callout
+3. **Grammar Highlighting Legend Box (`.grammar-legend`)**: Legend detailing color codes when highlighting is active (ON by default)
+4. Full Paragraph Translation Card (`.paragraph-card`):
+   - `.prompt-en-paragraph`: Complete English text paragraph containing `.hint-word` elements with child `.hint-popup` HTML tooltips containing `hl-*` grammar classes for phrase-level translation hints
+   - `.write-input-large`: Single large `<textarea placeholder="Schreibe deine vollständige deutsche Übersetzung hier..." rows="8">`
+   - `.card-actions`: Button to show/hide the complete target German paragraph
+   - `.solution-box`: Reveals the full target German paragraph (annotated with `hl-*` classes) + key paragraph grammar/structure tips
+5. Grammar & Vocabulary Recap Section at bottom (annotated with `hl-*` classes)
+6. Footer and `toggleHighlight()` script support for `.is-highlighted` (ON by default)
 

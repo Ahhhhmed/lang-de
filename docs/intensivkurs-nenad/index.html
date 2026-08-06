@@ -672,7 +672,7 @@
                 <div class="toggle-container">
                     <span>Grammatik markieren</span>
                     <label class="switch">
-                        <input type="checkbox" id="highlightToggle" onchange="toggleHighlight()">
+                        <input type="checkbox" id="highlightToggle" checked onchange="toggleHighlight()">
                         <span class="slider"></span>
                     </label>
                 </div>
@@ -860,12 +860,11 @@
         
         // Highlight Switch
         function toggleHighlight() {
-            const toggle = document.getElementById("highlightToggle");
-            highlightActive = toggle.checked;
-
-            renderAllContent();
-            const section = document.getElementById(activeSectionId);
-            if (section) section.scrollIntoView({ block: "start" });
+            const highlighted = document.getElementById("highlightToggle").checked;
+            renderStory(highlighted);
+            if (document.querySelector('main')) document.querySelector('main').classList.toggle('is-highlighted', highlighted);
+            localStorage.setItem("grammar_highlight", highlighted);
+        });
         }
         
         // GRAMMAR HIGHLIGHTING ENGINE (DOM-safe parser)

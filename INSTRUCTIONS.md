@@ -8,7 +8,7 @@ This file defines the naming and structure guidelines for files in this workspac
 
 1. **Vocabulary:** Store files inside level subfolders (e.g., `vocabulary/A1/hobbies.md`).
 2. **Grammar Notes:** Store files in the root folder with a level prefix (e.g., `grammar_notes/A1_verbs.md`).
-3. **Exercises:** Store files in the root folder with a level prefix (e.g., `exercises/A1_verb_practice.md`).
+3. **Exercises:** Store files in the `notes/writing/` folder or root `exercises/` folder with level prefix (e.g., `notes/writing/01-mein-tag.md`).
 
 ---
 
@@ -39,3 +39,9 @@ Must include key principal parts (3rd Person Present / Simple Past / Past Partic
 | German Phrase | English Translation | Context / Usage |
 | :--- | :--- | :--- |
 | Wie geht's? | How's it going? | Informal greeting |
+
+---
+
+## 🎨 Grammar Highlighting Mandate
+
+All published interactive pages (`docs/writing/`, `docs/slow-german/`, `docs/stories/`, `docs/intensivkurs-nenad/`) must have **Grammar Highlighting (`is-highlighted`) ENABLED BY DEFAULT** on initial page load (unless explicitly toggled off by user preference in `localStorage`).

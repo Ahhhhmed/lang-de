@@ -525,7 +525,7 @@
                         <div class="toggle-container">
                             <span>Grammatik markieren</span>
                             <label class="switch">
-                                <input type="checkbox" id="highlightToggle" onchange="toggleHighlight()">
+                                <input type="checkbox" id="highlightToggle" checked onchange="toggleHighlight()">
                                 <span class="slider"></span>
                             </label>
                         </div>
@@ -782,10 +782,16 @@
         function toggleHighlight() {
             const highlighted = document.getElementById("highlightToggle").checked;
             renderStory(highlighted);
-            document.querySelector('main').classList.toggle('is-highlighted', highlighted);
+            if (document.querySelector('main')) document.querySelector('main').classList.toggle('is-highlighted', highlighted);
+            localStorage.setItem("grammar_highlight", highlighted);
         }
 
-        renderStory(false);
+        const storedHighlight = localStorage.getItem("grammar_highlight");
+        const highlighted = storedHighlight !== null ? (storedHighlight === "true") : true;
+        const toggleEl = document.getElementById("highlightToggle");
+        if (toggleEl) toggleEl.checked = highlighted;
+        renderStory(highlighted);
+        if (document.querySelector('main')) document.querySelector('main').classList.toggle('is-highlighted', highlighted);
     </script>
 </body>
 </html>
