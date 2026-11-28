@@ -752,17 +752,24 @@
         }
 
         // Script to toggle grammar highlighting styles
-        let highlightingActive = false;
+        function applyHighlightState(highlighted) {
+            const container = document.getElementById("storyText");
+            const main = document.querySelector("main");
+            if (container) container.classList.toggle("is-highlighted", highlighted);
+            if (main) main.classList.toggle("is-highlighted", highlighted);
+        }
+
         function toggleHighlight() {
             const highlighted = document.getElementById("highlightToggle").checked;
-            renderStory(highlighted);
-            if (document.querySelector('main')) document.querySelector('main').classList.toggle('is-highlighted', highlighted);
+            applyHighlightState(highlighted);
             localStorage.setItem("grammar_highlight", highlighted);
-        } else {
-                container.classList.remove("is-highlighted");
-                main.classList.remove("is-highlighted");
-            }
         }
+
+        const storedHighlight = localStorage.getItem("grammar_highlight");
+        const initialHighlighted = storedHighlight !== null ? (storedHighlight === "true") : true;
+        const toggleEl = document.getElementById("highlightToggle");
+        if (toggleEl) toggleEl.checked = initialHighlighted;
+        applyHighlightState(initialHighlighted);
     </script>
 </body>
 </html>

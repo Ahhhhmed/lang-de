@@ -860,11 +860,13 @@
         
         // Highlight Switch
         function toggleHighlight() {
-            const highlighted = document.getElementById("highlightToggle").checked;
-            renderStory(highlighted);
-            if (document.querySelector('main')) document.querySelector('main').classList.toggle('is-highlighted', highlighted);
-            localStorage.setItem("grammar_highlight", highlighted);
-        });
+            const toggle = document.getElementById("highlightToggle");
+            highlightActive = toggle.checked;
+            localStorage.setItem("grammar_highlight", highlightActive);
+
+            renderAllContent();
+            const section = document.getElementById(activeSectionId);
+            if (section) section.scrollIntoView({ block: "start" });
         }
         
         // GRAMMAR HIGHLIGHTING ENGINE (DOM-safe parser)
@@ -1066,6 +1068,11 @@
         // Initial Startup
         window.onload = () => {
             initTheme();
+
+            const storedHighlight = localStorage.getItem("grammar_highlight");
+            highlightActive = storedHighlight !== null ? (storedHighlight === "true") : true;
+            const toggleEl = document.getElementById("highlightToggle");
+            if (toggleEl) toggleEl.checked = highlightActive;
             
             // Read hash from URL to load initial section
             const hash = window.location.hash.substring(1);
